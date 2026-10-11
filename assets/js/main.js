@@ -1,0 +1,463 @@
+/* ==========================================================================
+   WSL // Portfolio — main.js
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ---------------- loader ---------------- */
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    setTimeout(() => loader.classList.add('hide'), 500);
+  });
+
+  /* ---------------- AOS ---------------- */
+  if (window.AOS) {
+    AOS.init({ duration: 700, once: true, offset: 60, easing: 'ease-out-cubic' });
+  }
+
+  /* ---------------- theme toggle (dark / light) ---------------- */
+  const root = document.body;
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  const savedTheme = sessionStorage.getItem('wsl-theme');
+  if (savedTheme) {
+    root.setAttribute('data-theme', savedTheme);
+    themeIcon.className = savedTheme === 'light' ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+  }
+  themeToggle?.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', current === 'dark' ? '' : 'light');
+    if (current === 'dark') root.removeAttribute('data-theme');
+    themeIcon.className = current === 'light' ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+    sessionStorage.setItem('wsl-theme', current);
+  });
+
+  /* ---------------- mobile menu ---------------- */
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuToggle?.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+    mobileMenu.classList.toggle('flex');
+  });
+  mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('flex');
+  }));
+
+  /* ---------------- navbar scroll state + active link + progress bar ---------------- */
+  const navbar = document.getElementById('navbar');
+  const progress = document.getElementById('scroll-progress');
+  const backToTop = document.getElementById('back-to-top');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [...document.querySelectorAll('section[id]')];
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 30);
+    backToTop.classList.toggle('show', y > 500);
+
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = docH > 0 ? `${(y / docH) * 100}%` : '0%';
+
+    let currentId = sections[0]?.id;
+    for (const sec of sections) {
+      if (y >= sec.offsetTop - 140) currentId = sec.id;
+    }
+    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${currentId}`));
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------------- typed.js rotating titles ---------------- */
+  if (window.Typed) {
+    new Typed('#typed', {
+      strings: ['IT Infrastructure Engineer', 'Network Administrator', 'System Administrator', 'Cybersecurity Enthusiast'],
+      typeSpeed: 55,
+      backSpeed: 30,
+      backDelay: 1400,
+      loop: true,
+      smartBackspace: true
+    });
+  }
+
+  /* ---------------- animated counters ---------------- */
+  const counters = document.querySelectorAll('[data-count]');
+  const animateCounter = (el) => {
+    const target = parseInt(el.dataset.count, 10);
+    const duration = 1400;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      el.textContent = Math.floor(p * target).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString();
+    };
+    requestAnimationFrame(step);
+  };
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  /* ---------------- skill percentage fill bars ---------------- */
+  const skillRows = document.querySelectorAll('.skill-row');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const pct = parseInt(entry.target.dataset.percent, 10) || 0;
+        const fill = entry.target.querySelector('.skill-fill');
+        requestAnimationFrame(() => { if (fill) fill.style.width = pct + '%'; });
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  skillRows.forEach(r => skillObserver.observe(r));
+
+  /* ---------------- certification filter ---------------- */
+  const certFilters = document.querySelectorAll('#cert-filters .filter-pill');
+  const certCards = document.querySelectorAll('#cert-grid .cert-card');
+  certFilters.forEach(pill => {
+    pill.addEventListener('click', () => {
+      certFilters.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.dataset.filter;
+      const seeMore = document.getElementById('cert-see-more');
+      certCards.forEach(card => {
+        const match = filter === 'all' || card.dataset.cat === filter;
+        // when a category is picked, show every match (even ones behind "See more")
+        card.style.display = match ? (filter === 'all' ? '' : 'block') : 'none';
+      });
+      if (seeMore && certCards.length > 9) seeMore.style.display = filter === 'all' ? '' : 'none';
+    });
+  });
+
+  /* ---------------- gallery filter ---------------- */
+  const galFilters = document.querySelectorAll('#gallery-filters .filter-pill');
+  const galItems = document.querySelectorAll('#gallery-grid .gallery-item');
+  galFilters.forEach(pill => {
+    pill.addEventListener('click', () => {
+      galFilters.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.dataset.filter;
+      galItems.forEach(item => {
+        const match = filter === 'all' || item.dataset.cat === filter;
+        item.style.display = match ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---------------- project detail modal ---------------- */
+  const PROJECTS = {
+    p1: {
+      title: 'Data Network, CCTV & PABX System',
+      client: 'Engineers Office, Mathugama',
+      image: 'assets/images/cctv/zonal-3.jpg',
+      status: 'COMPLETED',
+      description: 'Full-scope data network deployment integrated with a CCTV surveillance system and PABX telephony for a government engineers office.',
+      challenge: 'Aging cable infrastructure and no centralised surveillance or internal calling system across the office.',
+      solution: 'Designed and installed a structured LAN, mounted a CCTV network with centralised recording, and deployed a PABX system for internal extensions.',
+      outcome: 'Unified network, surveillance, and telephony under one maintainable system with documented configurations.',
+      tech: ['LAN/WLAN', 'CCTV', 'PABX'],
+      map: 'assets/documents/projects/p1-site-map.pdf',
+      handover: 'assets/documents/projects/p1-handover-document.pdf'
+    },
+    p2: {
+      title: 'Multi-Site CCTV Installation',
+      client: 'Craft Lanka — 10 Shops & Stores',
+      image: 'assets/images/cctv/zonal-1.jpg',
+      status: 'COMPLETED',
+      description: 'Coordinated CCTV rollout across 10 retail locations, standardising camera placement, cabling and remote monitoring access.',
+      challenge: 'Ten separate retail sites with no consistent camera coverage, cabling standard, or way to monitor them remotely from one place.',
+      solution: 'Standardised a camera placement plan and cabling method per store, then configured centralised remote monitoring access for management.',
+      outcome: 'Consistent CCTV coverage across all 10 stores, monitored remotely, with a repeatable rollout template for future sites.',
+      tech: ['Multi-site', 'CCTV', 'Remote Monitoring'],
+      map: 'assets/documents/projects/p2-site-map.pdf',
+      handover: 'assets/documents/projects/p2-handover-document.pdf'
+    },
+    p3: {
+      title: 'Data Network & PABX Integration',
+      client: 'Department of Revenue, Kalutara',
+      image: 'https://picsum.photos/seed/wslproj3/800/500',
+      status: 'COMPLETED',
+      description: 'Integrated structured data cabling with a unified PABX telephony system for a government revenue office.',
+      challenge: 'Disconnected data cabling and telephony with no unified extension system across departments.',
+      solution: 'Rolled out structured data cabling alongside a unified PABX system, mapping extensions to each department.',
+      outcome: 'A single maintainable network and phone system, with documented extension mapping for staff handover.',
+      tech: ['Structured Cabling', 'PABX'],
+      map: 'assets/documents/projects/p3-site-map.pdf',
+      handover: 'assets/documents/projects/p3-handover-document.pdf'
+    },
+    p4: {
+      title: 'PABX System Deployment',
+      client: 'COOP Head Office (Colombo) & Waste Management Authority, Karadiyana',
+      image: 'https://picsum.photos/seed/wslproj4/800/500',
+      status: 'COMPLETED',
+      description: 'Deployed enterprise PABX telephony systems across two organisations, covering configuration, extension mapping and staff handover.',
+      challenge: 'Two separate organisations needed reliable internal telephony with minimal disruption to daily operations during rollout.',
+      solution: 'Configured and deployed enterprise PABX hardware at both sites, mapped extensions per department, and trained staff on handover.',
+      outcome: 'Both organisations running on a stable internal telephony system with documented extensions and a smooth staff handover.',
+      tech: ['PABX', 'Telephony'],
+      map: 'assets/documents/projects/p4-site-map.pdf',
+      handover: 'assets/documents/projects/p4-handover-document.pdf'
+    },
+    p5: {
+      title: 'Data Storage & Backup System',
+      client: 'Information Technology Resources Development Authority — W.P',
+      image: 'https://picsum.photos/seed/wslproj5/800/500',
+      status: 'COMPLETED',
+      description: 'Implemented a structured data storage and backup system to safeguard operational data across the authority\'s IT infrastructure.',
+      challenge: 'No centralised backup strategy, leaving critical operational data exposed to loss from hardware failure or human error.',
+      solution: 'Set up structured data storage with a scheduled backup and disaster recovery routine, plus documentation for ongoing operation.',
+      outcome: 'Reliable, documented backup coverage for critical systems, reducing data-loss risk and giving a repeatable recovery process.',
+      tech: ['Data Storage', 'Backup & DR'],
+      map: 'assets/documents/projects/p5-site-map.pdf',
+      handover: 'assets/documents/projects/p5-handover-document.pdf'
+    },
+    p6: {
+      title: 'Multi-Institution LAN/WLAN Rollout',
+      client: 'Information Technology Resources Development Authority — Multiple Government Sites',
+      image: 'https://picsum.photos/seed/wslproj6/800/500',
+      status: 'COMPLETED',
+      description: 'Planned, designed and maintained LAN/WLAN networks across multiple government institutions under ITRDA.',
+      challenge: 'Several separate government sites each needed reliable, consistently configured wired and wireless network coverage.',
+      solution: 'Standardised a LAN/WLAN design and rollout process, deploying and documenting it across each site for consistent performance.',
+      outcome: 'Multiple government sites running on a consistent, documented network standard, easier to maintain and support long-term.',
+      tech: ['LAN/WLAN', 'Multi-Site'],
+      map: 'assets/documents/projects/p6-site-map.pdf',
+      handover: 'assets/documents/projects/p6-handover-document.pdf'
+    }
+  };
+
+  window.openProject = function (id) {
+    const p = PROJECTS[id];
+    if (!p) return;
+    document.getElementById('pm-image').src = p.image;
+    document.getElementById('pm-image').alt = p.title;
+    document.getElementById('pm-status').textContent = p.status;
+    document.getElementById('pm-title').textContent = p.title;
+    document.getElementById('pm-client').textContent = p.client;
+    document.getElementById('pm-desc').textContent = p.description;
+    document.getElementById('pm-challenge').textContent = p.challenge;
+    document.getElementById('pm-solution').textContent = p.solution;
+    document.getElementById('pm-outcome').textContent = p.outcome;
+    const techWrap = document.getElementById('pm-tech');
+    techWrap.innerHTML = '';
+    p.tech.forEach(t => {
+      const span = document.createElement('span');
+      span.className = 'font-mono text-[.65rem] px-2 py-1 rounded';
+      span.style.background = 'var(--panel-2)';
+      span.style.color = 'var(--text-muted)';
+      span.textContent = t;
+      techWrap.appendChild(span);
+    });
+    document.getElementById('pm-gallery-btn').onclick = () => window.openProjectGallery(id);
+    document.getElementById('pm-map-btn').href = p.map;
+    document.getElementById('pm-handover-btn').href = p.handover;
+    const modal = document.getElementById('project-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeProject = function () {
+    const modal = document.getElementById('project-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { window.closeProject(); window.closeProjectGallery(); window.closePhotoLightbox(); window.closeCertLightbox(); }
+  });
+
+  /* ---------------- project photo gallery (tile + raw lightbox) — reached only via a project's Gallery button ---------------- */
+  window.openProjectGallery = function (id) {
+    const p = PROJECTS[id];
+    if (!p) return;
+    const imgs = [...document.querySelectorAll(`.gallery-item[data-project="${id}"] img`)];
+    const grid = document.getElementById('glb-grid');
+    const rawView = document.getElementById('glb-raw');
+    const gridView = document.getElementById('glb-grid');
+    grid.innerHTML = '';
+    imgs.forEach(img => {
+      const tile = document.createElement('div');
+      tile.className = 'glb-tile';
+      tile.innerHTML = `<img src="${img.src}" alt="${img.alt}" loading="lazy">`;
+      tile.addEventListener('click', () => {
+        document.getElementById('glb-raw-img').src = img.src;
+        document.getElementById('glb-raw-img').alt = img.alt;
+        rawView.classList.remove('hidden');
+        gridView.classList.add('hidden');
+      });
+      grid.appendChild(tile);
+    });
+    document.getElementById('glb-title').textContent = p.title + ' — Site Photos';
+    rawView.classList.add('hidden');
+    gridView.classList.remove('hidden');
+
+    const modal = document.getElementById('gallery-lightbox');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeProjectGallery = function () {
+    const modal = document.getElementById('gallery-lightbox');
+    if (!modal || modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  window.glbBackToGrid = function () {
+    document.getElementById('glb-raw').classList.add('hidden');
+    document.getElementById('glb-grid').classList.remove('hidden');
+  };
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+  });
+
+  /* ---------------- single photo lightbox (Photo Gallery section) ---------------- */
+  window.openPhotoLightbox = function (src, alt) {
+    document.getElementById('pl-img').src = src;
+    document.getElementById('pl-img').alt = alt || '';
+    const modal = document.getElementById('photo-lightbox');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closePhotoLightbox = function () {
+    const modal = document.getElementById('photo-lightbox');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  /* every Photo Gallery thumbnail just enlarges itself — project cards have their own dedicated gallery */
+  document.querySelectorAll('#gallery-grid .gallery-item').forEach(item => {
+    const img = item.querySelector('img');
+    if (!img) return;
+    item.addEventListener('click', () => window.openPhotoLightbox(img.src, img.alt));
+    if (item.dataset.project) {
+      const mark = item.querySelector('.gallery-project-mark');
+      if (mark) {
+        mark.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.openProject(item.dataset.project);
+        });
+      }
+    }
+  });
+
+  /* ---------------- skills "see more" toggle ---------------- */
+  const skillsHidden = document.querySelectorAll('#skills-grid-wrap .skills-hidden');
+  const skillsSeeMoreBtn = document.getElementById('skills-see-more');
+  if (skillsHidden.length && skillsSeeMoreBtn) {
+    let skillsExpanded = false;
+    skillsSeeMoreBtn.addEventListener('click', () => {
+      skillsExpanded = !skillsExpanded;
+      skillsHidden.forEach(el => {
+        el.classList.toggle('skills-hidden', !skillsExpanded);
+        if (skillsExpanded) {
+          el.querySelectorAll('.skill-row').forEach(r => skillObserver.observe(r));
+        }
+      });
+      skillsSeeMoreBtn.innerHTML = skillsExpanded
+        ? '<i class="fa-solid fa-chevron-up"></i> SHOW LESS'
+        : '<i class="fa-solid fa-chevron-down"></i> SEE MORE';
+    });
+  }
+
+  /* ---------------- services "see more" toggle ---------------- */
+  const svcHidden = document.querySelectorAll('#services-grid .svc-hidden');
+  const svcSeeMoreBtn = document.getElementById('services-see-more');
+  if (svcHidden.length && svcSeeMoreBtn) {
+    let svcExpanded = false;
+    svcSeeMoreBtn.addEventListener('click', () => {
+      svcExpanded = !svcExpanded;
+      svcHidden.forEach(el => el.classList.toggle('svc-hidden', !svcExpanded));
+      svcSeeMoreBtn.innerHTML = svcExpanded
+        ? '<i class="fa-solid fa-chevron-up"></i> SHOW LESS'
+        : '<i class="fa-solid fa-chevron-down"></i> SEE MORE';
+    });
+  }
+
+  /* ---------------- certificate viewer popup (Certifications + Professional Training) ---------------- */
+  window.closeCertLightbox = function () {
+    const modal = document.getElementById('cert-lightbox');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('.cert-verify').forEach(link => {
+    if (link.id === 'cl-open-new') return; // fallback link inside the popup itself — leave it as a real link
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const href = link.getAttribute('href');
+      const card = link.closest('.cert-card, .panel');
+      const titleEl = card ? card.querySelector('h3') : null;
+      const title = titleEl ? titleEl.textContent.trim() : 'Certificate';
+      document.getElementById('cl-title').textContent = title;
+      document.getElementById('cl-img').src = href;
+      document.getElementById('cl-img').alt = title;
+      document.getElementById('cl-open-new').href = href;
+      const modal = document.getElementById('cert-lightbox');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  /* ---------------- certifications "see more" toggle ---------------- */
+  const certCardsAll = document.querySelectorAll('#cert-grid .cert-card');
+  const CERT_VISIBLE_COUNT = 9;
+  const certSeeMoreBtn = document.getElementById('cert-see-more');
+  if (certCardsAll.length > CERT_VISIBLE_COUNT && certSeeMoreBtn) {
+    certCardsAll.forEach((card, i) => { if (i >= CERT_VISIBLE_COUNT) card.classList.add('cert-hidden'); });
+    let expanded = false;
+    certSeeMoreBtn.addEventListener('click', () => {
+      expanded = !expanded;
+      certCardsAll.forEach((card, i) => {
+        if (i >= CERT_VISIBLE_COUNT) card.classList.toggle('cert-hidden', !expanded);
+      });
+      certSeeMoreBtn.innerHTML = expanded
+        ? '<i class="fa-solid fa-chevron-up"></i> SHOW LESS'
+        : '<i class="fa-solid fa-chevron-down"></i> SEE MORE';
+    });
+  } else if (certSeeMoreBtn) {
+    certSeeMoreBtn.style.display = 'none';
+  }
+
+  /* ---------------- contact form (static site — no backend) ---------------- */
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const subject = encodeURIComponent(`Portfolio enquiry: ${data.get('subject')}`);
+    const body = encodeURIComponent(
+      `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`
+    );
+    window.location.href = `mailto:wslakmal@gmail.com?subject=${subject}&body=${body}`;
+    status.textContent = '✓ Opening your email client…';
+    status.classList.remove('hidden');
+    status.style.color = 'var(--signal)';
+  });
+
+  /* ---------------- footer year ---------------- */
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+});
