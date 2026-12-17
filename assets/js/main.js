@@ -401,6 +401,32 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   };
 
+  let certPages = [], certIdx = 0, certTitle = '';
+  function showCertPage() {
+    const src = certPages[certIdx];
+    document.getElementById('cl-img').src = src;
+    document.getElementById('cl-img').alt = certTitle;
+    document.getElementById('cl-open-new').href = src;
+    const nav = document.getElementById('cl-nav');
+    if (nav) {
+      const multi = certPages.length > 1;
+      nav.classList.toggle('hidden', !multi);
+      nav.classList.toggle('flex', multi);
+      document.getElementById('cl-count').textContent = (certIdx + 1) + ' / ' + certPages.length;
+    }
+  }
+  window.stepCert = function (d) {
+    certIdx = (certIdx + d + certPages.length) % certPages.length;
+    showCertPage();
+  };
+  document.addEventListener('keydown', (e) => {
+    const m = document.getElementById('cert-lightbox');
+    if (m && m.classList.contains('flex') && certPages.length > 1) {
+      if (e.key === 'ArrowRight') window.stepCert(1);
+      if (e.key === 'ArrowLeft') window.stepCert(-1);
+    }
+  });
+
   document.querySelectorAll('.cert-verify').forEach(link => {
     if (link.id === 'cl-open-new') return; // fallback link inside the popup itself — leave it as a real link
     link.addEventListener('click', (e) => {
@@ -410,9 +436,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const titleEl = card ? card.querySelector('h3') : null;
       const title = titleEl ? titleEl.textContent.trim() : 'Certificate';
       document.getElementById('cl-title').textContent = title;
-      document.getElementById('cl-img').src = href;
-      document.getElementById('cl-img').alt = title;
-      document.getElementById('cl-open-new').href = href;
+      certTitle = title;
+      certPages = link.dataset.pages ? link.dataset.pages.split('|') : [href];
+      certIdx = 0;
+      showCertPage();
       const modal = document.getElementById('cert-lightbox');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
