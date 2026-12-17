@@ -115,7 +115,7 @@
       <div class="flex gap-3 mb-10">
         <a href="#" class="social-icon" title="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="#" class="social-icon" title="GitHub (add your URL)"><i class="fa-brands fa-github"></i></a>
-        <a href="#" class="social-icon" title="Credly (add your URL)"><i class="fa-solid fa-award"></i></a>
+        <a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener" class="social-icon" title="Credly"><i class="fa-solid fa-award"></i></a>
         <a href="https://wa.me/94713249244" target="_blank" rel="noopener" class="social-icon" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
       </div>
 
@@ -551,6 +551,11 @@
     <button onclick="closeCertLightbox()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded flex items-center justify-center border z-10" style="border-color:var(--border-strong); color:var(--text-muted); background:var(--panel)"><i class="fa-solid fa-xmark"></i></button>
     <p id="cl-title" class="font-mono text-xs mb-4 pr-12" style="color:var(--text-faint)"></p>
     <img id="cl-img" src="" alt="" class="w-full max-h-[65vh] object-contain rounded" style="background:var(--panel-2)">
+    <div id="cl-nav" class="hidden items-center justify-between mt-3">
+      <button onclick="stepCert(-1)" aria-label="Previous page" class="btn btn-outline" style="padding:.5rem .9rem"><i class="fa-solid fa-chevron-left"></i></button>
+      <span id="cl-count" class="font-mono text-xs" style="color:var(--text-faint)"></span>
+      <button onclick="stepCert(1)" aria-label="Next page" class="btn btn-outline" style="padding:.5rem .9rem"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
     <a id="cl-open-new" href="#" target="_blank" class="cert-verify mt-4"><i class="fa-solid fa-up-right-from-square"></i> OPEN ORIGINAL IN NEW TAB</a>
   </div>
 </div>
@@ -579,122 +584,122 @@
         <i class="fa-solid fa-graduation-cap text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">BSc (Hons) Computer Networks & Security</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Wrexham University, UK</p>
-        <a href="assets/documents/certificates/1.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/BSc.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="degree" data-aos="fade-up">
         <i class="fa-solid fa-graduation-cap text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">HND in Information Technology</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">SLIATE</p>
-        <a href="assets/documents/certificates/2.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/HNDIT.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CCNA — Cisco Certified Network Associate</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">National Youth Services Council</p>
-        <a href="assets/documents/certificates/3.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CCNA%20SMB.PNG" data-pages="assets/documents/certificates/CCNA%20SMB.PNG|assets/documents/certificates/CCNA%20HSB.PNG|assets/documents/certificates/CCNA%20Routing%20%26%20SW.PNG|assets/documents/certificates/CCNA%20Design%20%26%20Network.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Diploma in Linux Network Administration</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/4.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Linux.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Diploma in Hardware & Networking</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/5.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/HW_Diploma.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Data Center & Networking Administration</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">VTC</p>
-        <a href="assets/documents/certificates/6.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/DNA%20Letter.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CompTIA Security+</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">KodeKloud</p>
-        <a href="assets/documents/certificates/7.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CompTIA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Certified in Cybersecurity (CC)</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">ISC2</p>
-        <a href="assets/documents/certificates/8.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CC.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="cloud" data-aos="fade-up">
         <i class="fa-solid fa-cloud text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Google Cloud Certification</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Google</p>
-        <a href="assets/documents/certificates/9.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Google%20Clould.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="cloud" data-aos="fade-up">
         <i class="fa-solid fa-cloud text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Multi-Cloud Network Associate</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Aviatrix</p>
-        <a href="assets/documents/certificates/10.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/multicloud.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Web Protection Associate</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">OPSWAT</p>
-        <a href="assets/documents/certificates/11.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/ONSA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">EnGenius Certified Network Specialist</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/12.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Network%20Specialist.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Intro to Critical Infrastructure Protection</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/13.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CIP.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
         <i class="fa-brands fa-microsoft text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Microsoft Certified Technology Specialist</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">MCTS</p>
-        <a href="assets/documents/certificates/14.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/MCTS.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Service Gateway ICT Staff Course</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">UNICEF</p>
-        <a href="assets/documents/certificates/15.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/UNISEF.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
         <i class="fa-solid fa-code text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Programming in Python</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">CODL, University of Moratuwa</p>
-        <a href="assets/documents/certificates/16.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Python.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
         <i class="fa-solid fa-code text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Web Design for Beginners</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">CODL, University of Moratuwa</p>
-        <a href="assets/documents/certificates/17.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Web%20Desing.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
         <i class="fa-solid fa-print text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Diploma in Desktop Publishing</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/18.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/ICT%20DIPLOMA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CCNP</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/19.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CCNP.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <!-- memberships -->
       <div class="cert-card panel p-5 panel-hover" data-cat="membership" data-aos="fade-up">
         <i class="fa-solid fa-id-badge text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Member, Computer Society of Sri Lanka</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">CSSL</p>
-        <a href="assets/documents/certificates/20.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CSSL.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="membership" data-aos="fade-up">
         <i class="fa-solid fa-id-badge text-signal mb-3"></i>
@@ -722,19 +727,19 @@
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CCNA Based Enterprise Network Implementation</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Sri Lanka Telecom Training Centre · 2023</p>
-        <a href="assets/documents/certificates/26.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CCNA%20Training.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-aos="fade-up" data-aos-delay="50">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Optical Fiber Technology Training</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Sri Lanka Telecom Training Centre · 2024</p>
-        <a href="assets/documents/certificates/27.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Fiber%20Optic%20Tarining.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-aos="fade-up">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Cloud Foundation for Aspiring IT Professionals</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">NextGen Campus · 2024</p>
-        <a href="assets/documents/certificates/28.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/cloud%20foundation.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-aos="fade-up" data-aos-delay="50">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
@@ -752,7 +757,7 @@
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">In-Plant Training: IT & Network</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Sri Lanka Telecom OPMC, Panadura · 2014</p>
-        <a href="assets/documents/certificates/29.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Training%20SLT.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
     </div>
   </div>
@@ -902,7 +907,7 @@
         <div class="flex gap-3 pt-2">
           <a href="#" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in"></i></a>
           <a href="#" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="GitHub (add your URL)"><i class="fa-brands fa-github"></i></a>
-          <a href="#" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="Credly (add your URL)"><i class="fa-solid fa-award"></i></a>
+          <a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="Credly"><i class="fa-solid fa-award"></i></a>
           <a href="https://wa.me/94713249244" target="_blank" rel="noopener" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
         </div>
       </div>
@@ -948,7 +953,7 @@
     <div class="flex gap-3">
       <a href="#" class="social-icon w-9 h-9 text-xs" title="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in"></i></a>
       <a href="#" class="social-icon w-9 h-9 text-xs" title="GitHub (add your URL)"><i class="fa-brands fa-github"></i></a>
-      <a href="#" class="social-icon w-9 h-9 text-xs" title="Credly (add your URL)"><i class="fa-solid fa-award"></i></a>
+      <a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener" class="social-icon w-9 h-9 text-xs" title="Credly"><i class="fa-solid fa-award"></i></a>
       <a href="https://wa.me/94713249244" target="_blank" rel="noopener" class="social-icon w-9 h-9 text-xs" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
     </div>
   </div>
