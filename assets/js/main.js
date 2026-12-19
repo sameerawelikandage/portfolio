@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   };
 
-  let certPages = [], certIdx = 0, certTitle = '';
+  let certPages = [], certLabels = [], certIdx = 0, certTitle = '';
   function showCertPage() {
     const src = certPages[certIdx];
     const img = document.getElementById('cl-img');
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const multi = certPages.length > 1;
       nav.classList.toggle('hidden', !multi);
       nav.classList.toggle('flex', multi);
-      document.getElementById('cl-count').textContent = (certIdx + 1) + ' / ' + certPages.length;
+      document.getElementById('cl-count').textContent = (certIdx + 1) + ' / ' + certPages.length + (certLabels[certIdx] ? ' · ' + certLabels[certIdx] : '');
     }
   }
   window.stepCert = function (d) {
@@ -444,6 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('cl-title').textContent = title;
       certTitle = title;
       certPages = link.dataset.pages ? link.dataset.pages.split('|') : [href];
+      certLabels = link.dataset.labels ? link.dataset.labels.split('|') : [];
       certIdx = 0;
       showCertPage();
       const modal = document.getElementById('cert-lightbox');
