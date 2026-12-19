@@ -404,8 +404,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let certPages = [], certIdx = 0, certTitle = '';
   function showCertPage() {
     const src = certPages[certIdx];
-    document.getElementById('cl-img').src = src;
-    document.getElementById('cl-img').alt = certTitle;
+    const img = document.getElementById('cl-img');
+    const msg = document.getElementById('cl-msg');
+    img.style.visibility = 'hidden';
+    if (msg) msg.textContent = 'Loading…';
+    img.onload = () => { img.style.visibility = 'visible'; if (msg) msg.textContent = ''; };
+    img.onerror = () => { if (msg) msg.textContent = 'Could not load this file. Try “Open original in new tab” below.'; };
+    img.src = src;
+    img.alt = certTitle;
     document.getElementById('cl-open-new').href = src;
     const nav = document.getElementById('cl-nav');
     if (nav) {
@@ -434,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const href = link.getAttribute('href');
       const card = link.closest('.cert-card, .panel');
       const titleEl = card ? card.querySelector('h3') : null;
-      const title = titleEl ? titleEl.textContent.trim() : 'Certificate';
+      const title = link.dataset.title || (titleEl ? titleEl.textContent.trim() : 'Certificate');
       document.getElementById('cl-title').textContent = title;
       certTitle = title;
       certPages = link.dataset.pages ? link.dataset.pages.split('|') : [href];
