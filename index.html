@@ -29,6 +29,18 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
 
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* Blog: LinkedIn post tiles (same size as Photo Gallery tiles) */
+.blog-tile{position:relative;height:144px;overflow:hidden;cursor:pointer;background:#fff;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;}
+.blog-tile iframe{position:absolute;top:0;left:0;width:504px;border:0;transform-origin:0 0;pointer-events:none;}
+.blog-tile:hover, .blog-tile:focus-visible{transform:translateY(-6px) scale(1.08) !important;z-index:5;
+  border-color:var(--signal);box-shadow:0 18px 40px -12px rgba(58,217,195,0.4);}
+.blog-tile-badge{position:absolute;left:.5rem;bottom:.5rem;z-index:2;pointer-events:none;
+  display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font-mono);font-size:.62rem;
+  padding:.3rem .5rem;border-radius:4px;background:rgba(9,13,22,0.82);color:var(--signal);
+  border:1px solid var(--border-strong);}
+</style>
 </head>
 <body data-theme="dark" class="antialiased">
 
@@ -474,6 +486,16 @@
   </div>
 </div>
 
+<!-- ================= LINKEDIN POST VIEWER (Blog) ================= -->
+<div id="li-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4" onclick="if(event.target===this) closeLinkedInPost()">
+  <div class="panel w-full max-h-[90vh] overflow-y-auto p-4 relative" style="max-width:544px">
+    <button onclick="closeLinkedInPost()" aria-label="Close" class="absolute top-3 right-3 w-9 h-9 rounded flex items-center justify-center border z-10" style="border-color:var(--border-strong); color:var(--text-muted); background:var(--panel)"><i class="fa-solid fa-xmark"></i></button>
+    <p class="font-mono text-xs mb-3 pr-12" style="color:var(--text-faint)">LinkedIn post</p>
+    <iframe id="li-frame" src="" width="100%" height="560" frameborder="0" allowfullscreen title="LinkedIn post" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
+    <a id="li-open" href="#" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--signal);margin-top:.9rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+  </div>
+</div>
+
 <!-- ================= CERTIFICATIONS ================= -->
 <section id="certifications" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
@@ -514,8 +536,8 @@
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CCNA — Cisco Certified Network Associate</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">National Youth Services Council</p>
         <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--border)">
-          <a href="assets/documents/certificates/CCNA%20SMB.PNG" data-pages="assets/documents/certificates/CCNA%20SMB.PNG|assets/documents/certificates/CCNA%20HSB.PNG|assets/documents/certificates/CCNA%20Routing%20%26%20SW.PNG|assets/documents/certificates/CCNA%20Design%20%26%20Network.PNG" data-labels="SMB|HSB|Routing &amp; SW|Design &amp; Network" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
-          <a href="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG" data-pages="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG|assets/documents/certificates/CCNA%20HSB%20Transipt.PNG|assets/documents/certificates/CCNA%20Designing%20%26%20Network%20Trancipt.PNG" data-labels="SMB|HSB|Designing &amp; Network" data-title="CCNA — Cisco Certified Network Associate — Transcript" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-file-lines"></i> VIEW TRANSCRIPT</a>
+          <a href="assets/documents/certificates/CCNA%20SMB.PNG" data-pages="assets/documents/certificates/CCNA%20SMB.PNG|assets/documents/certificates/CCNA%20HSB.PNG|assets/documents/certificates/CCNA%20Routing%20%26%20SW.PNG|assets/documents/certificates/CCNA%20Design%20%26%20Network.PNG" data-labels="SMB|HSB|Routing &amp; SW|Design &amp; Network" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATES (4)</a>
+          <a href="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG" data-pages="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG|assets/documents/certificates/CCNA%20HSB%20Transipt.PNG|assets/documents/certificates/CCNA%20Designing%20%26%20Network%20Trancipt.PNG" data-labels="SMB|HSB|Designing &amp; Network" data-title="CCNA — Cisco Certified Network Associate — Transcript" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-file-lines"></i> VIEW TRANSCRIPTS (3)</a>
         </div>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
@@ -694,7 +716,7 @@
 
     <p class="font-mono text-xs mb-8" style="color:var(--text-faint)">// click a project to view full details</p>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="project-grid">
 
       <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p1')" tabindex="0" role="button" aria-label="View Data Network, CCTV & PABX System details">
         <div class="relative">
@@ -871,28 +893,29 @@
     <div class="text-center">
       <p class="eyebrow mb-3 justify-center">$ blog --linkedin</p>
       <h2 class="section-title text-3xl md:text-4xl mb-4">Blog</h2>
-      <p class="max-w-lg mx-auto mb-10" style="color:var(--text-muted)">Notes on networking, cybersecurity, Windows Server and cloud — shared on LinkedIn.</p>
+      <p class="max-w-lg mx-auto mb-3" style="color:var(--text-muted)">Notes on networking, cybersecurity, Windows Server and cloud — shared on LinkedIn.</p>
+      <p class="font-mono text-xs mb-10" style="color:var(--text-faint)">// hover to preview, click to read the full post</p>
     </div>
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.5rem">
-      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530001643212296192?collapsed=1" height="522" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
-        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7530001643212296192" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="blog-grid">
+      <div class="blog-tile panel" data-post="7530001643212296192" data-h="522" tabindex="0" role="button" aria-label="Open LinkedIn post">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530001643212296192?collapsed=1" height="522" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
-      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530188570733563904?collapsed=1" height="589" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
-        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7530188570733563904" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      <div class="blog-tile panel" data-post="7530188570733563904" data-h="589" tabindex="0" role="button" aria-label="Open LinkedIn post">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530188570733563904?collapsed=1" height="589" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
-      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532454656820830208?collapsed=1" height="555" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
-        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7532454656820830208" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      <div class="blog-tile panel" data-post="7532454656820830208" data-h="555" tabindex="0" role="button" aria-label="Open LinkedIn post">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532454656820830208?collapsed=1" height="555" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
-      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532455051118813184?collapsed=1" height="555" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
-        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7532455051118813184" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      <div class="blog-tile panel" data-post="7532455051118813184" data-h="555" tabindex="0" role="button" aria-label="Open LinkedIn post">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532455051118813184?collapsed=1" height="555" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
-      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532451827049451520?collapsed=1" height="606" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
-        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7532451827049451520" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      <div class="blog-tile panel" data-post="7532451827049451520" data-h="606" tabindex="0" role="button" aria-label="Open LinkedIn post">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532451827049451520?collapsed=1" height="606" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
     </div>
     <div class="text-center mt-10">
