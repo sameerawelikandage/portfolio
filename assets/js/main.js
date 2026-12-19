@@ -393,6 +393,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---------------- Blog: LinkedIn post tiles ---------------- */
+  const blogTiles = document.querySelectorAll('.blog-tile');
+  function layoutBlogTiles() {
+    blogTiles.forEach(t => {
+      const f = t.querySelector('iframe');
+      if (f && t.clientWidth) f.style.transform = 'scale(' + (t.clientWidth / 504) + ')';
+    });
+  }
+  layoutBlogTiles();
+  window.addEventListener('resize', layoutBlogTiles);
+  window.addEventListener('load', layoutBlogTiles);
+
+  window.openLinkedInPost = function (id, h) {
+    const modal = document.getElementById('li-modal');
+    const frame = document.getElementById('li-frame');
+    frame.height = h || 560;
+    frame.src = 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:' + id + '?collapsed=1';
+    document.getElementById('li-open').href = 'https://www.linkedin.com/feed/update/urn:li:ugcPost:' + id;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  };
+  window.closeLinkedInPost = function () {
+    const modal = document.getElementById('li-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.getElementById('li-frame').src = '';
+  };
+  blogTiles.forEach(t => {
+    const open = () => window.openLinkedInPost(t.dataset.post, t.dataset.h);
+    t.addEventListener('click', open);
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeLinkedInPost(); });
+
   /* ---------------- certificate viewer popup (Certifications + Professional Training) ---------------- */
   window.closeCertLightbox = function () {
     const modal = document.getElementById('cert-lightbox');
