@@ -439,6 +439,7 @@ function projImgFallback(img){
   <div class="panel max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 relative">
     <button onclick="closeProject()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded flex items-center justify-center border" style="border-color:var(--border-strong); color:var(--text-muted)"><i class="fa-solid fa-xmark"></i></button>
     <img id="pm-image" src="" alt="" class="w-full h-44 object-cover rounded mb-5">
+    <div id="pm-banner" class="project-banner" style="display:none;border-radius:4px;margin-bottom:1.25rem"><i class="fa-solid fa-diagram-project"></i></div>
     <span id="pm-status" class="font-mono text-[.65rem] px-2 py-1 rounded border inline-block mb-3" style="border-color:var(--border-strong); color:var(--text-faint)">COMPLETED</span>
     <h3 id="pm-title" class="font-display font-semibold text-xl mb-5" style="color:var(--text)"></h3>
     <div class="space-y-4 text-sm" style="color:var(--text-muted)">
@@ -727,7 +728,7 @@ function projImgFallback(img){
     <h2 class="section-title text-3xl md:text-4xl mb-10">Key Project Implementations</h2>
 
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="project-grid">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6" id="project-grid">
 
       <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p1')" tabindex="0" role="button" aria-label="View Data Network, CCTV & PABX System details">
         <div class="relative">
@@ -800,6 +801,50 @@ function projImgFallback(img){
           <p class="font-mono text-xs text-signal">ITRDA — Multiple Government Sites</p>
         </div>
       </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p7')" tabindex="0" role="button" aria-label="View Data Center details">
+        <div class="relative">
+          <div class="project-banner"><i class="fa-solid fa-server"></i></div>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Center</h3>
+          <p class="font-mono text-xs text-signal">Western Province Building</p>
+        </div>
+      </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p8')" tabindex="0" role="button" aria-label="View MSAN & Telecommunication System details">
+        <div class="relative">
+          <div class="project-banner"><i class="fa-solid fa-tower-cell"></i></div>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">MSAN &amp; Telecommunication System</h3>
+          <p class="font-mono text-xs text-signal">Western Province Building</p>
+        </div>
+      </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p9')" tabindex="0" role="button" aria-label="View System Administration & Firewall details">
+        <div class="relative">
+          <div class="project-banner"><i class="fa-solid fa-shield-halved"></i></div>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">System Administration &amp; Firewall</h3>
+          <p class="font-mono text-xs text-signal">Western Province Building</p>
+        </div>
+      </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p10')" tabindex="0" role="button" aria-label="View LAN Implementation details">
+        <div class="relative">
+          <div class="project-banner"><i class="fa-solid fa-sitemap"></i></div>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">LAN Implementation</h3>
+          <p class="font-mono text-xs text-signal">Zonal Education Office, Gampaha</p>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -860,7 +905,7 @@ function projImgFallback(img){
       <span class="filter-pill" data-filter="office">OFFICE</span>
     </div>
 
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="gallery-grid">
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3" id="gallery-grid">
       <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1" data-aos="zoom-in">
         <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
         <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-36 object-cover" alt="CCTV site visit — Engineers Office, Mathugama" loading="lazy">
@@ -895,32 +940,32 @@ function projImgFallback(img){
   </div>
 </section>
 
-<!-- ================= BLOG (LinkedIn posts) ================= -->
-<section id="blog" class="relative py-24 px-5 md:px-8">
+<!-- ================= ARTICLES &amp; PUBLICATIONS (LinkedIn) ================= -->
+<section id="articles" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
     <div class="text-center">
-      <p class="eyebrow mb-3 justify-center">$ blog --linkedin</p>
-      <h2 class="section-title text-3xl md:text-4xl mb-4">Blog</h2>
-      <p class="max-w-lg mx-auto mb-10" style="color:var(--text-muted)">Notes on networking, cybersecurity, Windows Server and cloud — shared on LinkedIn.</p>
+      <p class="eyebrow mb-3 justify-center">$ articles --linkedin</p>
+      <h2 class="section-title text-3xl md:text-4xl mb-4">Articles &amp; Publications</h2>
+      <p class="max-w-lg mx-auto mb-10" style="color:var(--text-muted)">A Sinhala educational article series on CCTV, IP surveillance and security technology — published on LinkedIn.</p>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="blog-grid">
       <div class="blog-tile panel" data-post="7530001643212296192" data-h="522" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530001643212296192?collapsed=1" height="522" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
         <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
-      <div class="blog-tile panel" data-post="7530188570733563904" data-h="589" tabindex="0" role="button" aria-label="Open LinkedIn post">
+      <div class="blog-tile panel" data-post="7530188570733563904" data-offset="145" data-h="589" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530188570733563904?collapsed=1" height="589" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
         <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
-      <div class="blog-tile panel" data-post="7532454656820830208" data-h="555" tabindex="0" role="button" aria-label="Open LinkedIn post">
+      <div class="blog-tile panel" data-post="7532454656820830208" data-offset="145" data-h="555" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532454656820830208?collapsed=1" height="555" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
         <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
-      <div class="blog-tile panel" data-post="7532455051118813184" data-h="555" tabindex="0" role="button" aria-label="Open LinkedIn post">
+      <div class="blog-tile panel" data-post="7532455051118813184" data-offset="145" data-h="555" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532455051118813184?collapsed=1" height="555" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
         <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
-      <div class="blog-tile panel" data-post="7532451827049451520" data-h="606" tabindex="0" role="button" aria-label="Open LinkedIn post">
+      <div class="blog-tile panel" data-post="7532451827049451520" data-offset="145" data-h="606" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532451827049451520?collapsed=1" height="606" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
         <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
       </div>
