@@ -40,7 +40,21 @@
   display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font-mono);font-size:.62rem;
   padding:.3rem .5rem;border-radius:4px;background:rgba(9,13,22,0.82);color:var(--signal);
   border:1px solid var(--border-strong);}
+.blog-tile-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.project-banner{height:11rem;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background-color:var(--panel-2);border-bottom:1px solid var(--border);
+  background-image:radial-gradient(circle at 50% 50%, rgba(58,217,195,0.16), transparent 62%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:100% 100%, 22px 22px, 22px 22px;}
+.project-banner i{font-size:2.8rem;color:var(--signal);filter:drop-shadow(0 0 14px rgba(58,217,195,0.45));}
 </style>
+<script>
+function projImgFallback(img){
+  var d=document.createElement('div'); d.className='project-banner';
+  d.innerHTML='<i class="fa-solid '+(img.getAttribute('data-icon')||'fa-diagram-project')+'"></i>';
+  if(img.parentNode) img.parentNode.replaceChild(d,img);
+}
+</script>
 </head>
 <body data-theme="dark" class="antialiased">
 
@@ -500,8 +514,7 @@
 <section id="certifications" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
     <p class="eyebrow mb-3">$ credentials --verify</p>
-    <h2 class="section-title text-3xl md:text-4xl mb-2">Credentials & Qualifications</h2>
-    <p class="font-mono text-xs mb-8" style="color:var(--text-faint)">// certifications, education & professional memberships — click "view certificate" to verify</p>
+    <h2 class="section-title text-3xl md:text-4xl mb-10">Credentials & Qualifications</h2>
 
     <!-- filters -->
     <div class="flex flex-wrap gap-2 mb-10" id="cert-filters">
@@ -664,8 +677,7 @@
 <section id="training" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
     <p class="eyebrow mb-3">$ training --log</p>
-    <h2 class="section-title text-3xl md:text-4xl mb-2">Professional Training</h2>
-    <p class="font-mono text-xs mb-10" style="color:var(--text-faint)">// hands-on courses, each backed by a certificate</p>
+    <h2 class="section-title text-3xl md:text-4xl mb-10">Professional Training</h2>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <div class="cert-card panel p-5 panel-hover" data-aos="fade-up">
@@ -712,15 +724,14 @@
 <section id="projects" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
     <p class="eyebrow mb-3">$ projects --ls</p>
-    <h2 class="section-title text-3xl md:text-4xl mb-14">Key Project Implementations</h2>
+    <h2 class="section-title text-3xl md:text-4xl mb-10">Key Project Implementations</h2>
 
-    <p class="font-mono text-xs mb-8" style="color:var(--text-faint)">// click a project to view full details</p>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="project-grid">
 
       <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p1')" tabindex="0" role="button" aria-label="View Data Network, CCTV & PABX System details">
         <div class="relative">
-          <img src="assets/images/cctv/zonal-4.jpg" class="w-full h-44 object-cover" alt="Data Network, CCTV & PABX System — Engineers Office, Mathugama" loading="lazy">
+          <img src="assets/images/cctv/zonal-4.jpg" class="w-full h-44 object-cover" data-icon="fa-video" onerror="projImgFallback(this)" alt="Data Network, CCTV & PABX System — Engineers Office, Mathugama" loading="lazy">
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p1')"><i class="fa-solid fa-images"></i> Gallery</span>
           <span class="proj-status-badge">COMPLETED</span>
         </div>
@@ -732,7 +743,7 @@
 
       <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p2')" tabindex="0" role="button" aria-label="View Multi-Site CCTV Installation details">
         <div class="relative">
-          <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-44 object-cover" alt="Multi-Site CCTV Installation — Craft Lanka" loading="lazy">
+          <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-44 object-cover" data-icon="fa-video" onerror="projImgFallback(this)" alt="Multi-Site CCTV Installation — Craft Lanka" loading="lazy">
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p2')"><i class="fa-solid fa-images"></i> Gallery</span>
           <span class="proj-status-badge">COMPLETED</span>
         </div>
@@ -744,7 +755,7 @@
 
       <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p3')" tabindex="0" role="button" aria-label="View Data Network & PABX Integration details">
         <div class="relative">
-          <img src="https://picsum.photos/seed/wslproj3/800/500" class="w-full h-44 object-cover" alt="Data Network & PABX Integration — Department of Revenue, Kalutara" loading="lazy">
+          <div class="project-banner"><i class="fa-solid fa-network-wired"></i></div>
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p3')"><i class="fa-solid fa-images"></i> Gallery</span>
           <span class="proj-status-badge">COMPLETED</span>
         </div>
@@ -756,7 +767,7 @@
 
       <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p4')" tabindex="0" role="button" aria-label="View PABX System Deployment details">
         <div class="relative">
-          <img src="https://picsum.photos/seed/wslproj4/800/500" class="w-full h-44 object-cover" alt="PABX System Deployment — COOP Head Office & Waste Management Authority" loading="lazy">
+          <div class="project-banner"><i class="fa-solid fa-phone-volume"></i></div>
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p4')"><i class="fa-solid fa-images"></i> Gallery</span>
           <span class="proj-status-badge">COMPLETED</span>
         </div>
@@ -768,7 +779,7 @@
 
       <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p5')" tabindex="0" role="button" aria-label="View Data Storage & Backup System details">
         <div class="relative">
-          <img src="https://picsum.photos/seed/wslproj5/800/500" class="w-full h-44 object-cover" alt="Data Storage & Backup System — ITRDA" loading="lazy">
+          <div class="project-banner"><i class="fa-solid fa-database"></i></div>
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p5')"><i class="fa-solid fa-images"></i> Gallery</span>
           <span class="proj-status-badge">COMPLETED</span>
         </div>
@@ -780,7 +791,7 @@
 
       <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p6')" tabindex="0" role="button" aria-label="View Multi-Institution LAN/WLAN Rollout details">
         <div class="relative">
-          <img src="https://picsum.photos/seed/wslproj6/800/500" class="w-full h-44 object-cover" alt="Multi-Institution LAN/WLAN Rollout — ITRDA Government Sites" loading="lazy">
+          <div class="project-banner"><i class="fa-solid fa-wifi"></i></div>
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p6')"><i class="fa-solid fa-images"></i> Gallery</span>
           <span class="proj-status-badge">COMPLETED</span>
         </div>
@@ -791,7 +802,6 @@
       </div>
     </div>
 
-    <p class="mt-8 text-sm font-mono" style="color:var(--text-faint)">// CCTV project photos are live — the other four still use placeholder images until real photos are added</p>
   </div>
 </section>
 
@@ -840,8 +850,7 @@
 <section id="gallery" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
     <p class="eyebrow mb-3">$ gallery --preview</p>
-    <h2 class="section-title text-3xl md:text-4xl mb-3">Photo Gallery</h2>
-    <p class="font-mono text-xs mb-10" style="color:var(--text-faint)">// CCTV site photos are live — remaining stock photos are placeholders, swap in assets/images/</p>
+    <h2 class="section-title text-3xl md:text-4xl mb-10">Photo Gallery</h2>
 
     <div class="flex flex-wrap gap-2 mb-8" id="gallery-filters">
       <span class="filter-pill active" data-filter="all">ALL</span>
@@ -883,7 +892,6 @@
       <div class="gallery-item panel overflow-hidden panel-hover" data-cat="training" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=60" class="w-full h-36 object-cover" alt="IT workshop" loading="lazy"></div>
       <div class="gallery-item panel overflow-hidden panel-hover" data-cat="office" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=600&q=60" class="w-full h-36 object-cover" alt="Government office IT desk" loading="lazy"></div>
     </div>
-    <p class="mt-6 text-sm font-mono" style="color:var(--text-faint)">// items with a <i class="fa-solid fa-link text-signal"></i> badge belong to a project — click to view its full details</p>
   </div>
 </section>
 
@@ -893,8 +901,7 @@
     <div class="text-center">
       <p class="eyebrow mb-3 justify-center">$ blog --linkedin</p>
       <h2 class="section-title text-3xl md:text-4xl mb-4">Blog</h2>
-      <p class="max-w-lg mx-auto mb-3" style="color:var(--text-muted)">Notes on networking, cybersecurity, Windows Server and cloud — shared on LinkedIn.</p>
-      <p class="font-mono text-xs mb-10" style="color:var(--text-faint)">// hover to preview, click to read the full post</p>
+      <p class="max-w-lg mx-auto mb-10" style="color:var(--text-muted)">Notes on networking, cybersecurity, Windows Server and cloud — shared on LinkedIn.</p>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="blog-grid">
       <div class="blog-tile panel" data-post="7530001643212296192" data-h="522" tabindex="0" role="button" aria-label="Open LinkedIn post">
@@ -1023,5 +1030,52 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
 <script src="assets/js/main.js"></script>
+<script>
+/* Blog: LinkedIn post tiles + popup */
+(function () {
+  var DEFAULT_OFFSET = 78;                       // px of the embed (header) to skip in the tile preview
+  var tiles = document.querySelectorAll('.blog-tile');
+  function layout() {
+    tiles.forEach(function (t) {
+      var f = t.querySelector('iframe');
+      if (!f || !t.clientWidth) return;
+      var off = t.dataset.offset !== undefined ? parseFloat(t.dataset.offset) : DEFAULT_OFFSET;
+      f.style.transform = 'scale(' + (t.clientWidth / 504) + ') translateY(-' + off + 'px)';
+    });
+  }
+  tiles.forEach(function (t) {                   // optional: data-cover="assets/images/blog/post1.jpg"
+    var cover = t.dataset.cover, f = t.querySelector('iframe');
+    if (!cover || !f) return;
+    var src = f.getAttribute('src'); f.removeAttribute('src');
+    var img = new Image(); img.className = 'blog-tile-cover'; img.alt = ''; img.loading = 'lazy';
+    img.onerror = function () { img.remove(); f.setAttribute('src', src); layout(); };
+    img.src = cover; t.insertBefore(img, f);
+  });
+  layout();
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  if (window.ResizeObserver) { var g = document.getElementById('blog-grid'); if (g) new ResizeObserver(layout).observe(g); }
+
+  window.openLinkedInPost = function (id, h) {
+    var m = document.getElementById('li-modal'), f = document.getElementById('li-frame');
+    f.height = h || 560;
+    f.src = 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:' + id + '?collapsed=1';
+    document.getElementById('li-open').href = 'https://www.linkedin.com/feed/update/urn:li:ugcPost:' + id;
+    m.classList.remove('hidden'); m.classList.add('flex');
+  };
+  window.closeLinkedInPost = function () {
+    var m = document.getElementById('li-modal'); if (!m) return;
+    m.classList.add('hidden'); m.classList.remove('flex');
+    document.getElementById('li-frame').src = '';
+  };
+  tiles.forEach(function (t) {
+    function open() { window.openLinkedInPost(t.dataset.post, t.dataset.h); }
+    t.addEventListener('click', open);
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.closeLinkedInPost(); });
+})();
+</script>
+
 </body>
 </html>
