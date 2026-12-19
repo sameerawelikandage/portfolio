@@ -551,6 +551,7 @@
     <button onclick="closeCertLightbox()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded flex items-center justify-center border z-10" style="border-color:var(--border-strong); color:var(--text-muted); background:var(--panel)"><i class="fa-solid fa-xmark"></i></button>
     <p id="cl-title" class="font-mono text-xs mb-4 pr-12" style="color:var(--text-faint)"></p>
     <img id="cl-img" src="" alt="" class="w-full max-h-[65vh] object-contain rounded" style="background:var(--panel-2)">
+    <p id="cl-msg" class="font-mono text-xs mt-3" style="color:var(--text-faint)"></p>
     <div id="cl-nav" class="hidden items-center justify-between mt-3">
       <button onclick="stepCert(-1)" aria-label="Previous page" class="btn btn-outline" style="padding:.5rem .9rem"><i class="fa-solid fa-chevron-left"></i></button>
       <span id="cl-count" class="font-mono text-xs" style="color:var(--text-faint)"></span>
@@ -614,7 +615,10 @@
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Data Center & Networking Administration</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">VTC</p>
-        <a href="assets/documents/certificates/DNA%20Letter.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--border)">
+          <a href="assets/documents/certificates/DNA.PNG" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+          <a href="assets/documents/certificates/DNA%20Letter.PNG" target="_blank" class="cert-verify" data-title="Data Center &amp; Networking Administration — Transcript" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-file-lines"></i> VIEW TRANSCRIPT</a>
+        </div>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
@@ -745,7 +749,7 @@
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">ISC2 CC Online Self-Paced Training</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">ISC2 · 2023</p>
-        <a href="assets/documents/certificates/31.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CC.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-aos="fade-up">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
