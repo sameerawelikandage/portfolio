@@ -156,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------------- project detail modal ---------------- */
   const PROJECTS = {
     p1: {
+      icon: 'fa-video',
       title: 'Data Network, CCTV & PABX System',
       client: 'Engineers Office, Mathugama',
       image: 'assets/images/cctv/zonal-3.jpg',
@@ -169,6 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
       handover: 'assets/documents/projects/p1-handover-document.pdf'
     },
     p2: {
+      icon: 'fa-video',
       title: 'Multi-Site CCTV Installation',
       client: 'Craft Lanka — 10 Shops & Stores',
       image: 'assets/images/cctv/zonal-1.jpg',
@@ -182,6 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
       handover: 'assets/documents/projects/p2-handover-document.pdf'
     },
     p3: {
+      icon: 'fa-network-wired',
       title: 'Data Network & PABX Integration',
       client: 'Department of Revenue, Kalutara',
       image: 'https://picsum.photos/seed/wslproj3/800/500',
@@ -195,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
       handover: 'assets/documents/projects/p3-handover-document.pdf'
     },
     p4: {
+      icon: 'fa-phone-volume',
       title: 'PABX System Deployment',
       client: 'COOP Head Office (Colombo) & Waste Management Authority, Karadiyana',
       image: 'https://picsum.photos/seed/wslproj4/800/500',
@@ -208,6 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
       handover: 'assets/documents/projects/p4-handover-document.pdf'
     },
     p5: {
+      icon: 'fa-database',
       title: 'Data Storage & Backup System',
       client: 'Information Technology Resources Development Authority — W.P',
       image: 'https://picsum.photos/seed/wslproj5/800/500',
@@ -221,6 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
       handover: 'assets/documents/projects/p5-handover-document.pdf'
     },
     p6: {
+      icon: 'fa-wifi',
       title: 'Multi-Institution LAN/WLAN Rollout',
       client: 'Information Technology Resources Development Authority — Multiple Government Sites',
       image: 'https://picsum.photos/seed/wslproj6/800/500',
@@ -232,21 +238,69 @@ document.addEventListener('DOMContentLoaded', () => {
       tech: ['LAN/WLAN', 'Multi-Site'],
       map: 'assets/documents/projects/p6-site-map.pdf',
       handover: 'assets/documents/projects/p6-handover-document.pdf'
+    },
+    p7: {
+      icon: 'fa-server',
+      title: 'Data Center',
+      client: 'Western Province Building',
+      status: 'COMPLETED',
+      description: 'Data center implementation for the Western Province Building.',
+      tech: ['Data Center'],
+      gallery: false
+    },
+    p8: {
+      icon: 'fa-tower-cell',
+      title: 'MSAN & Telecommunication System',
+      client: 'Western Province Building',
+      status: 'COMPLETED',
+      description: 'MSAN and telecommunication system implementation for the Western Province Building.',
+      tech: ['MSAN', 'Telecommunication'],
+      gallery: false
+    },
+    p9: {
+      icon: 'fa-shield-halved',
+      title: 'System Administration & Firewall',
+      client: 'Western Province Building',
+      status: 'COMPLETED',
+      description: 'System administration and firewall implementation for the Western Province Building.',
+      tech: ['System Administration', 'Firewall'],
+      gallery: false
+    },
+    p10: {
+      icon: 'fa-sitemap',
+      title: 'LAN Implementation',
+      client: 'Zonal Education Office, Gampaha',
+      status: 'COMPLETED',
+      description: 'Local area network (LAN) implementation for the Zonal Education Office, Gampaha.',
+      tech: ['LAN'],
+      gallery: false
     }
   };
 
   window.openProject = function (id) {
     const p = PROJECTS[id];
     if (!p) return;
-    document.getElementById('pm-image').src = p.image;
-    document.getElementById('pm-image').alt = p.title;
+    const pmImg = document.getElementById('pm-image');
+    const pmBanner = document.getElementById('pm-banner');
+    pmBanner.querySelector('i').className = 'fa-solid ' + (p.icon || 'fa-diagram-project');
+    const showBanner = () => { pmImg.style.display = 'none'; pmBanner.style.display = 'flex'; };
+    pmImg.onerror = showBanner;
+    if (p.image && !/picsum\.photos/.test(p.image)) {
+      pmBanner.style.display = 'none'; pmImg.style.display = '';
+      pmImg.src = p.image; pmImg.alt = p.title;
+    } else { showBanner(); }
     document.getElementById('pm-status').textContent = p.status;
     document.getElementById('pm-title').textContent = p.title;
     document.getElementById('pm-client').textContent = p.client;
-    document.getElementById('pm-desc').textContent = p.description;
-    document.getElementById('pm-challenge').textContent = p.challenge;
-    document.getElementById('pm-solution').textContent = p.solution;
-    document.getElementById('pm-outcome').textContent = p.outcome;
+    const setField = (elId, val) => {
+      const el = document.getElementById(elId);
+      el.textContent = val || '';
+      el.parentElement.style.display = val ? '' : 'none';   // hide sections that have no content
+    };
+    setField('pm-desc', p.description);
+    setField('pm-challenge', p.challenge);
+    setField('pm-solution', p.solution);
+    setField('pm-outcome', p.outcome);
     const techWrap = document.getElementById('pm-tech');
     techWrap.innerHTML = '';
     p.tech.forEach(t => {
@@ -257,9 +311,19 @@ document.addEventListener('DOMContentLoaded', () => {
       span.textContent = t;
       techWrap.appendChild(span);
     });
-    document.getElementById('pm-gallery-btn').onclick = () => window.openProjectGallery(id);
-    document.getElementById('pm-map-btn').href = p.map;
-    document.getElementById('pm-handover-btn').href = p.handover;
+    const gBtn = document.getElementById('pm-gallery-btn');
+    const mBtn = document.getElementById('pm-map-btn');
+    const hBtn = document.getElementById('pm-handover-btn');
+    gBtn.onclick = () => window.openProjectGallery(id);
+    if (p.map) mBtn.href = p.map;
+    if (p.handover) hBtn.href = p.handover;
+    gBtn.style.display = p.gallery === false ? 'none' : '';
+    mBtn.style.display = p.map ? '' : 'none';
+    hBtn.style.display = p.handover ? '' : 'none';
+    const anyAction = p.gallery !== false || p.map || p.handover;
+    gBtn.parentElement.style.display = anyAction ? '' : 'none';
+    const hl = document.querySelector('#project-modal .hairline');
+    if (hl) hl.style.display = anyAction ? '' : 'none';
     const modal = document.getElementById('project-modal');
     modal.classList.remove('hidden');
     modal.classList.add('flex');
