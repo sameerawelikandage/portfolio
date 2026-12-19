@@ -52,9 +52,9 @@
       <li><a href="#about" class="nav-link">ABOUT</a></li>
       <li><a href="#skills" class="nav-link">SKILLS</a></li>
       <li><a href="#experience" class="nav-link">EXPERIENCE</a></li>
-      <li><a href="#projects" class="nav-link">PROJECTS</a></li>
       <li><a href="#certifications" class="nav-link">CERTS</a></li>
       <li><a href="#training" class="nav-link">TRAINING</a></li>
+      <li><a href="#projects" class="nav-link">PROJECTS</a></li>
       <li><a href="#services" class="nav-link">SERVICES</a></li>
       <li><a href="#gallery" class="nav-link">GALLERY</a></li>
       <li><a href="#testimonials" class="nav-link">REFS</a></li>
@@ -76,9 +76,9 @@
     <a href="#about" class="nav-link">ABOUT</a>
     <a href="#skills" class="nav-link">SKILLS</a>
     <a href="#experience" class="nav-link">EXPERIENCE</a>
-    <a href="#projects" class="nav-link">PROJECTS</a>
     <a href="#certifications" class="nav-link">CERTS</a>
     <a href="#training" class="nav-link">TRAINING</a>
+    <a href="#projects" class="nav-link">PROJECTS</a>
     <a href="#services" class="nav-link">SERVICES</a>
     <a href="#gallery" class="nav-link">GALLERY</a>
     <a href="#testimonials" class="nav-link">REFS</a>
@@ -113,7 +113,7 @@
 
       <!-- social row -->
       <div class="flex gap-3 mb-10">
-        <a href="#" class="social-icon" title="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="#" class="social-icon" title="GitHub (add your URL)"><i class="fa-brands fa-github"></i></a>
         <a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener" class="social-icon" title="Credly"><i class="fa-solid fa-award"></i></a>
         <a href="https://wa.me/94713249244" target="_blank" rel="noopener" class="social-icon" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -408,93 +408,6 @@
   </div>
 </section>
 
-<!-- ================= PROJECTS ================= -->
-<section id="projects" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
-  <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ projects --ls</p>
-    <h2 class="section-title text-3xl md:text-4xl mb-14">Key Project Implementations</h2>
-
-    <p class="font-mono text-xs mb-8" style="color:var(--text-faint)">// click a project to view full details</p>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
-
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p1')" tabindex="0" role="button" aria-label="View Data Network, CCTV & PABX System details">
-        <div class="relative">
-          <img src="assets/images/cctv/zonal-4.jpg" class="w-full h-44 object-cover" alt="Data Network, CCTV & PABX System — Engineers Office, Mathugama" loading="lazy">
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p1')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Network, CCTV &amp; PABX System</h3>
-          <p class="font-mono text-xs text-signal">Engineers Office, Mathugama</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p2')" tabindex="0" role="button" aria-label="View Multi-Site CCTV Installation details">
-        <div class="relative">
-          <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-44 object-cover" alt="Multi-Site CCTV Installation — Craft Lanka" loading="lazy">
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p2')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Multi-Site CCTV Installation</h3>
-          <p class="font-mono text-xs text-signal">Craft Lanka — 10 Shops &amp; Stores</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p3')" tabindex="0" role="button" aria-label="View Data Network & PABX Integration details">
-        <div class="relative">
-          <img src="https://picsum.photos/seed/wslproj3/800/500" class="w-full h-44 object-cover" alt="Data Network & PABX Integration — Department of Revenue, Kalutara" loading="lazy">
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p3')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Network &amp; PABX Integration</h3>
-          <p class="font-mono text-xs text-signal">Department of Revenue, Kalutara</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p4')" tabindex="0" role="button" aria-label="View PABX System Deployment details">
-        <div class="relative">
-          <img src="https://picsum.photos/seed/wslproj4/800/500" class="w-full h-44 object-cover" alt="PABX System Deployment — COOP Head Office & Waste Management Authority" loading="lazy">
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p4')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">PABX System Deployment</h3>
-          <p class="font-mono text-xs text-signal">COOP Head Office &amp; Waste Management Authority</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p5')" tabindex="0" role="button" aria-label="View Data Storage & Backup System details">
-        <div class="relative">
-          <img src="https://picsum.photos/seed/wslproj5/800/500" class="w-full h-44 object-cover" alt="Data Storage & Backup System — ITRDA" loading="lazy">
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p5')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Storage &amp; Backup System</h3>
-          <p class="font-mono text-xs text-signal">ITRDA — W.P</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p6')" tabindex="0" role="button" aria-label="View Multi-Institution LAN/WLAN Rollout details">
-        <div class="relative">
-          <img src="https://picsum.photos/seed/wslproj6/800/500" class="w-full h-44 object-cover" alt="Multi-Institution LAN/WLAN Rollout — ITRDA Government Sites" loading="lazy">
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p6')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Multi-Institution LAN/WLAN Rollout</h3>
-          <p class="font-mono text-xs text-signal">ITRDA — Multiple Government Sites</p>
-        </div>
-      </div>
-    </div>
-
-    <p class="mt-8 text-sm font-mono" style="color:var(--text-faint)">// CCTV project photos are live — the other four still use placeholder images until real photos are added</p>
-  </div>
-</section>
-
 <!-- ================= PROJECT MODAL ================= -->
 <div id="project-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4" onclick="if(event.target===this) closeProject()">
   <div class="panel max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 relative">
@@ -562,7 +475,7 @@
 </div>
 
 <!-- ================= CERTIFICATIONS ================= -->
-<section id="certifications" class="relative py-24 px-5 md:px-8">
+<section id="certifications" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
     <p class="eyebrow mb-3">$ credentials --verify</p>
     <h2 class="section-title text-3xl md:text-4xl mb-2">Credentials & Qualifications</h2>
@@ -585,7 +498,10 @@
         <i class="fa-solid fa-graduation-cap text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">BSc (Hons) Computer Networks & Security</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Wrexham University, UK</p>
-        <a href="assets/documents/certificates/BSc.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--border)">
+          <a href="assets/documents/certificates/BSC.PNG" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+          <a href="assets/documents/certificates/UGC.PNG" data-title="BSc (Hons) Computer Networks &amp; Security — UGC Approval" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-file-lines"></i> UGC APPROVAL</a>
+        </div>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="degree" data-aos="fade-up">
         <i class="fa-solid fa-graduation-cap text-signal mb-3"></i>
@@ -597,7 +513,10 @@
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CCNA — Cisco Certified Network Associate</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">National Youth Services Council</p>
-        <a href="assets/documents/certificates/CCNA%20SMB.PNG" data-pages="assets/documents/certificates/CCNA%20SMB.PNG|assets/documents/certificates/CCNA%20HSB.PNG|assets/documents/certificates/CCNA%20Routing%20%26%20SW.PNG|assets/documents/certificates/CCNA%20Design%20%26%20Network.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--border)">
+          <a href="assets/documents/certificates/CCNA%20SMB.PNG" data-pages="assets/documents/certificates/CCNA%20SMB.PNG|assets/documents/certificates/CCNA%20HSB.PNG|assets/documents/certificates/CCNA%20Routing%20%26%20SW.PNG|assets/documents/certificates/CCNA%20Design%20%26%20Network.PNG" data-labels="SMB|HSB|Routing &amp; SW|Design &amp; Network" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+          <a href="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG" data-pages="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG|assets/documents/certificates/CCNA%20HSB%20Transipt.PNG|assets/documents/certificates/CCNA%20Designing%20%26%20Network%20Trancipt.PNG" data-labels="SMB|HSB|Designing &amp; Network" data-title="CCNA — Cisco Certified Network Associate — Transcript" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-file-lines"></i> VIEW TRANSCRIPT</a>
+        </div>
       </div>
       <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
@@ -720,7 +639,7 @@
 </section>
 
 <!-- ================= PROFESSIONAL TRAINING ================= -->
-<section id="training" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
+<section id="training" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
     <p class="eyebrow mb-3">$ training --log</p>
     <h2 class="section-title text-3xl md:text-4xl mb-2">Professional Training</h2>
@@ -764,6 +683,93 @@
         <a href="assets/documents/certificates/Training%20SLT.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
+  <div class="max-w-7xl mx-auto">
+    <p class="eyebrow mb-3">$ projects --ls</p>
+    <h2 class="section-title text-3xl md:text-4xl mb-14">Key Project Implementations</h2>
+
+    <p class="font-mono text-xs mb-8" style="color:var(--text-faint)">// click a project to view full details</p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p1')" tabindex="0" role="button" aria-label="View Data Network, CCTV & PABX System details">
+        <div class="relative">
+          <img src="assets/images/cctv/zonal-4.jpg" class="w-full h-44 object-cover" alt="Data Network, CCTV & PABX System — Engineers Office, Mathugama" loading="lazy">
+          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p1')"><i class="fa-solid fa-images"></i> Gallery</span>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Network, CCTV &amp; PABX System</h3>
+          <p class="font-mono text-xs text-signal">Engineers Office, Mathugama</p>
+        </div>
+      </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p2')" tabindex="0" role="button" aria-label="View Multi-Site CCTV Installation details">
+        <div class="relative">
+          <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-44 object-cover" alt="Multi-Site CCTV Installation — Craft Lanka" loading="lazy">
+          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p2')"><i class="fa-solid fa-images"></i> Gallery</span>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Multi-Site CCTV Installation</h3>
+          <p class="font-mono text-xs text-signal">Craft Lanka — 10 Shops &amp; Stores</p>
+        </div>
+      </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p3')" tabindex="0" role="button" aria-label="View Data Network & PABX Integration details">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/wslproj3/800/500" class="w-full h-44 object-cover" alt="Data Network & PABX Integration — Department of Revenue, Kalutara" loading="lazy">
+          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p3')"><i class="fa-solid fa-images"></i> Gallery</span>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Network &amp; PABX Integration</h3>
+          <p class="font-mono text-xs text-signal">Department of Revenue, Kalutara</p>
+        </div>
+      </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p4')" tabindex="0" role="button" aria-label="View PABX System Deployment details">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/wslproj4/800/500" class="w-full h-44 object-cover" alt="PABX System Deployment — COOP Head Office & Waste Management Authority" loading="lazy">
+          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p4')"><i class="fa-solid fa-images"></i> Gallery</span>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">PABX System Deployment</h3>
+          <p class="font-mono text-xs text-signal">COOP Head Office &amp; Waste Management Authority</p>
+        </div>
+      </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p5')" tabindex="0" role="button" aria-label="View Data Storage & Backup System details">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/wslproj5/800/500" class="w-full h-44 object-cover" alt="Data Storage & Backup System — ITRDA" loading="lazy">
+          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p5')"><i class="fa-solid fa-images"></i> Gallery</span>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Storage &amp; Backup System</h3>
+          <p class="font-mono text-xs text-signal">ITRDA — W.P</p>
+        </div>
+      </div>
+
+      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p6')" tabindex="0" role="button" aria-label="View Multi-Institution LAN/WLAN Rollout details">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/wslproj6/800/500" class="w-full h-44 object-cover" alt="Multi-Institution LAN/WLAN Rollout — ITRDA Government Sites" loading="lazy">
+          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p6')"><i class="fa-solid fa-images"></i> Gallery</span>
+          <span class="proj-status-badge">COMPLETED</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Multi-Institution LAN/WLAN Rollout</h3>
+          <p class="font-mono text-xs text-signal">ITRDA — Multiple Government Sites</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-8 text-sm font-mono" style="color:var(--text-faint)">// CCTV project photos are live — the other four still use placeholder images until real photos are added</p>
   </div>
 </section>
 
@@ -859,15 +865,38 @@
   </div>
 </section>
 
-<!-- ================= BLOG (placeholder) ================= -->
+<!-- ================= BLOG (LinkedIn posts) ================= -->
 <section id="blog" class="relative py-24 px-5 md:px-8">
-  <div class="max-w-7xl mx-auto text-center">
-    <p class="eyebrow mb-3 justify-center">$ blog --status</p>
-    <h2 class="section-title text-3xl md:text-4xl mb-4">Blog</h2>
-    <p class="max-w-lg mx-auto mb-8" style="color:var(--text-muted)">Notes on networking, cybersecurity, Windows Server and cloud — writing in progress.</p>
-    <div class="panel inline-block px-8 py-6" data-aos="zoom-in">
-      <span class="led led-acting inline-block mr-2"></span>
-      <span class="font-mono text-sm text-amber">FIRST ARTICLES COMING SOON</span>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center">
+      <p class="eyebrow mb-3 justify-center">$ blog --linkedin</p>
+      <h2 class="section-title text-3xl md:text-4xl mb-4">Blog</h2>
+      <p class="max-w-lg mx-auto mb-10" style="color:var(--text-muted)">Notes on networking, cybersecurity, Windows Server and cloud — shared on LinkedIn.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.5rem">
+      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530001643212296192?collapsed=1" height="522" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
+        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7530001643212296192" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      </div>
+      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530188570733563904?collapsed=1" height="589" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
+        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7530188570733563904" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      </div>
+      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532454656820830208?collapsed=1" height="555" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
+        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7532454656820830208" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      </div>
+      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532455051118813184?collapsed=1" height="555" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
+        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7532455051118813184" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      </div>
+      <div class="panel p-3" style="flex:0 1 528px;width:100%;max-width:528px" data-aos="fade-up">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532451827049451520?collapsed=1" height="606" width="100%" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
+        <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7532451827049451520" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;color:var(--signal);margin-top:.75rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+      </div>
+    </div>
+    <div class="text-center mt-10">
+      <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-linkedin-in"></i> FOLLOW ON LINKEDIN</a>
     </div>
   </div>
 </section>
@@ -909,7 +938,7 @@
           <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">LOCATION</p><span class="text-sm" style="color:var(--text)">Bombuwala, Kalutara, Sri Lanka</span></div>
         </div>
         <div class="flex gap-3 pt-2">
-          <a href="#" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
           <a href="#" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="GitHub (add your URL)"><i class="fa-brands fa-github"></i></a>
           <a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="Credly"><i class="fa-solid fa-award"></i></a>
           <a href="https://wa.me/94713249244" target="_blank" rel="noopener" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -955,7 +984,7 @@
       <li><a href="#contact" class="hover:text-signal">Contact</a></li>
     </ul>
     <div class="flex gap-3">
-      <a href="#" class="social-icon w-9 h-9 text-xs" title="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="social-icon w-9 h-9 text-xs" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
       <a href="#" class="social-icon w-9 h-9 text-xs" title="GitHub (add your URL)"><i class="fa-brands fa-github"></i></a>
       <a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener" class="social-icon w-9 h-9 text-xs" title="Credly"><i class="fa-solid fa-award"></i></a>
       <a href="https://wa.me/94713249244" target="_blank" rel="noopener" class="social-icon w-9 h-9 text-xs" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
