@@ -21,8 +21,6 @@
 
 <!-- Tailwind (utility layer only — visual identity lives in style.css) -->
 <script src="https://cdn.tailwindcss.com"></script>
-<!-- AOS -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <!-- Swiper -->
@@ -49,18 +47,20 @@
 .project-banner i{font-size:2.8rem;color:var(--signal);filter:drop-shadow(0 0 14px rgba(58,217,195,0.45));}
 </style>
 <script>
+setTimeout(function(){ if (document.body) document.body.classList.add('ready'); }, 4500);
 function projImgFallback(img){
   var d=document.createElement('div'); d.className='project-banner';
   d.innerHTML='<i class="fa-solid '+(img.getAttribute('data-icon')||'fa-diagram-project')+'"></i>';
   if(img.parentNode) img.parentNode.replaceChild(d,img);
 }
 </script>
+<noscript><style>.hero-seq{opacity:1}</style></noscript>
 </head>
 <body data-theme="dark" class="antialiased">
 
 <!-- ================= LOADER ================= -->
 <div id="loader">
-  <span class="font-mono text-[.75rem] tracking-[.2em]" style="color:var(--text-muted)">ESTABLISHING CONNECTION…</span>
+  <span class="font-mono text-[.75rem] tracking-[.2em]" style="color:var(--text-muted)">Loading…</span>
   <div class="loader-bar"><span></span></div>
 </div>
 
@@ -74,23 +74,19 @@ function projImgFallback(img){
       WSL<span class="text-signal">.</span><span class="font-mono text-xs align-top" style="color:var(--text-faint)">net</span>
     </a>
     <ul class="hidden lg:flex items-center gap-8">
-      <li><a href="#home" class="nav-link active">HOME</a></li>
-      <li><a href="#about" class="nav-link">ABOUT</a></li>
-      <li><a href="#skills" class="nav-link">SKILLS</a></li>
-      <li><a href="#experience" class="nav-link">EXPERIENCE</a></li>
-      <li><a href="#certifications" class="nav-link">CERTS</a></li>
-      <li><a href="#training" class="nav-link">TRAINING</a></li>
-      <li><a href="#projects" class="nav-link">PROJECTS</a></li>
-      <li><a href="#services" class="nav-link">SERVICES</a></li>
-      <li><a href="#gallery" class="nav-link">GALLERY</a></li>
-      <li><a href="#testimonials" class="nav-link">REFS</a></li>
-      <li><a href="#contact" class="nav-link">CONTACT</a></li>
+      <li><a href="#about" class="nav-link" data-sections="about skills experience">About</a></li>
+      <li><a href="#certifications" class="nav-link" data-sections="certifications training">Credentials</a></li>
+      <li><a href="#projects" class="nav-link" data-sections="projects">Projects</a></li>
+      <li><a href="#services" class="nav-link" data-sections="services">Services</a></li>
+      <li><a href="#gallery" class="nav-link" data-sections="achievements gallery">Gallery</a></li>
+      <li><a href="#articles" class="nav-link" data-sections="articles">Articles</a></li>
+      <li><a href="#testimonials" class="nav-link" data-sections="testimonials">References</a></li>
     </ul>
     <div class="flex items-center gap-3">
       <button id="theme-toggle" aria-label="Toggle color theme" class="w-10 h-10 flex items-center justify-center rounded border" style="border-color:var(--border-strong); color:var(--signal)">
         <i class="fa-solid fa-moon text-sm" id="theme-icon"></i>
       </button>
-      <a href="#contact" class="btn btn-primary hidden md:inline-flex">HIRE_ME</a>
+      <a href="#contact" class="btn btn-primary hidden md:inline-flex">Contact me</a>
       <button id="menu-toggle" class="lg:hidden w-10 h-10 flex items-center justify-center rounded border" style="border-color:var(--border-strong)">
         <i class="fa-solid fa-bars"></i>
       </button>
@@ -98,17 +94,14 @@ function projImgFallback(img){
   </nav>
   <!-- mobile menu -->
   <div id="mobile-menu" class="lg:hidden hidden flex-col px-5 pb-6 gap-4" style="background:var(--bg)">
-    <a href="#home" class="nav-link">HOME</a>
-    <a href="#about" class="nav-link">ABOUT</a>
-    <a href="#skills" class="nav-link">SKILLS</a>
-    <a href="#experience" class="nav-link">EXPERIENCE</a>
-    <a href="#certifications" class="nav-link">CERTS</a>
-    <a href="#training" class="nav-link">TRAINING</a>
-    <a href="#projects" class="nav-link">PROJECTS</a>
-    <a href="#services" class="nav-link">SERVICES</a>
-    <a href="#gallery" class="nav-link">GALLERY</a>
-    <a href="#testimonials" class="nav-link">REFS</a>
-    <a href="#contact" class="nav-link">CONTACT</a>
+    <a href="#about" class="nav-link" data-sections="about skills experience">About</a>
+    <a href="#certifications" class="nav-link" data-sections="certifications training">Credentials</a>
+    <a href="#projects" class="nav-link" data-sections="projects">Projects</a>
+    <a href="#services" class="nav-link" data-sections="services">Services</a>
+    <a href="#gallery" class="nav-link" data-sections="achievements gallery">Gallery</a>
+    <a href="#articles" class="nav-link" data-sections="articles">Articles</a>
+    <a href="#testimonials" class="nav-link" data-sections="testimonials">References</a>
+    <a href="#contact" class="nav-link" data-sections="contact">Contact</a>
   </div>
 </header>
 
@@ -116,29 +109,29 @@ function projImgFallback(img){
 <section id="home" class="relative pt-24 md:pt-28 pb-16 px-5 md:px-8 overflow-hidden">
   <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-14 items-start relative z-10">
     <!-- left: identity -->
-    <div data-aos="fade-up">
-      <p class="eyebrow mb-6">SESSION ESTABLISHED · KALUTARA, LK</p>
-      <h1 class="font-display font-bold leading-[1.05] text-4xl md:text-6xl mb-5" style="color:var(--text)">
-        WELIKANDAGE<br>SAMEERA <span class="text-signal">LAKMAL</span>
+    <div>
+      <p class="hero-seq eyebrow mb-6" style="--i:0">Based in Kalutara, Sri Lanka</p>
+      <h1 class="hero-seq font-display font-bold leading-[1.05] text-4xl md:text-6xl mb-5" style="--i:1;color:var(--text)">
+        Welikandage<br>Sameera Lakmal
       </h1>
-      <div class="font-mono text-lg md:text-xl mb-6" style="color:var(--text-muted)">
+      <div class="hero-seq font-mono text-lg md:text-xl mb-6" style="--i:2;color:var(--text-muted)">
         <span style="color:var(--signal)">&gt;</span> <span id="typed"></span><span class="animate-pulse" style="color:var(--signal)">_</span>
       </div>
-      <p class="max-w-lg mb-9 leading-relaxed" style="color:var(--text-muted)">
+      <p class="hero-seq max-w-lg mb-9 leading-relaxed" style="--i:3;color:var(--text-muted)">
         IT professional with 8+ years designing, deploying and securing enterprise networks
         across government and private-sector environments — from routing &amp; switching to
         Active Directory, Microsoft 365 and endpoint security.
       </p>
-      <div class="flex flex-wrap gap-4 mb-14">
+      <div class="hero-seq flex flex-wrap gap-4 mb-14" style="--i:4">
         <a href="assets/documents/Welikandage_Sameera_Lakmal_CV.pdf" download class="btn btn-primary">
-          <i class="fa-solid fa-download"></i> DOWNLOAD_CV
+          <i class="fa-solid fa-download"></i> Download CV
         </a>
-        <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> CONTACT_ME</a>
-        <a href="#projects" class="btn btn-outline"><i class="fa-solid fa-diagram-project"></i> VIEW_WORK</a>
+        <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> Contact me</a>
+        <a href="#projects" class="btn btn-outline"><i class="fa-solid fa-diagram-project"></i> View work</a>
       </div>
 
       <!-- social row -->
-      <div class="flex gap-3 mb-10">
+      <div class="hero-seq flex gap-3 mb-10" style="--i:5">
         <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="#" class="social-icon" title="GitHub (add your URL)"><i class="fa-brands fa-github"></i></a>
         <a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener" class="social-icon" title="Credly"><i class="fa-solid fa-award"></i></a>
@@ -146,48 +139,40 @@ function projImgFallback(img){
       </div>
 
       <!-- status strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="hero-seq grid grid-cols-2 sm:grid-cols-4 gap-3" style="--i:6">
         <div class="panel stat-card p-4">
-          <div class="flex items-center gap-2 mb-2"><span class="led led-online"></span><span class="font-mono text-xs tracking-wide" style="color:var(--text-faint)">EXP</span></div>
-          <div class="stat-num text-3xl md:text-4xl" data-count="8">0</div>
-          <div class="font-mono text-xs mt-1" style="color:var(--text-faint)">+ YEARS</div>
+          <div class="stat-num text-3xl md:text-4xl"><span data-count="8">0</span>+</div>
+          <div class="text-sm mt-1" style="color:var(--text-muted)">Years of experience</div>
         </div>
         <div class="panel stat-card p-4">
-          <div class="flex items-center gap-2 mb-2"><span class="led led-online"></span><span class="font-mono text-xs tracking-wide" style="color:var(--text-faint)">CERT</span></div>
-          <div class="stat-num text-3xl md:text-4xl" data-count="20">0</div>
-          <div class="font-mono text-xs mt-1" style="color:var(--text-faint)">+ EARNED</div>
+          <div class="stat-num text-3xl md:text-4xl"><span data-count="20">0</span>+</div>
+          <div class="text-sm mt-1" style="color:var(--text-muted)">Certifications earned</div>
         </div>
         <div class="panel stat-card p-4">
-          <div class="flex items-center gap-2 mb-2"><span class="led led-online"></span><span class="font-mono text-xs tracking-wide" style="color:var(--text-faint)">PROJ</span></div>
-          <div class="stat-num text-3xl md:text-4xl" data-count="10">0</div>
-          <div class="font-mono text-xs mt-1" style="color:var(--text-faint)">+ DELIVERED</div>
+          <div class="stat-num text-3xl md:text-4xl"><span data-count="10">0</span>+</div>
+          <div class="text-sm mt-1" style="color:var(--text-muted)">Projects delivered</div>
         </div>
         <div class="panel stat-card p-4">
-          <div class="flex items-center gap-2 mb-2"><span class="led led-online"></span><span class="font-mono text-xs tracking-wide" style="color:var(--text-faint)">USERS</span></div>
-          <div class="stat-num text-3xl md:text-4xl" data-count="1000">0</div>
-          <div class="font-mono text-xs mt-1" style="color:var(--text-faint)">+ SUPPORTED</div>
+          <div class="stat-num text-3xl md:text-4xl"><span data-count="1000">0</span>+</div>
+          <div class="text-sm mt-1" style="color:var(--text-muted)">Users supported</div>
         </div>
       </div>
     </div>
 
     <!-- right: profile photo -->
-    <div class="relative" data-aos="fade-left" data-aos-delay="150">
+    <div class="relative hero-seq" style="--i:3">
 
       <!-- profile photo panel -->
       <div class="panel p-5 md:p-6">
-        <div class="flex items-center justify-between mb-4 font-mono text-[.7rem]" style="color:var(--text-faint)">
-          <span>profile.jpg</span>
-          <span class="flex items-center gap-1"><span class="led led-online"></span> ONLINE</span>
-        </div>
         <div class="relative">
           <img src="assets/images/profile3.jpg" alt="Welikandage Sameera Lakmal" class="w-full max-h-[440px] object-cover rounded-sm">
-          <span class="absolute top-3 left-3 panel px-3 py-1.5 font-mono text-[.65rem]" style="color:var(--signal)">8+ YRS EXP</span>
+          <span class="absolute top-3 left-3 panel px-3 py-1.5 font-mono text-[.65rem]" style="color:var(--signal)">8+ years experience</span>
           <span class="absolute bottom-3 right-3 panel px-3 py-1.5 font-mono text-[.65rem]" style="color:var(--text-muted)">Network Engineer</span>
         </div>
         <div class="hairline my-4"></div>
         <div class="flex items-center justify-between font-mono text-[.65rem]" style="color:var(--text-faint)">
           <span>Kalutara, LK</span>
-          <span class="text-signal">AVAILABLE FOR HIRE</span>
+          <span class="flex items-center gap-2 text-signal"><span class="led led-online"></span> Available for hire</span>
         </div>
       </div>
     </div>
@@ -197,23 +182,22 @@ function projImgFallback(img){
 <!-- ================= ABOUT ================= -->
 <section id="about" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ whoami</p>
     <h2 class="section-title text-3xl md:text-4xl mb-14">About Me</h2>
 
     <div class="grid lg:grid-cols-5 gap-12">
-      <div class="lg:col-span-2" data-aos="fade-right">
+      <div class="lg:col-span-2">
         <div class="panel p-2 max-w-sm">
           <img src="assets/images/profile.jpg" alt="Welikandage Sameera Lakmal" class="w-full rounded-sm grayscale-[10%]">
         </div>
         <div class="mt-6 space-y-3 font-mono text-sm" style="color:var(--text-muted)">
-          <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">LOCATION</span><span>Kalutara District, LK</span></div>
-          <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">ROLE</span><span>IT Assistant, ITRDA</span></div>
-          <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">LANGUAGES</span><span>Sinhala, English</span></div>
-          <div class="flex justify-between"><span style="color:var(--text-faint)">STATUS</span><span class="text-signal flex items-center gap-2"><span class="led led-online"></span>Open to opportunities</span></div>
+          <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">Location</span><span>Kalutara District, LK</span></div>
+          <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">Role</span><span>IT Assistant, ITRDA</span></div>
+          <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">Languages</span><span>Sinhala, English</span></div>
+          <div class="flex justify-between"><span style="color:var(--text-faint)">Status</span><span class="text-signal flex items-center gap-2"><span class="led led-online"></span>Open to opportunities</span></div>
         </div>
       </div>
 
-      <div class="lg:col-span-3" data-aos="fade-left">
+      <div class="lg:col-span-3">
         <p class="text-lg leading-relaxed mb-6" style="color:var(--text)">
           IT professional with over 8 years of experience across public and private sector
           organizations, specialising in Windows Server administration, Active Directory,
@@ -228,12 +212,12 @@ function projImgFallback(img){
         </p>
 
         <div class="grid sm:grid-cols-2 gap-4 mt-8">
-          <div class="panel p-5 panel-hover">
+          <div class="panel p-5">
             <i class="fa-solid fa-bullseye text-signal mb-3"></i>
             <h3 class="font-display font-semibold mb-2" style="color:var(--text)">Mission</h3>
             <p class="text-sm" style="color:var(--text-muted)">Keep critical infrastructure running — reliable, secure, well-documented, and built to scale with the organisation.</p>
           </div>
-          <div class="panel p-5 panel-hover">
+          <div class="panel p-5">
             <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
             <h3 class="font-display font-semibold mb-2" style="color:var(--text)">Core Values</h3>
             <p class="text-sm" style="color:var(--text-muted)">Precision in documentation, ownership of every ticket, and security treated as a default — not an afterthought.</p>
@@ -242,7 +226,7 @@ function projImgFallback(img){
 
         <!-- journey timeline (compact) -->
         <div class="mt-10">
-          <h3 class="font-mono text-xs tracking-[.15em] mb-5" style="color:var(--text-faint)">PROFESSIONAL JOURNEY</h3>
+          <h3 class="font-mono text-xs tracking-wide mb-5" style="color:var(--text-faint)">Professional journey</h3>
           <div class="flex flex-wrap gap-x-8 gap-y-4 font-mono text-xs" style="color:var(--text-muted)">
             <div><span class="text-signal">2015</span> · SLT Network Technician</div>
             <div><span class="text-signal">2016</span> · Luminex Technician</div>
@@ -260,13 +244,12 @@ function projImgFallback(img){
 <!-- ================= SKILLS ================= -->
 <section id="skills" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ skills --list</p>
     <h2 class="section-title text-3xl md:text-4xl mb-14">Technical Skills</h2>
 
     <div class="grid md:grid-cols-2 gap-x-16 gap-y-10" id="skills-grid-wrap">
       <!-- Networking -->
-      <div data-aos="fade-up">
-        <h3 class="font-mono text-xs tracking-[.15em] mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-network-wired text-signal"></i> NETWORKING</h3>
+      <div>
+        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-network-wired text-signal"></i> Networking</h3>
         <div class="space-y-3">
           <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Network Troubleshooting &amp; Fault Diagnosis</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
           <div class="skill-row" data-percent="90"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Multi-Site / Multi-Institution Network Support</span><span class="skill-percent text-xs text-signal">90%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
@@ -277,8 +260,8 @@ function projImgFallback(img){
         </div>
       </div>
       <!-- Systems -->
-      <div data-aos="fade-up" data-aos-delay="100">
-        <h3 class="font-mono text-xs tracking-[.15em] mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-server text-signal"></i> SYSTEMS &amp; CLOUD</h3>
+      <div>
+        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-server text-signal"></i> Systems &amp; cloud</h3>
         <div class="space-y-3">
           <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Windows Server Administration</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
           <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Active Directory &amp; Group Policy</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
@@ -287,8 +270,8 @@ function projImgFallback(img){
         </div>
       </div>
       <!-- Cybersecurity -->
-      <div data-aos="fade-up">
-        <h3 class="font-mono text-xs tracking-[.15em] mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-shield-halved text-signal"></i> CYBERSECURITY</h3>
+      <div>
+        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-shield-halved text-signal"></i> Cybersecurity</h3>
         <div class="space-y-3">
           <div class="skill-row" data-percent="90"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">User Account, Email &amp; Access Management (Domain Controller)</span><span class="skill-percent text-xs text-signal">90%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
           <div class="skill-row" data-percent="85"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Endpoint Security (Kaspersky)</span><span class="skill-percent text-xs text-signal">85%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
@@ -297,8 +280,8 @@ function projImgFallback(img){
         </div>
       </div>
       <!-- Support & Field Operations -->
-      <div data-aos="fade-up" data-aos-delay="100">
-        <h3 class="font-mono text-xs tracking-[.15em] mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-screwdriver-wrench text-signal"></i> SUPPORT &amp; FIELD OPERATIONS</h3>
+      <div>
+        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-screwdriver-wrench text-signal"></i> Support &amp; field operations</h3>
         <div class="space-y-3">
           <div class="skill-row" data-percent="95"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Hardware Installation, Repair &amp; Maintenance</span><span class="skill-percent text-xs text-signal">95%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
           <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">First &amp; Second-Level Technical Support</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
@@ -309,8 +292,8 @@ function projImgFallback(img){
         </div>
       </div>
       <!-- Operations -->
-      <div data-aos="fade-up" class="skills-hidden">
-        <h3 class="font-mono text-xs tracking-[.15em] mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-clipboard-list text-signal"></i> OPERATIONS</h3>
+      <div class="skills-hidden">
+        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-clipboard-list text-signal"></i> Operations</h3>
         <div class="space-y-3">
           <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Technical Documentation</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
           <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">ICT Project Coordination &amp; Procurement</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
@@ -319,8 +302,8 @@ function projImgFallback(img){
         </div>
       </div>
       <!-- Digital & Creative Services -->
-      <div data-aos="fade-up" data-aos-delay="100" class="skills-hidden">
-        <h3 class="font-mono text-xs tracking-[.15em] mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-palette text-signal"></i> DIGITAL &amp; CREATIVE SERVICES</h3>
+      <div class="skills-hidden">
+        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-palette text-signal"></i> Digital &amp; creative services</h3>
         <div class="space-y-3">
           <div class="skill-row" data-percent="80"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Social Media Marketing &amp; Digital Branding</span><span class="skill-percent text-xs text-signal">80%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
           <div class="skill-row" data-percent="75"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Website Design, Development &amp; Maintenance</span><span class="skill-percent text-xs text-signal">75%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
@@ -329,7 +312,7 @@ function projImgFallback(img){
       </div>
     </div>
     <div class="mt-10 text-center">
-      <button id="skills-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> SEE MORE</button>
+      <button id="skills-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> See more</button>
     </div>
   </div>
 </section>
@@ -337,17 +320,16 @@ function projImgFallback(img){
 <!-- ================= EXPERIENCE ================= -->
 <section id="experience" class="relative py-24 px-5 md:px-8">
   <div class="max-w-4xl mx-auto">
-    <p class="eyebrow mb-3">$ experience --timeline</p>
     <h2 class="section-title text-3xl md:text-4xl mb-4">Work Experience</h2>
     <p class="mb-14 font-mono text-xs" style="color:var(--text-faint)"><span class="led led-online" style="display:inline-block"></span> current &nbsp; <span class="led led-acting" style="display:inline-block"></span> acting role &nbsp; <span class="led led-idle" style="display:inline-block"></span> completed</p>
 
     <div class="timeline space-y-10">
-      <div class="timeline-item" data-aos="fade-up">
+      <div class="timeline-item">
         <div class="timeline-dot"><span class="led led-online"></span></div>
-        <div class="panel p-6 panel-hover">
+        <div class="panel p-6">
           <div class="flex flex-wrap justify-between gap-2 mb-2">
             <h3 class="font-display font-semibold" style="color:var(--text)">IT Assistant</h3>
-            <span class="font-mono text-xs text-signal">MAY 2026 — PRESENT</span>
+            <span class="font-mono text-xs text-signal">May 2026 – Present</span>
           </div>
           <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Information Technology Resources Development Authority — W.P</p>
           <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
@@ -357,12 +339,12 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="timeline-item" data-aos="fade-up">
+      <div class="timeline-item">
         <div class="timeline-dot"><span class="led led-acting"></span></div>
-        <div class="panel p-6 panel-hover">
+        <div class="panel p-6">
           <div class="flex flex-wrap justify-between gap-2 mb-2">
             <h3 class="font-display font-semibold" style="color:var(--text)">Network Administrator <span class="text-amber font-mono text-xs">(Acting)</span></h3>
-            <span class="font-mono text-xs text-amber">NOV 2025 — APR 2026</span>
+            <span class="font-mono text-xs text-amber">Nov 2025 – Apr 2026</span>
           </div>
           <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Information Technology Resources Development Authority — W.P</p>
           <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
@@ -374,12 +356,12 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="timeline-item" data-aos="fade-up">
+      <div class="timeline-item">
         <div class="timeline-dot"><span class="led led-idle"></span></div>
-        <div class="panel p-6 panel-hover">
+        <div class="panel p-6">
           <div class="flex flex-wrap justify-between gap-2 mb-2">
             <h3 class="font-display font-semibold" style="color:var(--text)">IT Assistant</h3>
-            <span class="font-mono text-xs" style="color:var(--text-faint)">OCT 2020 — OCT 2025</span>
+            <span class="font-mono text-xs" style="color:var(--text-faint)">Oct 2020 – Oct 2025</span>
           </div>
           <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Information Technology Resources Development Authority — W.P</p>
           <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
@@ -389,12 +371,12 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="timeline-item" data-aos="fade-up">
+      <div class="timeline-item">
         <div class="timeline-dot"><span class="led led-idle"></span></div>
-        <div class="panel p-6 panel-hover">
+        <div class="panel p-6">
           <div class="flex flex-wrap justify-between gap-2 mb-2">
             <h3 class="font-display font-semibold" style="color:var(--text)">Cable & ICT Technician</h3>
-            <span class="font-mono text-xs" style="color:var(--text-faint)">AUG 2018 — SEP 2020</span>
+            <span class="font-mono text-xs" style="color:var(--text-faint)">Aug 2018 – Sep 2020</span>
           </div>
           <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">P.K.T Constructions</p>
           <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
@@ -403,12 +385,12 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="timeline-item" data-aos="fade-up">
+      <div class="timeline-item">
         <div class="timeline-dot"><span class="led led-idle"></span></div>
-        <div class="panel p-6 panel-hover">
+        <div class="panel p-6">
           <div class="flex flex-wrap justify-between gap-2 mb-2">
             <h3 class="font-display font-semibold" style="color:var(--text)">Telecommunication & Network Technician</h3>
-            <span class="font-mono text-xs" style="color:var(--text-faint)">MAY 2016 — FEB 2018</span>
+            <span class="font-mono text-xs" style="color:var(--text-faint)">May 2016 – Feb 2018</span>
           </div>
           <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Luminex (Pvt) Ltd</p>
           <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
@@ -417,12 +399,12 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="timeline-item" data-aos="fade-up">
+      <div class="timeline-item">
         <div class="timeline-dot"><span class="led led-idle"></span></div>
-        <div class="panel p-6 panel-hover">
+        <div class="panel p-6">
           <div class="flex flex-wrap justify-between gap-2 mb-2">
             <h3 class="font-display font-semibold" style="color:var(--text)">Telecommunication & Network Technician</h3>
-            <span class="font-mono text-xs" style="color:var(--text-faint)">MAR 2015 — MAY 2016</span>
+            <span class="font-mono text-xs" style="color:var(--text-faint)">Mar 2015 – May 2016</span>
           </div>
           <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Sri Lanka Telecom PLC</p>
           <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
@@ -440,21 +422,21 @@ function projImgFallback(img){
     <button onclick="closeProject()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded flex items-center justify-center border" style="border-color:var(--border-strong); color:var(--text-muted)"><i class="fa-solid fa-xmark"></i></button>
     <img id="pm-image" src="" alt="" class="w-full h-44 object-cover rounded mb-5">
     <div id="pm-banner" class="project-banner" style="display:none;border-radius:4px;margin-bottom:1.25rem"><i class="fa-solid fa-diagram-project"></i></div>
-    <span id="pm-status" class="font-mono text-[.65rem] px-2 py-1 rounded border inline-block mb-3" style="border-color:var(--border-strong); color:var(--text-faint)">COMPLETED</span>
+    <span id="pm-status" class="font-mono text-[.65rem] px-2 py-1 rounded border inline-block mb-3" style="border-color:var(--border-strong); color:var(--text-faint)">Completed</span>
     <h3 id="pm-title" class="font-display font-semibold text-xl mb-5" style="color:var(--text)"></h3>
     <div class="space-y-4 text-sm" style="color:var(--text-muted)">
-      <div><p class="font-mono text-xs mb-1 text-signal">CLIENT</p><p id="pm-client"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">DESCRIPTION</p><p id="pm-desc"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">CHALLENGE</p><p id="pm-challenge"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">SOLUTION</p><p id="pm-solution"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">OUTCOME</p><p id="pm-outcome"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">TECHNOLOGIES</p><div id="pm-tech" class="flex flex-wrap gap-2"></div></div>
+      <div><p class="font-mono text-xs mb-1 text-signal">Client</p><p id="pm-client"></p></div>
+      <div><p class="font-mono text-xs mb-1 text-signal">Description</p><p id="pm-desc"></p></div>
+      <div><p class="font-mono text-xs mb-1 text-signal">Challenge</p><p id="pm-challenge"></p></div>
+      <div><p class="font-mono text-xs mb-1 text-signal">Solution</p><p id="pm-solution"></p></div>
+      <div><p class="font-mono text-xs mb-1 text-signal">Outcome</p><p id="pm-outcome"></p></div>
+      <div><p class="font-mono text-xs mb-1 text-signal">Technologies</p><div id="pm-tech" class="flex flex-wrap gap-2"></div></div>
     </div>
     <div class="hairline my-5"></div>
     <div class="flex flex-wrap gap-3">
-      <button id="pm-gallery-btn" class="btn btn-outline"><i class="fa-solid fa-images"></i> VIEW GALLERY</button>
-      <a id="pm-map-btn" href="#" target="_blank" class="btn btn-outline"><i class="fa-solid fa-map-location-dot"></i> SITE MAP (PDF)</a>
-      <a id="pm-handover-btn" href="#" target="_blank" class="btn btn-outline"><i class="fa-solid fa-file-signature"></i> HANDOVER DOCUMENT (PDF)</a>
+      <button id="pm-gallery-btn" class="btn btn-outline"><i class="fa-solid fa-images"></i> View gallery</button>
+      <a id="pm-map-btn" href="#" target="_blank" class="btn btn-outline"><i class="fa-solid fa-map-location-dot"></i> Site map (PDF)</a>
+      <a id="pm-handover-btn" href="#" target="_blank" class="btn btn-outline"><i class="fa-solid fa-file-signature"></i> Handover document (PDF)</a>
     </div>
   </div>
 </div>
@@ -463,7 +445,6 @@ function projImgFallback(img){
 <div id="gallery-lightbox" class="fixed inset-0 z-[85] hidden items-center justify-center p-4" onclick="if(event.target===this) closeProjectGallery()">
   <div class="panel w-full lg:w-3/4 lg:max-w-4xl max-h-[75vh] overflow-y-auto p-5 md:p-7 relative">
     <button onclick="closeProjectGallery()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded flex items-center justify-center border z-10" style="border-color:var(--border-strong); color:var(--text-muted); background:var(--panel)"><i class="fa-solid fa-xmark"></i></button>
-    <p class="eyebrow mb-1">$ gallery --view</p>
     <h3 id="glb-title" class="font-display font-semibold text-lg mb-5" style="color:var(--text)"></h3>
 
     <!-- tile grid view -->
@@ -471,7 +452,7 @@ function projImgFallback(img){
 
     <!-- single raw image view -->
     <div id="glb-raw" class="hidden">
-      <button onclick="glbBackToGrid()" class="btn btn-outline mb-4"><i class="fa-solid fa-arrow-left"></i> BACK TO ALL PHOTOS</button>
+      <button onclick="glbBackToGrid()" class="btn btn-outline mb-4"><i class="fa-solid fa-arrow-left"></i> Back to all photos</button>
       <img id="glb-raw-img" src="" alt="" class="w-full max-h-[50vh] object-contain rounded" style="background:var(--panel-2)">
     </div>
   </div>
@@ -497,7 +478,7 @@ function projImgFallback(img){
       <span id="cl-count" class="font-mono text-xs" style="color:var(--text-faint)"></span>
       <button onclick="stepCert(1)" aria-label="Next page" class="btn btn-outline" style="padding:.5rem .9rem"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
-    <a id="cl-open-new" href="#" target="_blank" class="cert-verify mt-4"><i class="fa-solid fa-up-right-from-square"></i> OPEN ORIGINAL IN NEW TAB</a>
+    <a id="cl-open-new" href="#" target="_blank" class="cert-verify mt-4"><i class="fa-solid fa-up-right-from-square"></i> Open original in new tab</a>
   </div>
 </div>
 
@@ -507,169 +488,162 @@ function projImgFallback(img){
     <button onclick="closeLinkedInPost()" aria-label="Close" class="absolute top-3 right-3 w-9 h-9 rounded flex items-center justify-center border z-10" style="border-color:var(--border-strong); color:var(--text-muted); background:var(--panel)"><i class="fa-solid fa-xmark"></i></button>
     <p class="font-mono text-xs mb-3 pr-12" style="color:var(--text-faint)">LinkedIn post</p>
     <iframe id="li-frame" src="" width="100%" height="560" frameborder="0" allowfullscreen title="LinkedIn post" style="border:0;display:block;max-width:100%;background:#fff"></iframe>
-    <a id="li-open" href="#" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--signal);margin-top:.9rem"><i class="fa-brands fa-linkedin-in"></i> VIEW ON LINKEDIN</a>
+    <a id="li-open" href="#" target="_blank" rel="noopener" class="font-mono" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--signal);margin-top:.9rem"><i class="fa-brands fa-linkedin-in"></i> View on LinkedIn</a>
   </div>
 </div>
 
 <!-- ================= CERTIFICATIONS ================= -->
 <section id="certifications" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ credentials --verify</p>
     <h2 class="section-title text-3xl md:text-4xl mb-10">Credentials & Qualifications</h2>
 
     <!-- filters -->
     <div class="flex flex-wrap gap-2 mb-10" id="cert-filters">
-      <span class="filter-pill active" data-filter="all">ALL</span>
-      <span class="filter-pill" data-filter="degree">DEGREE &amp; HND</span>
-      <span class="filter-pill" data-filter="networking">NETWORKING</span>
-      <span class="filter-pill" data-filter="security">CYBER SECURITY</span>
-      <span class="filter-pill" data-filter="cloud">CLOUD</span>
-      <span class="filter-pill" data-filter="membership">MEMBERSHIP</span>
-      <span class="filter-pill" data-filter="other">OTHER</span>
+      <span class="filter-pill active" data-filter="all">All</span>
+      <span class="filter-pill" data-filter="degree">Degree &amp; HND</span>
+      <span class="filter-pill" data-filter="networking">Networking</span>
+      <span class="filter-pill" data-filter="security">Cyber security</span>
+      <span class="filter-pill" data-filter="cloud">Cloud</span>
+      <span class="filter-pill" data-filter="membership">Membership</span>
+      <span class="filter-pill" data-filter="other">Other</span>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="cert-grid">
       <!-- education first -->
-      <div class="cert-card panel p-5 panel-hover" data-cat="degree" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="degree">
         <i class="fa-solid fa-graduation-cap text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">BSc (Hons) Computer Networks & Security</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Wrexham University, UK</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--border)">
-          <a href="assets/documents/certificates/BSC.PNG" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
-          <a href="assets/documents/certificates/UGC.PNG" data-title="BSc (Hons) Computer Networks &amp; Security — UGC Approval" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-file-lines"></i> UGC APPROVAL</a>
+        <div class="cert-actions">
+          <a href="assets/documents/certificates/BSC.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
+          <a href="assets/documents/certificates/UGC.PNG" data-title="BSc (Hons) Computer Networks &amp; Security — UGC Approval" target="_blank" class="cert-verify"><i class="fa-solid fa-file-lines"></i> UGC approval</a>
         </div>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="degree" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="degree">
         <i class="fa-solid fa-graduation-cap text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">HND in Information Technology</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">SLIATE</p>
-        <a href="assets/documents/certificates/HNDIT.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/HNDIT.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="networking">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CCNA — Cisco Certified Network Associate</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">National Youth Services Council</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--border)">
-          <a href="assets/documents/certificates/CCNA%20SMB.PNG" data-pages="assets/documents/certificates/CCNA%20SMB.PNG|assets/documents/certificates/CCNA%20HSB.PNG|assets/documents/certificates/CCNA%20Routing%20%26%20SW.PNG|assets/documents/certificates/CCNA%20Design%20%26%20Network.PNG" data-labels="SMB|HSB|Routing &amp; SW|Design &amp; Network" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATES (4)</a>
-          <a href="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG" data-pages="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG|assets/documents/certificates/CCNA%20HSB%20Transipt.PNG|assets/documents/certificates/CCNA%20Designing%20%26%20Network%20Trancipt.PNG" data-labels="SMB|HSB|Designing &amp; Network" data-title="CCNA — Cisco Certified Network Associate — Transcript" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-file-lines"></i> VIEW TRANSCRIPTS (3)</a>
+        <div class="cert-actions">
+          <a href="assets/documents/certificates/CCNA%20SMB.PNG" data-pages="assets/documents/certificates/CCNA%20SMB.PNG|assets/documents/certificates/CCNA%20HSB.PNG|assets/documents/certificates/CCNA%20Routing%20%26%20SW.PNG|assets/documents/certificates/CCNA%20Design%20%26%20Network.PNG" data-labels="SMB|HSB|Routing &amp; SW|Design &amp; Network" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificates (4)</a>
+          <a href="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG" data-pages="assets/documents/certificates/CCNA%20SMB%20Transipt.PNG|assets/documents/certificates/CCNA%20HSB%20Transipt.PNG|assets/documents/certificates/CCNA%20Designing%20%26%20Network%20Trancipt.PNG" data-labels="SMB|HSB|Designing &amp; Network" data-title="CCNA — Cisco Certified Network Associate — Transcript" target="_blank" class="cert-verify"><i class="fa-solid fa-file-lines"></i> View transcripts (3)</a>
         </div>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="networking">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Diploma in Linux Network Administration</h3>
-        <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/Linux.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Linux.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="networking">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Diploma in Hardware & Networking</h3>
-        <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/HW_Diploma.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/HW_Diploma.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="networking">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Data Center & Networking Administration</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">VTC</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.5rem;padding-top:.75rem;border-top:1px solid var(--border)">
-          <a href="assets/documents/certificates/DNA.PNG" target="_blank" class="cert-verify" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
-          <a href="assets/documents/certificates/DNA%20Letter.PNG" target="_blank" class="cert-verify" data-title="Data Center &amp; Networking Administration — Transcript" style="border-top:0;padding-top:0;margin-top:0;width:auto"><i class="fa-solid fa-file-lines"></i> VIEW TRANSCRIPT</a>
+        <div class="cert-actions">
+          <a href="assets/documents/certificates/DNA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
+          <a href="assets/documents/certificates/DNA%20Letter.PNG" target="_blank" class="cert-verify" data-title="Data Center &amp; Networking Administration — Transcript"><i class="fa-solid fa-file-lines"></i> View transcript</a>
         </div>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="security">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CompTIA Security+</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">KodeKloud</p>
-        <a href="assets/documents/certificates/CompTIA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CompTIA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="security">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Certified in Cybersecurity (CC)</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">ISC2</p>
-        <a href="assets/documents/certificates/CC.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CC.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="cloud" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="cloud">
         <i class="fa-solid fa-cloud text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Google Cloud Certification</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Google</p>
-        <a href="assets/documents/certificates/Google%20Clould.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Google%20Clould.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="cloud" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="cloud">
         <i class="fa-solid fa-cloud text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Multi-Cloud Network Associate</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Aviatrix</p>
-        <a href="assets/documents/certificates/multicloud.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/multicloud.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="security">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Web Protection Associate</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">OPSWAT</p>
-        <a href="assets/documents/certificates/ONSA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/ONSA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="networking">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">EnGenius Certified Network Specialist</h3>
-        <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/Network%20Specialist.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Network%20Specialist.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="security" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="security">
         <i class="fa-solid fa-shield-halved text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Intro to Critical Infrastructure Protection</h3>
-        <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/CIP.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CIP.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="networking" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="networking">
         <i class="fa-brands fa-microsoft text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Microsoft Certified Technology Specialist</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">MCTS</p>
-        <a href="assets/documents/certificates/MCTS.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/MCTS.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="other">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Service Gateway ICT Staff Course</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">UNICEF</p>
-        <a href="assets/documents/certificates/UNISEF.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/UNISEF.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="other">
         <i class="fa-solid fa-code text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Programming in Python</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">CODL, University of Moratuwa</p>
-        <a href="assets/documents/certificates/Python.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Python.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="other">
         <i class="fa-solid fa-code text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Web Design for Beginners</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">CODL, University of Moratuwa</p>
-        <a href="assets/documents/certificates/Web%20Desing.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Web%20Desing.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="other">
         <i class="fa-solid fa-print text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Diploma in Desktop Publishing</h3>
-        <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/ICT%20DIPLOMA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/ICT%20DIPLOMA.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="other" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="other">
         <i class="fa-solid fa-certificate text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CCNP</h3>
-        <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">&nbsp;</p>
-        <a href="assets/documents/certificates/CCNP.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CCNP.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
       <!-- memberships -->
-      <div class="cert-card panel p-5 panel-hover" data-cat="membership" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="membership">
         <i class="fa-solid fa-id-badge text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Member, Computer Society of Sri Lanka</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">CSSL</p>
-        <a href="assets/documents/certificates/CSSL.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CSSL.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-cat="membership" data-aos="fade-up">
+      <div class="cert-card panel p-5" data-cat="membership">
         <i class="fa-solid fa-id-badge text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Member, Internet Society</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">ISOC</p>
-        <a href="assets/documents/certificates/21.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/21.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
     </div>
 
     <div class="text-center mt-8">
-      <button id="cert-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> SEE MORE</button>
+      <button id="cert-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> See more</button>
     </div>
   </div>
 </section>
@@ -677,45 +651,44 @@ function projImgFallback(img){
 <!-- ================= PROFESSIONAL TRAINING ================= -->
 <section id="training" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ training --log</p>
     <h2 class="section-title text-3xl md:text-4xl mb-10">Professional Training</h2>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="cert-card panel p-5 panel-hover" data-aos="fade-up">
+      <div class="cert-card panel p-5">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">CCNA Based Enterprise Network Implementation</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Sri Lanka Telecom Training Centre · 2023</p>
-        <a href="assets/documents/certificates/CCNA%20Training.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CCNA%20Training.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-aos="fade-up" data-aos-delay="50">
+      <div class="cert-card panel p-5">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Optical Fiber Technology Training</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Sri Lanka Telecom Training Centre · 2024</p>
-        <a href="assets/documents/certificates/Fiber%20Optic%20Tarining.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Fiber%20Optic%20Tarining.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-aos="fade-up">
+      <div class="cert-card panel p-5">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">Cloud Foundation for Aspiring IT Professionals</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">NextGen Campus · 2024</p>
-        <a href="assets/documents/certificates/cloud%20foundation.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/cloud%20foundation.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-aos="fade-up" data-aos-delay="50">
+      <div class="cert-card panel p-5">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">ISC2 CC Online Self-Paced Training</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">ISC2 · 2023</p>
-        <a href="assets/documents/certificates/CC.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/CC.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-aos="fade-up">
+      <div class="cert-card panel p-5">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">IT Procurements</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">ITRDA · 2026</p>
-        <a href="assets/documents/certificates/30.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/30.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
-      <div class="cert-card panel p-5 panel-hover" data-aos="fade-up" data-aos-delay="50">
+      <div class="cert-card panel p-5">
         <i class="fa-solid fa-chalkboard-user text-signal mb-3"></i>
         <h3 class="font-semibold text-sm mb-1" style="color:var(--text)">In-Plant Training: IT & Network</h3>
         <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Sri Lanka Telecom OPMC, Panadura · 2014</p>
-        <a href="assets/documents/certificates/Training%20SLT.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> VIEW CERTIFICATE</a>
+        <a href="assets/documents/certificates/Training%20SLT.PNG" target="_blank" class="cert-verify"><i class="fa-solid fa-circle-check"></i> View certificate</a>
       </div>
     </div>
   </div>
@@ -724,17 +697,16 @@ function projImgFallback(img){
 <!-- ================= PROJECTS ================= -->
 <section id="projects" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ projects --ls</p>
     <h2 class="section-title text-3xl md:text-4xl mb-10">Key Project Implementations</h2>
 
 
     <div class="grid md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6" id="project-grid">
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p1')" tabindex="0" role="button" aria-label="View Data Network, CCTV & PABX System details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p1')" tabindex="0" role="button" aria-label="View Data Network, CCTV & PABX System details">
         <div class="relative">
           <img src="assets/images/cctv/zonal-4.jpg" class="w-full h-44 object-cover" data-icon="fa-video" onerror="projImgFallback(this)" alt="Data Network, CCTV & PABX System — Engineers Office, Mathugama" loading="lazy">
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p1')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Network, CCTV &amp; PABX System</h3>
@@ -742,11 +714,11 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p2')" tabindex="0" role="button" aria-label="View Multi-Site CCTV Installation details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p2')" tabindex="0" role="button" aria-label="View Multi-Site CCTV Installation details">
         <div class="relative">
           <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-44 object-cover" data-icon="fa-video" onerror="projImgFallback(this)" alt="Multi-Site CCTV Installation — Craft Lanka" loading="lazy">
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p2')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Multi-Site CCTV Installation</h3>
@@ -754,11 +726,11 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p3')" tabindex="0" role="button" aria-label="View Data Network & PABX Integration details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p3')" tabindex="0" role="button" aria-label="View Data Network & PABX Integration details">
         <div class="relative">
           <div class="project-banner"><i class="fa-solid fa-network-wired"></i></div>
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p3')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Network &amp; PABX Integration</h3>
@@ -766,11 +738,11 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p4')" tabindex="0" role="button" aria-label="View PABX System Deployment details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p4')" tabindex="0" role="button" aria-label="View PABX System Deployment details">
         <div class="relative">
           <div class="project-banner"><i class="fa-solid fa-phone-volume"></i></div>
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p4')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">PABX System Deployment</h3>
@@ -778,11 +750,11 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p5')" tabindex="0" role="button" aria-label="View Data Storage & Backup System details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p5')" tabindex="0" role="button" aria-label="View Data Storage & Backup System details">
         <div class="relative">
           <div class="project-banner"><i class="fa-solid fa-database"></i></div>
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p5')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Storage &amp; Backup System</h3>
@@ -790,11 +762,11 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100" onclick="openProject('p6')" tabindex="0" role="button" aria-label="View Multi-Institution LAN/WLAN Rollout details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p6')" tabindex="0" role="button" aria-label="View Multi-Institution LAN/WLAN Rollout details">
         <div class="relative">
           <div class="project-banner"><i class="fa-solid fa-wifi"></i></div>
           <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p6')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Multi-Institution LAN/WLAN Rollout</h3>
@@ -802,10 +774,10 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p7')" tabindex="0" role="button" aria-label="View Data Center details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p7')" tabindex="0" role="button" aria-label="View Data Center details">
         <div class="relative">
           <div class="project-banner"><i class="fa-solid fa-server"></i></div>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Center</h3>
@@ -813,10 +785,10 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p8')" tabindex="0" role="button" aria-label="View MSAN & Telecommunication System details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p8')" tabindex="0" role="button" aria-label="View MSAN & Telecommunication System details">
         <div class="relative">
           <div class="project-banner"><i class="fa-solid fa-tower-cell"></i></div>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">MSAN &amp; Telecommunication System</h3>
@@ -824,10 +796,10 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p9')" tabindex="0" role="button" aria-label="View System Administration & Firewall details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p9')" tabindex="0" role="button" aria-label="View System Administration & Firewall details">
         <div class="relative">
           <div class="project-banner"><i class="fa-solid fa-shield-halved"></i></div>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">System Administration &amp; Firewall</h3>
@@ -835,10 +807,10 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="project-card panel panel-hover overflow-hidden" data-aos="fade-up" onclick="openProject('p10')" tabindex="0" role="button" aria-label="View LAN Implementation details">
+      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p10')" tabindex="0" role="button" aria-label="View LAN Implementation details">
         <div class="relative">
           <div class="project-banner"><i class="fa-solid fa-sitemap"></i></div>
-          <span class="proj-status-badge">COMPLETED</span>
+          <span class="proj-status-badge">Completed</span>
         </div>
         <div class="p-5">
           <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">LAN Implementation</h3>
@@ -853,24 +825,23 @@ function projImgFallback(img){
 <!-- ================= SERVICES ================= -->
 <section id="services" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ services --offer</p>
     <h2 class="section-title text-3xl md:text-4xl mb-14">Services</h2>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="services-grid">
-      <div class="panel p-6 panel-hover" data-aos="fade-up"><i class="fa-solid fa-diagram-project text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Network Design</h3><p class="text-sm" style="color:var(--text-muted)">LAN/WLAN topology, structured cabling & capacity planning.</p></div>
-      <div class="panel p-6 panel-hover" data-aos="fade-up" data-aos-delay="50"><i class="fa-solid fa-server text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">System Administration</h3><p class="text-sm" style="color:var(--text-muted)">Windows Server & Active Directory administration, Microsoft 365 support.</p></div>
-      <div class="panel p-6 panel-hover" data-aos="fade-up" data-aos-delay="100"><i class="fa-solid fa-shield-halved text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Cyber Security</h3><p class="text-sm" style="color:var(--text-muted)">Firewall configuration, endpoint protection & security best practice.</p></div>
-      <div class="panel p-6 panel-hover" data-aos="fade-up"><i class="fa-solid fa-file-lines text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Technical Documentation</h3><p class="text-sm" style="color:var(--text-muted)">Specifications, IT policy and operational reporting.</p></div>
-      <div class="panel p-6 panel-hover" data-aos="fade-up" data-aos-delay="50"><i class="fa-solid fa-tower-broadcast text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Telecommunication</h3><p class="text-sm" style="color:var(--text-muted)">Fiber optic & copper cabling, PABX/IP telephony, and connectivity solutions.</p></div>
-      <div class="panel p-6 panel-hover" data-aos="fade-up" data-aos-delay="100"><i class="fa-solid fa-comments text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">IT Consultancy</h3><p class="text-sm" style="color:var(--text-muted)">Infrastructure audits, vendor coordination & procurement guidance.</p></div>
-      <div class="panel p-6 panel-hover svc-hidden" data-aos="fade-up"><i class="fa-solid fa-fingerprint text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">CCTV & Biometric Systems</h3><p class="text-sm" style="color:var(--text-muted)">Surveillance and fingerprint/biometric attendance system deployment.</p></div>
-      <div class="panel p-6 panel-hover svc-hidden" data-aos="fade-up" data-aos-delay="50"><i class="fa-solid fa-boxes-stacked text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Server Support</h3><p class="text-sm" style="color:var(--text-muted)">Physical & virtual server setup, troubleshooting and maintenance support.</p></div>
-      <div class="panel p-6 panel-hover svc-hidden" data-aos="fade-up" data-aos-delay="100"><i class="fa-solid fa-globe text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Website Design</h3><p class="text-sm" style="color:var(--text-muted)">Website design, maintenance & content updates.</p></div>
-      <div class="panel p-6 panel-hover svc-hidden" data-aos="fade-up"><i class="fa-solid fa-mobile-screen-button text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Mobile App Development</h3><p class="text-sm" style="color:var(--text-muted)">Android mobile application development.</p></div>
-      <div class="panel p-6 panel-hover svc-hidden" data-aos="fade-up" data-aos-delay="50"><i class="fa-solid fa-hashtag text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Social Media Marketing</h3><p class="text-sm" style="color:var(--text-muted)">Social media management, digital branding & content marketing.</p></div>
+      <div class="panel p-6"><i class="fa-solid fa-diagram-project text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Network Design</h3><p class="text-sm" style="color:var(--text-muted)">LAN/WLAN topology, structured cabling & capacity planning.</p></div>
+      <div class="panel p-6"><i class="fa-solid fa-server text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">System Administration</h3><p class="text-sm" style="color:var(--text-muted)">Windows Server & Active Directory administration, Microsoft 365 support.</p></div>
+      <div class="panel p-6"><i class="fa-solid fa-shield-halved text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Cyber Security</h3><p class="text-sm" style="color:var(--text-muted)">Firewall configuration, endpoint protection & security best practice.</p></div>
+      <div class="panel p-6"><i class="fa-solid fa-file-lines text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Technical Documentation</h3><p class="text-sm" style="color:var(--text-muted)">Specifications, IT policy and operational reporting.</p></div>
+      <div class="panel p-6"><i class="fa-solid fa-tower-broadcast text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Telecommunication</h3><p class="text-sm" style="color:var(--text-muted)">Fiber optic & copper cabling, PABX/IP telephony, and connectivity solutions.</p></div>
+      <div class="panel p-6"><i class="fa-solid fa-comments text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">IT Consultancy</h3><p class="text-sm" style="color:var(--text-muted)">Infrastructure audits, vendor coordination & procurement guidance.</p></div>
+      <div class="panel p-6 svc-hidden"><i class="fa-solid fa-fingerprint text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">CCTV & Biometric Systems</h3><p class="text-sm" style="color:var(--text-muted)">Surveillance and fingerprint/biometric attendance system deployment.</p></div>
+      <div class="panel p-6 svc-hidden"><i class="fa-solid fa-boxes-stacked text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Server Support</h3><p class="text-sm" style="color:var(--text-muted)">Physical & virtual server setup, troubleshooting and maintenance support.</p></div>
+      <div class="panel p-6 svc-hidden"><i class="fa-solid fa-globe text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Website Design</h3><p class="text-sm" style="color:var(--text-muted)">Website design, maintenance & content updates.</p></div>
+      <div class="panel p-6 svc-hidden"><i class="fa-solid fa-mobile-screen-button text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Mobile App Development</h3><p class="text-sm" style="color:var(--text-muted)">Android mobile application development.</p></div>
+      <div class="panel p-6 svc-hidden"><i class="fa-solid fa-hashtag text-signal text-xl mb-4"></i><h3 class="font-display font-semibold mb-2" style="color:var(--text)">Social Media Marketing</h3><p class="text-sm" style="color:var(--text-muted)">Social media management, digital branding & content marketing.</p></div>
     </div>
     <div class="mt-8 text-center">
-      <button id="services-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> SEE MORE</button>
+      <button id="services-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> See more</button>
     </div>
   </div>
 </section>
@@ -878,11 +849,10 @@ function projImgFallback(img){
 <!-- ================= EXTRA ACTIVITIES ================= -->
 <section id="achievements" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ achievements --list</p>
     <h2 class="section-title text-3xl md:text-4xl mb-14">Extra Activities</h2>
 
-    <div class="panel p-6 max-w-2xl" data-aos="fade-up">
-      <h3 class="font-mono text-xs tracking-[.15em] mb-4" style="color:var(--text-faint)">ROLES HELD</h3>
+    <div class="panel p-6 max-w-2xl">
+      <h3 class="font-mono text-xs tracking-wide mb-4" style="color:var(--text-faint)">Roles held</h3>
       <ul class="space-y-3 text-sm" style="color:var(--text-muted)">
         <li class="flex gap-3"><i class="fa-solid fa-users text-signal mt-1"></i> Chairman, United Trade and Industry Owners Association</li>
         <li class="flex gap-3"><i class="fa-solid fa-users text-signal mt-1"></i> Secretary, ITRDA Welfare Association</li>
@@ -894,48 +864,47 @@ function projImgFallback(img){
 <!-- ================= GALLERY ================= -->
 <section id="gallery" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ gallery --preview</p>
     <h2 class="section-title text-3xl md:text-4xl mb-10">Photo Gallery</h2>
 
     <div class="flex flex-wrap gap-2 mb-8" id="gallery-filters">
-      <span class="filter-pill active" data-filter="all">ALL</span>
-      <span class="filter-pill" data-filter="site">SITE VISITS</span>
-      <span class="filter-pill" data-filter="datacenter">DATA CENTERS</span>
-      <span class="filter-pill" data-filter="training">TRAINING</span>
-      <span class="filter-pill" data-filter="office">OFFICE</span>
+      <span class="filter-pill active" data-filter="all">All</span>
+      <span class="filter-pill" data-filter="site">Site visits</span>
+      <span class="filter-pill" data-filter="datacenter">Data centers</span>
+      <span class="filter-pill" data-filter="training">Training</span>
+      <span class="filter-pill" data-filter="office">Office</span>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3" id="gallery-grid">
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1" data-aos="zoom-in">
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
         <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
         <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-36 object-cover" alt="CCTV site visit — Engineers Office, Mathugama" loading="lazy">
       </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1" data-aos="zoom-in">
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
         <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
         <img src="assets/images/cctv/zonal-2.jpg" class="w-full h-36 object-cover" alt="CCTV cable routing — Engineers Office, Mathugama" loading="lazy">
       </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1" data-aos="zoom-in">
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
         <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
         <img src="assets/images/cctv/zonal-3.jpg" class="w-full h-36 object-cover" alt="CCTV wiring — Engineers Office, Mathugama" loading="lazy">
       </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1" data-aos="zoom-in">
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
         <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
         <img src="assets/images/cctv/zonal-4.jpg" class="w-full h-36 object-cover" alt="CCTV camera mounting — Engineers Office, Mathugama" loading="lazy">
       </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1" data-aos="zoom-in">
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
         <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
         <img src="assets/images/cctv/zonal-5.jpg" class="w-full h-36 object-cover" alt="CCTV camera alignment — Engineers Office, Mathugama" loading="lazy">
       </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1" data-aos="zoom-in">
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
         <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
         <img src="assets/images/cctv/zonal-6.jpg" class="w-full h-36 object-cover" alt="CCTV monitoring setup — Engineers Office, Mathugama" loading="lazy">
       </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="datacenter" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=60" class="w-full h-36 object-cover" alt="Server room / data center" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="training" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=60" class="w-full h-36 object-cover" alt="Technical training session" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="office" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=60" class="w-full h-36 object-cover" alt="Office IT workspace" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="datacenter" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1591405351990-4726e331f141?w=600&q=60" class="w-full h-36 object-cover" alt="Data center cabling" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="training" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=60" class="w-full h-36 object-cover" alt="IT workshop" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="office" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=600&q=60" class="w-full h-36 object-cover" alt="Government office IT desk" loading="lazy"></div>
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="datacenter"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=60" class="w-full h-36 object-cover" alt="Server room / data center" loading="lazy"></div>
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="training"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=60" class="w-full h-36 object-cover" alt="Technical training session" loading="lazy"></div>
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="office"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=60" class="w-full h-36 object-cover" alt="Office IT workspace" loading="lazy"></div>
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="datacenter"><img src="https://images.unsplash.com/photo-1591405351990-4726e331f141?w=600&q=60" class="w-full h-36 object-cover" alt="Data center cabling" loading="lazy"></div>
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="training"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=60" class="w-full h-36 object-cover" alt="IT workshop" loading="lazy"></div>
+      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="office"><img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=600&q=60" class="w-full h-36 object-cover" alt="Government office IT desk" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -944,34 +913,33 @@ function projImgFallback(img){
 <section id="articles" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
     <div class="text-center">
-      <p class="eyebrow mb-3 justify-center">$ articles --linkedin</p>
       <h2 class="section-title text-3xl md:text-4xl mb-4">Articles &amp; Publications</h2>
       <p class="max-w-lg mx-auto mb-10" style="color:var(--text-muted)">A Sinhala educational article series on CCTV, IP surveillance and security technology — published on LinkedIn.</p>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="blog-grid">
       <div class="blog-tile panel" data-post="7530001643212296192" data-h="522" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530001643212296192?collapsed=1" height="522" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
-        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> Open post</span>
       </div>
       <div class="blog-tile panel" data-post="7530188570733563904" data-offset="145" data-h="589" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530188570733563904?collapsed=1" height="589" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
-        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> Open post</span>
       </div>
       <div class="blog-tile panel" data-post="7532454656820830208" data-offset="145" data-h="555" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532454656820830208?collapsed=1" height="555" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
-        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> Open post</span>
       </div>
       <div class="blog-tile panel" data-post="7532455051118813184" data-offset="145" data-h="555" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532455051118813184?collapsed=1" height="555" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
-        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> Open post</span>
       </div>
       <div class="blog-tile panel" data-post="7532451827049451520" data-offset="145" data-h="606" tabindex="0" role="button" aria-label="Open LinkedIn post">
         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532451827049451520?collapsed=1" height="606" frameborder="0" loading="lazy" tabindex="-1" title="LinkedIn post preview"></iframe>
-        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> OPEN POST</span>
+        <span class="blog-tile-badge"><i class="fa-brands fa-linkedin-in"></i> Open post</span>
       </div>
     </div>
     <div class="text-center mt-10">
-      <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-linkedin-in"></i> FOLLOW ON LINKEDIN</a>
+      <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-linkedin-in"></i> Follow on LinkedIn</a>
     </div>
   </div>
 </section>
@@ -979,9 +947,8 @@ function projImgFallback(img){
 <!-- ================= TESTIMONIALS ================= -->
 <section id="testimonials" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-4xl mx-auto text-center">
-    <p class="eyebrow mb-3 justify-center">$ references --verify</p>
     <h2 class="section-title text-3xl md:text-4xl mb-8">References</h2>
-    <div class="panel p-10" data-aos="fade-up">
+    <div class="panel p-10">
       <i class="fa-solid fa-user-check text-signal text-2xl mb-4"></i>
       <p class="leading-relaxed" style="color:var(--text-muted)">
         Professional references from current and former supervisors — including at the
@@ -995,22 +962,21 @@ function projImgFallback(img){
 <!-- ================= CONTACT ================= -->
 <section id="contact" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
-    <p class="eyebrow mb-3">$ contact --init</p>
     <h2 class="section-title text-3xl md:text-4xl mb-14">Get In Touch</h2>
 
     <div class="grid lg:grid-cols-5 gap-10">
-      <div class="lg:col-span-2 space-y-4" data-aos="fade-right">
+      <div class="lg:col-span-2 space-y-4">
         <div class="panel p-5 flex items-center gap-4">
           <span class="w-11 h-11 rounded flex items-center justify-center flex-shrink-0" style="background:var(--signal-dim)"><i class="fa-regular fa-envelope text-signal"></i></span>
-          <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">EMAIL</p><a href="mailto:wslakmal@gmail.com" class="text-sm" style="color:var(--text)">wslakmal@gmail.com</a></div>
+          <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">Email</p><a href="mailto:wslakmal@gmail.com" class="text-sm" style="color:var(--text)">wslakmal@gmail.com</a></div>
         </div>
         <div class="panel p-5 flex items-center gap-4">
           <span class="w-11 h-11 rounded flex items-center justify-center flex-shrink-0" style="background:var(--signal-dim)"><i class="fa-solid fa-phone text-signal"></i></span>
-          <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">PHONE</p><a href="tel:+94713249244" class="text-sm" style="color:var(--text)">+94 71 324 9244</a></div>
+          <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">Phone</p><a href="tel:+94713249244" class="text-sm" style="color:var(--text)">+94 71 324 9244</a></div>
         </div>
         <div class="panel p-5 flex items-center gap-4">
           <span class="w-11 h-11 rounded flex items-center justify-center flex-shrink-0" style="background:var(--signal-dim)"><i class="fa-solid fa-location-dot text-signal"></i></span>
-          <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">LOCATION</p><span class="text-sm" style="color:var(--text)">Bombuwala, Kalutara, Sri Lanka</span></div>
+          <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">Location</p><span class="text-sm" style="color:var(--text)">Bombuwala, Kalutara, Sri Lanka</span></div>
         </div>
         <div class="flex gap-3 pt-2">
           <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -1020,27 +986,27 @@ function projImgFallback(img){
         </div>
       </div>
 
-      <div class="lg:col-span-3" data-aos="fade-left">
+      <div class="lg:col-span-3">
         <form id="contact-form" class="panel p-6 md:p-8 space-y-5">
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label class="font-mono text-[.7rem]" style="color:var(--text-faint)">NAME</label>
+              <label class="font-mono text-[.7rem]" style="color:var(--text-faint)">Name</label>
               <input required type="text" name="name" class="w-full mt-2 px-4 py-3 rounded bg-transparent border text-sm" style="border-color:var(--border-strong); color:var(--text)">
             </div>
             <div>
-              <label class="font-mono text-[.7rem]" style="color:var(--text-faint)">EMAIL</label>
+              <label class="font-mono text-[.7rem]" style="color:var(--text-faint)">Email</label>
               <input required type="email" name="email" class="w-full mt-2 px-4 py-3 rounded bg-transparent border text-sm" style="border-color:var(--border-strong); color:var(--text)">
             </div>
           </div>
           <div>
-            <label class="font-mono text-[.7rem]" style="color:var(--text-faint)">SUBJECT</label>
+            <label class="font-mono text-[.7rem]" style="color:var(--text-faint)">Subject</label>
             <input required type="text" name="subject" class="w-full mt-2 px-4 py-3 rounded bg-transparent border text-sm" style="border-color:var(--border-strong); color:var(--text)">
           </div>
           <div>
-            <label class="font-mono text-[.7rem]" style="color:var(--text-faint)">MESSAGE</label>
+            <label class="font-mono text-[.7rem]" style="color:var(--text-faint)">Message</label>
             <textarea required name="message" rows="5" class="w-full mt-2 px-4 py-3 rounded bg-transparent border text-sm" style="border-color:var(--border-strong); color:var(--text)"></textarea>
           </div>
-          <button type="submit" class="btn btn-primary w-full sm:w-auto"><i class="fa-solid fa-paper-plane"></i> SEND_MESSAGE</button>
+          <button type="submit" class="btn btn-primary w-full sm:w-auto"><i class="fa-solid fa-paper-plane"></i> Send message</button>
           <p id="form-status" class="font-mono text-xs hidden"></p>
         </form>
       </div>
@@ -1071,7 +1037,6 @@ function projImgFallback(img){
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 <!-- ================= SCRIPTS ================= -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
 <script src="assets/js/main.js"></script>
