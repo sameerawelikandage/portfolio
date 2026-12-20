@@ -7,13 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------------- loader ---------------- */
   window.addEventListener('load', () => {
     const loader = document.getElementById('loader');
-    setTimeout(() => loader.classList.add('hide'), 500);
+    setTimeout(() => { loader.classList.add('hide'); document.body.classList.add('ready'); }, 500);
   });
-
-  /* ---------------- AOS ---------------- */
-  if (window.AOS) {
-    AOS.init({ duration: 700, once: true, offset: 60, easing: 'ease-out-cubic' });
-  }
 
   /* ---------------- theme toggle (dark / light) ---------------- */
   const root = document.body;
@@ -63,7 +58,10 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const sec of sections) {
       if (y >= sec.offsetTop - 140) currentId = sec.id;
     }
-    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${currentId}`));
+    navLinks.forEach(l => {
+      const ids = (l.dataset.sections || l.getAttribute('href').slice(1)).split(' ');
+      l.classList.toggle('active', ids.includes(currentId));
+    });
   };
   document.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -132,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
       certCards.forEach(card => {
         const match = filter === 'all' || card.dataset.cat === filter;
         // when a category is picked, show every match (even ones behind "See more")
-        card.style.display = match ? (filter === 'all' ? '' : 'block') : 'none';
+        card.style.display = match ? (filter === 'all' ? '' : 'flex') : 'none';
       });
       if (seeMore && certCards.length > 9) seeMore.style.display = filter === 'all' ? '' : 'none';
     });
@@ -160,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Data Network, CCTV & PABX System',
       client: 'Engineers Office, Mathugama',
       image: 'assets/images/cctv/zonal-3.jpg',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'Full-scope data network deployment integrated with a CCTV surveillance system and PABX telephony for a government engineers office.',
       challenge: 'Aging cable infrastructure and no centralised surveillance or internal calling system across the office.',
       solution: 'Designed and installed a structured LAN, mounted a CCTV network with centralised recording, and deployed a PABX system for internal extensions.',
@@ -174,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Multi-Site CCTV Installation',
       client: 'Craft Lanka — 10 Shops & Stores',
       image: 'assets/images/cctv/zonal-1.jpg',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'Coordinated CCTV rollout across 10 retail locations, standardising camera placement, cabling and remote monitoring access.',
       challenge: 'Ten separate retail sites with no consistent camera coverage, cabling standard, or way to monitor them remotely from one place.',
       solution: 'Standardised a camera placement plan and cabling method per store, then configured centralised remote monitoring access for management.',
@@ -188,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Data Network & PABX Integration',
       client: 'Department of Revenue, Kalutara',
       image: 'https://picsum.photos/seed/wslproj3/800/500',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'Integrated structured data cabling with a unified PABX telephony system for a government revenue office.',
       challenge: 'Disconnected data cabling and telephony with no unified extension system across departments.',
       solution: 'Rolled out structured data cabling alongside a unified PABX system, mapping extensions to each department.',
@@ -202,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'PABX System Deployment',
       client: 'COOP Head Office (Colombo) & Waste Management Authority, Karadiyana',
       image: 'https://picsum.photos/seed/wslproj4/800/500',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'Deployed enterprise PABX telephony systems across two organisations, covering configuration, extension mapping and staff handover.',
       challenge: 'Two separate organisations needed reliable internal telephony with minimal disruption to daily operations during rollout.',
       solution: 'Configured and deployed enterprise PABX hardware at both sites, mapped extensions per department, and trained staff on handover.',
@@ -216,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Data Storage & Backup System',
       client: 'Information Technology Resources Development Authority — W.P',
       image: 'https://picsum.photos/seed/wslproj5/800/500',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'Implemented a structured data storage and backup system to safeguard operational data across the authority\'s IT infrastructure.',
       challenge: 'No centralised backup strategy, leaving critical operational data exposed to loss from hardware failure or human error.',
       solution: 'Set up structured data storage with a scheduled backup and disaster recovery routine, plus documentation for ongoing operation.',
@@ -230,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Multi-Institution LAN/WLAN Rollout',
       client: 'Information Technology Resources Development Authority — Multiple Government Sites',
       image: 'https://picsum.photos/seed/wslproj6/800/500',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'Planned, designed and maintained LAN/WLAN networks across multiple government institutions under ITRDA.',
       challenge: 'Several separate government sites each needed reliable, consistently configured wired and wireless network coverage.',
       solution: 'Standardised a LAN/WLAN design and rollout process, deploying and documenting it across each site for consistent performance.',
@@ -243,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: 'fa-server',
       title: 'Data Center',
       client: 'Western Province Building',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'Data center implementation for the Western Province Building.',
       tech: ['Data Center'],
       gallery: false
@@ -252,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: 'fa-tower-cell',
       title: 'MSAN & Telecommunication System',
       client: 'Western Province Building',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'MSAN and telecommunication system implementation for the Western Province Building.',
       tech: ['MSAN', 'Telecommunication'],
       gallery: false
@@ -261,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: 'fa-shield-halved',
       title: 'System Administration & Firewall',
       client: 'Western Province Building',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'System administration and firewall implementation for the Western Province Building.',
       tech: ['System Administration', 'Firewall'],
       gallery: false
@@ -270,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: 'fa-sitemap',
       title: 'LAN Implementation',
       client: 'Zonal Education Office, Gampaha',
-      status: 'COMPLETED',
+      status: 'Completed',
       description: 'Local area network (LAN) implementation for the Zonal Education Office, Gampaha.',
       tech: ['LAN'],
       gallery: false
@@ -438,8 +436,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
       skillsSeeMoreBtn.innerHTML = skillsExpanded
-        ? '<i class="fa-solid fa-chevron-up"></i> SHOW LESS'
-        : '<i class="fa-solid fa-chevron-down"></i> SEE MORE';
+        ? '<i class="fa-solid fa-chevron-up"></i> Show less'
+        : '<i class="fa-solid fa-chevron-down"></i> See more';
     });
   }
 
@@ -452,8 +450,8 @@ document.addEventListener('DOMContentLoaded', () => {
       svcExpanded = !svcExpanded;
       svcHidden.forEach(el => el.classList.toggle('svc-hidden', !svcExpanded));
       svcSeeMoreBtn.innerHTML = svcExpanded
-        ? '<i class="fa-solid fa-chevron-up"></i> SHOW LESS'
-        : '<i class="fa-solid fa-chevron-down"></i> SEE MORE';
+        ? '<i class="fa-solid fa-chevron-up"></i> Show less'
+        : '<i class="fa-solid fa-chevron-down"></i> See more';
     });
   }
 
@@ -531,8 +529,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (i >= CERT_VISIBLE_COUNT) card.classList.toggle('cert-hidden', !expanded);
       });
       certSeeMoreBtn.innerHTML = expanded
-        ? '<i class="fa-solid fa-chevron-up"></i> SHOW LESS'
-        : '<i class="fa-solid fa-chevron-down"></i> SEE MORE';
+        ? '<i class="fa-solid fa-chevron-up"></i> Show less'
+        : '<i class="fa-solid fa-chevron-down"></i> See more';
     });
   } else if (certSeeMoreBtn) {
     certSeeMoreBtn.style.display = 'none';
