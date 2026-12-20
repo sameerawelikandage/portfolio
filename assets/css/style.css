@@ -16,7 +16,7 @@
 
   --text:          #E9EEF6;
   --text-muted:    #8996B3;
-  --text-faint:    #576079;
+  --text-faint:    #7E8BAA;
 
   --signal:        #3AD9C3;   /* teal-cyan — primary "live" accent */
   --signal-dim:    rgba(58,217,195,0.14);
@@ -44,7 +44,7 @@
 
   --text:          #0F1626;
   --text-muted:    #4C5877;
-  --text-faint:    #8A96AC;
+  --text-faint:    #5F6A84;
 
   --signal:        #0F9C8F;
   --signal-dim:    rgba(15,156,143,0.10);
@@ -80,14 +80,13 @@ body{
 .font-mono{ font-family:var(--font-mono); }
 
 .eyebrow{
-  font-family:var(--font-mono);
-  font-size:0.72rem;
-  letter-spacing:.12em;
+  font-family:var(--font-body);
+  font-size:.875rem;
+  letter-spacing:.01em;
   color:var(--signal);
   display:inline-flex;
   align-items:center;
-  gap:.5rem;
-  text-transform:none;
+  gap:.6rem;
 }
 .eyebrow::before{
   content:"";
@@ -202,8 +201,8 @@ body{
   box-shadow:0 0 8px var(--signal);
 }
 #back-to-top{
-  position:fixed; right:1.5rem; bottom:1.5rem; z-index:50;
-  width:46px; height:46px;
+  position:fixed; right:1.25rem; bottom:calc(1.25rem + 44px + .75rem); z-index:50;
+  width:40px; height:40px;
   display:flex; align-items:center; justify-content:center;
   background:var(--panel); border:1px solid var(--border-strong);
   color:var(--signal); border-radius:var(--radius);
@@ -215,14 +214,12 @@ body{
 
 /* -------------------- floating whatsapp -------------------- */
 #whatsapp-float{
-  position:fixed; left:1.5rem; bottom:1.5rem; z-index:50;
-  width:52px; height:52px; border-radius:50%;
+  position:fixed; right:1.25rem; bottom:1.25rem; z-index:50;
+  width:44px; height:44px; border-radius:50%;
   background:#25D366; color:#fff;
   display:flex; align-items:center; justify-content:center;
-  box-shadow:0 10px 30px -10px rgba(37,211,102,0.7);
-  animation:float-bob 3s ease-in-out infinite;
+  box-shadow:0 8px 20px -8px rgba(37,211,102,0.6);
 }
-@keyframes float-bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
 
 /* -------------------- loading screen -------------------- */
 #loader{
@@ -332,7 +329,7 @@ body{
 /* -------------------- certificate verify link -------------------- */
 .cert-verify{
   display:inline-flex; align-items:center; gap:.4rem;
-  font-family:var(--font-mono); font-size:.68rem;
+  font-family:var(--font-mono); font-size:.75rem;
   color:var(--signal); border-top:1px solid var(--border);
   padding-top:.75rem; margin-top:.5rem; width:100%;
   transition:gap .2s ease, color .2s ease;
@@ -426,3 +423,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 ::-webkit-scrollbar{ width:8px; }
 ::-webkit-scrollbar-track{ background:var(--bg); }
 ::-webkit-scrollbar-thumb{ background:var(--border-strong); border-radius:4px; }
+
+
+/* -------------------- certificate / training cards: equal height, actions pinned to the bottom -------------------- */
+.cert-card{ display:flex; flex-direction:column; }
+.cert-card > :nth-last-child(2){ margin-bottom:.75rem; }
+.cert-card > .cert-verify,
+.cert-card > .cert-actions{ margin-top:auto; }
+.cert-actions{
+  display:flex; flex-wrap:wrap; gap:.5rem 1.25rem;
+  padding-top:.75rem; border-top:1px solid var(--border);
+}
+.cert-actions .cert-verify{ border-top:0; padding-top:0; margin-top:0; width:auto; }
+
+/* -------------------- hero: the one page-load sequence -------------------- */
+.hero-seq{ opacity:0; }
+body.ready .hero-seq{
+  animation:hero-in .7s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay:calc(var(--i, 0) * 80ms);
+}
+@keyframes hero-in{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:none; }
+}
