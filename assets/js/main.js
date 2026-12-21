@@ -68,6 +68,112 @@ document.addEventListener('DOMContentLoaded', () => {
 
   backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+  /* ---------------- hero: live network background + Colombo clock ---------------- */
+  (function () {
+    const clock = document.getElementById('hero-clock');
+    if (clock && window.Intl) {
+      const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Colombo' });
+      const tick = () => { clock.textContent = fmt.format(new Date()); };
+      tick(); setInterval(tick, 15000);
+    }
+
+    const canvas = document.getElementById('hero-net');
+    const hero = document.getElementById('home');
+    if (!canvas || !hero) return;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const LINK = 150;
+    let w = 0, h = 0, nodes = [], pulses = [], raf = 0, visible = true, lastPulse = 0, rgb = '58,217,195';
+    const mouse = { x: -9999, y: -9999 };
+
+    function readColor() {
+      const c = getComputedStyle(document.documentElement).getPropertyValue('--signal').trim();
+      const m = /^#([0-9a-f]{6})$/i.exec(c);
+      if (m) { const n = parseInt(m[1], 16); rgb = ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255); }
+    }
+    function resize() {
+      const r = hero.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.max(26, Math.min(90, Math.round((w * h) / 15000)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.24, vy: (Math.random() - 0.5) * 0.24,
+        r: Math.random() * 1.3 + 0.8
+      }));
+      pulses = [];
+      if (reduce.matches) draw(0);
+    }
+    function draw(dt) {
+      ctx.clearRect(0, 0, w, h);
+      for (const n of nodes) {
+        if (dt) {
+          n.x += n.vx * dt; n.y += n.vy * dt;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+        }
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+          if (d < LINK) {
+            ctx.strokeStyle = 'rgba(' + rgb + ',' + ((1 - d / LINK) * 0.32).toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (md < 190) {
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + ((1 - md / 190) * 0.5).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      for (const n of nodes) {
+        ctx.fillStyle = 'rgba(' + rgb + ',0.12)';
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 3.2, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(' + rgb + ',0.85)';
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.2832); ctx.fill();
+      }
+      for (let k = pulses.length - 1; k >= 0; k--) {
+        const p = pulses[k]; p.t += (dt * 16.67) / 900;
+        if (p.t >= 1) { pulses.splice(k, 1); continue; }
+        const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+        ctx.fillStyle = 'rgba(' + rgb + ',0.25)'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.2832); ctx.fill();
+      }
+    }
+    function spawnPulse(now) {
+      if (now - lastPulse < 650 || pulses.length > 6) return;
+      lastPulse = now;
+      const a = nodes[(Math.random() * nodes.length) | 0];
+      const near = nodes.filter(b => b !== a && Math.hypot(a.x - b.x, a.y - b.y) < LINK);
+      if (near.length) pulses.push({ a, b: near[(Math.random() * near.length) | 0], t: 0 });
+    }
+    let prev = 0;
+    function loop(now) {
+      raf = 0;
+      if (!visible || reduce.matches || document.hidden) return;
+      const dt = Math.min(now - (prev || now), 50) / 16.67;
+      prev = now;
+      spawnPulse(now);
+      draw(dt);
+      raf = requestAnimationFrame(loop);
+    }
+    function start() { if (!raf && visible && !reduce.matches && !document.hidden) { prev = 0; raf = requestAnimationFrame(loop); } }
+
+    readColor(); resize(); start();
+    let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 150); }).observe(hero);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(hero);
+    document.addEventListener('visibilitychange', start);
+    reduce.addEventListener('change', () => { reduce.matches ? draw(0) : start(); });
+    new MutationObserver(readColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    hero.addEventListener('mousemove', (e) => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+  })();
+
   /* ---------------- typed.js rotating titles ---------------- */
   if (window.Typed) {
     new Typed('#typed', {
@@ -76,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
       backSpeed: 30,
       backDelay: 1400,
       loop: true,
+      showCursor: false,
       smartBackspace: true
     });
   }
