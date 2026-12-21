@@ -107,74 +107,60 @@ function projImgFallback(img){
 
 <!-- ================= HERO ================= -->
 <section id="home" class="relative pt-24 md:pt-28 pb-16 px-5 md:px-8 overflow-hidden">
-  <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-14 items-start relative z-10">
+  <canvas id="hero-net" aria-hidden="true"></canvas>
+  <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-[1.2fr_.8fr] gap-14 items-center relative z-10">
     <!-- left: identity -->
     <div>
-      <p class="hero-seq eyebrow mb-6" style="--i:0">Based in Kalutara, Sri Lanka</p>
-      <h1 class="hero-seq font-display font-bold leading-[1.05] text-4xl md:text-6xl mb-5" style="--i:1;color:var(--text)">
+      <p class="hero-seq hero-pill mb-7" style="--i:0"><span class="led led-online"></span>Available for hire · Kalutara <time id="hero-clock"></time></p>
+      <h1 class="hero-seq hero-glow font-display font-bold leading-[1.05] text-4xl md:text-6xl lg:text-7xl mb-5" style="--i:1;color:var(--text)">
         Welikandage<br>Sameera Lakmal
       </h1>
-      <div class="hero-seq font-mono text-lg md:text-xl mb-6" style="--i:2;color:var(--text-muted)">
-        <span style="color:var(--signal)">&gt;</span> <span id="typed"></span><span class="animate-pulse" style="color:var(--signal)">_</span>
+      <div class="hero-seq hero-role font-display font-bold text-xl md:text-2xl mb-6" style="--i:2">
+        <span id="typed"></span><span class="animate-pulse">_</span>
       </div>
-      <p class="hero-seq max-w-lg mb-9 leading-relaxed" style="--i:3;color:var(--text-muted)">
+      <p class="hero-seq max-w-lg mb-8 leading-relaxed" style="--i:3;color:var(--text-muted)">
         IT professional with 8+ years designing, deploying and securing enterprise networks
         across government and private-sector environments — from routing &amp; switching to
         Active Directory, Microsoft 365 and endpoint security.
       </p>
-      <div class="hero-seq flex flex-wrap gap-4 mb-14" style="--i:4">
-        <a href="assets/documents/Welikandage_Sameera_Lakmal_CV.pdf" download class="btn btn-primary">
-          <i class="fa-solid fa-download"></i> Download CV
-        </a>
-        <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> Contact me</a>
-        <a href="#projects" class="btn btn-outline"><i class="fa-solid fa-diagram-project"></i> View work</a>
+      <div class="hero-seq flex flex-wrap gap-4 mb-10" style="--i:4">
+        <a href="#projects" class="btn btn-primary">View work</a>
+        <a href="#contact" class="btn btn-outline">Contact me</a>
       </div>
 
       <!-- social row -->
-      <div class="hero-seq flex gap-3 mb-10" style="--i:5">
+      <div class="hero-seq flex gap-3 mb-8" style="--i:5">
         <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="#" class="social-icon" title="GitHub (add your URL)"><i class="fa-brands fa-github"></i></a>
         <a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener" class="social-icon" title="Credly"><i class="fa-solid fa-award"></i></a>
         <a href="https://wa.me/94713249244" target="_blank" rel="noopener" class="social-icon" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
       </div>
 
-      <!-- status strip -->
-      <div class="hero-seq grid grid-cols-2 sm:grid-cols-4 gap-3" style="--i:6">
-        <div class="panel stat-card p-4">
-          <div class="stat-num text-3xl md:text-4xl"><span data-count="8">0</span>+</div>
-          <div class="text-sm mt-1" style="color:var(--text-muted)">Years of experience</div>
-        </div>
-        <div class="panel stat-card p-4">
-          <div class="stat-num text-3xl md:text-4xl"><span data-count="20">0</span>+</div>
-          <div class="text-sm mt-1" style="color:var(--text-muted)">Certifications earned</div>
-        </div>
-        <div class="panel stat-card p-4">
-          <div class="stat-num text-3xl md:text-4xl"><span data-count="10">0</span>+</div>
-          <div class="text-sm mt-1" style="color:var(--text-muted)">Projects delivered</div>
-        </div>
-        <div class="panel stat-card p-4">
-          <div class="stat-num text-3xl md:text-4xl"><span data-count="1000">0</span>+</div>
-          <div class="text-sm mt-1" style="color:var(--text-muted)">Users supported</div>
-        </div>
+      <!-- stats -->
+      <div class="hero-seq hero-stats" style="--i:6">
+        <div class="hero-stat"><div class="stat-num"><span data-count="8">0</span>+</div><div class="stat-label">Years of experience</div></div>
+        <div class="hero-stat"><div class="stat-num"><span data-count="20">0</span>+</div><div class="stat-label">Certifications earned</div></div>
+        <div class="hero-stat"><div class="stat-num"><span data-count="10">0</span>+</div><div class="stat-label">Projects delivered</div></div>
+        <div class="hero-stat"><div class="stat-num"><span data-count="1000">0</span>+</div><div class="stat-label">Users supported</div></div>
       </div>
     </div>
 
-    <!-- right: profile photo -->
-    <div class="relative hero-seq" style="--i:3">
-
-      <!-- profile photo panel -->
-      <div class="panel p-5 md:p-6">
-        <div class="relative">
-          <img src="assets/images/profile3.jpg" alt="Welikandage Sameera Lakmal" class="w-full max-h-[440px] object-cover rounded-sm">
-          <span class="absolute top-3 left-3 panel px-3 py-1.5 font-mono text-[.65rem]" style="color:var(--signal)">8+ years experience</span>
-          <span class="absolute bottom-3 right-3 panel px-3 py-1.5 font-mono text-[.65rem]" style="color:var(--text-muted)">Network Engineer</span>
+    <!-- right: profile photo in a live scan frame -->
+    <div class="hero-seq hero-photo" style="--i:3">
+      <div class="scan-wrap">
+        <div class="scan-frame">
+          <img src="assets/images/profile3.jpg" alt="Welikandage Sameera Lakmal" class="scan-img">
+          <span class="scan-tint" aria-hidden="true"></span>
+          <span class="scan-lines" aria-hidden="true"></span>
+          <span class="scan-sweep" aria-hidden="true"></span>
         </div>
-        <div class="hairline my-4"></div>
-        <div class="flex items-center justify-between font-mono text-[.65rem]" style="color:var(--text-faint)">
-          <span>Kalutara, LK</span>
-          <span class="flex items-center gap-2 text-signal"><span class="led led-online"></span> Available for hire</span>
-        </div>
+        <i class="scan-corner tl" aria-hidden="true"></i><i class="scan-corner tr" aria-hidden="true"></i><i class="scan-corner bl" aria-hidden="true"></i><i class="scan-corner br" aria-hidden="true"></i>
       </div>
+      <span class="hero-tag tag-online"><span class="led led-online"></span>Online</span>
+      <span class="hero-tag tag-bsc">BSc Computer Network &amp; Security</span>
+      <span class="hero-tag tag-hnd">HNDIT</span>
+      <span class="hero-tag tag-ccna">CCNA</span>
+      <span class="hero-tag tag-admin">Network Administrator</span>
     </div>
   </div>
 </section>
@@ -186,8 +172,14 @@ function projImgFallback(img){
 
     <div class="grid lg:grid-cols-5 gap-12">
       <div class="lg:col-span-2">
-        <div class="panel p-2 max-w-sm">
-          <img src="assets/images/profile.jpg" alt="Welikandage Sameera Lakmal" class="w-full rounded-sm grayscale-[10%]">
+        <div class="panel p-2 max-w-sm scan-wrap">
+          <div class="scan-frame">
+            <img src="assets/images/profile.jpg" alt="Welikandage Sameera Lakmal" class="w-full rounded-sm grayscale-[10%]" style="display:block">
+            <span class="scan-tint" aria-hidden="true"></span>
+            <span class="scan-lines" aria-hidden="true"></span>
+            <span class="scan-sweep" aria-hidden="true"></span>
+          </div>
+          <i class="scan-corner tl" aria-hidden="true"></i><i class="scan-corner tr" aria-hidden="true"></i><i class="scan-corner bl" aria-hidden="true"></i><i class="scan-corner br" aria-hidden="true"></i>
         </div>
         <div class="mt-6 space-y-3 font-mono text-sm" style="color:var(--text-muted)">
           <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">Location</span><span>Kalutara District, LK</span></div>
