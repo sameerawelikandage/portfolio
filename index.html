@@ -100,25 +100,41 @@
 
 .hero-tag{
   position:absolute; z-index:3; display:inline-flex; align-items:center; gap:.5rem;
-  padding:.45rem .8rem; border:1px solid var(--signal); border-radius:3px;
+  padding:.45rem .8rem; border:1px solid var(--tag, var(--signal)); border-radius:3px;
   background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(4px);
   color:var(--text); font-size:.8rem; font-weight:500; line-height:1; white-space:nowrap;
-  box-shadow:0 0 16px -4px color-mix(in srgb, var(--signal) 55%, transparent);
+  box-shadow:0 0 16px -4px color-mix(in srgb, var(--tag, var(--signal)) 55%, transparent);
 }
-.tag-online{ top:11%; left:-24px; }
-.tag-bsc{ top:40%; right:-28px; }
-.tag-hnd{ top:58%; left:-30px; }
-.tag-ccna{ top:75%; right:-28px; }
-.tag-dot{ width:6px; height:6px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px var(--signal); flex:none; }
-.tag-admin{ bottom:-15px; left:8%; }
+.tag-dot{ width:6px; height:6px; border-radius:50%; background:var(--tag, var(--signal)); box-shadow:0 0 8px var(--tag, var(--signal)); flex:none; }
+.tag-online{ top:11%; left:-24px; right:auto; bottom:auto; }
+.tag-bsc{ top:40%; right:-28px; left:auto; bottom:auto; border-color:transparent;
+  background:linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(90deg, #3AD9C3, #4F8DF7) border-box;
+  box-shadow:0 0 16px -4px rgba(79,141,247,.55); }
+.tag-hnd{ top:58%; left:-30px; right:auto; bottom:auto; --tag:var(--text); }
+.tag-ccna{ top:75%; right:-28px; left:auto; bottom:auto; --tag:#A78BFA; }
+.tag-admin{ bottom:-15px; left:8%; top:auto; right:auto; }
 @media (max-width:640px){
   .hero-tag{ font-size:.68rem; padding:.38rem .6rem; }
   .tag-online{ left:-4px; }
-  .tag-bsc, .tag-ccna{ right:-4px; }
-  .tag-hnd{ left:-4px; }
+  .tag-bsc, .tag-ccna{ right:-4px; left:auto; }
+  .tag-hnd{ left:-4px; right:auto; }
 }
 
 .typed-cursor{ display:none; }
+
+/* ---- experience: ruled list ---- */
+.exp-list{ border-left:1px solid var(--border-strong); border-top:1px solid var(--border); }
+.exp-row{ display:grid; grid-template-columns:170px 1fr; gap:1.5rem; padding:1.6rem 1.75rem; border-bottom:1px solid var(--border); }
+.exp-when{ font-family:var(--font-mono); font-size:.82rem; line-height:1.5; padding-top:.2rem; color:var(--signal); }
+.exp-row.is-current .exp-when{ color:var(--online); }
+.exp-body h3{ font-family:var(--font-display); font-weight:600; font-size:1.1rem; color:var(--text); margin:0 0 .2rem; }
+.exp-acting{ color:var(--amber); font-weight:500; font-size:.9rem; }
+.exp-org{ font-size:.85rem; color:var(--text-muted); margin:0; }
+.exp-body ul{ margin:.9rem 0 0; padding-left:1.1rem; list-style:disc; color:var(--text-muted); font-size:.9rem; line-height:1.6; }
+.exp-body li + li{ margin-top:.45rem; }
+.exp-body li::marker{ color:var(--signal); }
+@media (max-width:640px){ .exp-row{ grid-template-columns:1fr; gap:.4rem; padding:1.25rem 1.1rem; } }
+
 </style>
 <script>
 setTimeout(function(){ if (document.body) document.body.classList.add('ready'); }, 4500);
@@ -152,7 +168,7 @@ function projImgFallback(img){
       <li><a href="#certifications" class="nav-link" data-sections="certifications training">Credentials</a></li>
       <li><a href="#projects" class="nav-link" data-sections="projects">Projects</a></li>
       <li><a href="#services" class="nav-link" data-sections="services">Services</a></li>
-      <li><a href="#gallery" class="nav-link" data-sections="achievements gallery">Gallery</a></li>
+      <li><a href="#gallery" class="nav-link" data-sections="gallery">Gallery</a></li>
       <li><a href="#articles" class="nav-link" data-sections="articles">Articles</a></li>
       <li><a href="#testimonials" class="nav-link" data-sections="testimonials">References</a></li>
     </ul>
@@ -172,7 +188,7 @@ function projImgFallback(img){
     <a href="#certifications" class="nav-link" data-sections="certifications training">Credentials</a>
     <a href="#projects" class="nav-link" data-sections="projects">Projects</a>
     <a href="#services" class="nav-link" data-sections="services">Services</a>
-    <a href="#gallery" class="nav-link" data-sections="achievements gallery">Gallery</a>
+    <a href="#gallery" class="nav-link" data-sections="gallery">Gallery</a>
     <a href="#articles" class="nav-link" data-sections="articles">Articles</a>
     <a href="#testimonials" class="nav-link" data-sections="testimonials">References</a>
     <a href="#contact" class="nav-link" data-sections="contact">Contact</a>
@@ -182,7 +198,7 @@ function projImgFallback(img){
 <!-- ================= HERO ================= -->
 <section id="home" class="relative pt-24 md:pt-28 pb-16 px-5 md:px-8 overflow-hidden">
   <canvas id="hero-net" aria-hidden="true"></canvas>
-  <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-[1.2fr_.8fr] gap-14 items-center relative z-10">
+  <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-[1.2fr_.8fr] gap-14 items-center lg:items-start relative z-10">
     <!-- left: identity -->
     <div>
       <p class="hero-seq hero-pill mb-7" style="--i:0"><span class="led led-online"></span>Available for hire · Colombo <time id="hero-clock"></time></p>
@@ -385,99 +401,80 @@ function projImgFallback(img){
 
 <!-- ================= EXPERIENCE ================= -->
 <section id="experience" class="relative py-24 px-5 md:px-8">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="section-title text-3xl md:text-4xl mb-4">Work Experience</h2>
-    <p class="mb-14 font-mono text-xs" style="color:var(--text-faint)"><span class="led led-online" style="display:inline-block"></span> current &nbsp; <span class="led led-acting" style="display:inline-block"></span> acting role &nbsp; <span class="led led-idle" style="display:inline-block"></span> completed</p>
-
-    <div class="timeline space-y-10">
-      <div class="timeline-item">
-        <div class="timeline-dot"><span class="led led-online"></span></div>
-        <div class="panel p-6">
-          <div class="flex flex-wrap justify-between gap-2 mb-2">
-            <h3 class="font-display font-semibold" style="color:var(--text)">IT Assistant</h3>
-            <span class="font-mono text-xs text-signal">May 2026 – Present</span>
-          </div>
-          <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Information Technology Resources Development Authority — W.P</p>
-          <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
-            <li>Continues enterprise system, network and end-user technical support after completing the acting Network Administrator assignment.</li>
-            <li>Supports Active Directory Services, LAN/WLAN administration, firewall & endpoint security monitoring, and IT asset/vendor coordination across multiple government sites.</li>
-          </ul>
-        </div>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="section-title text-3xl md:text-4xl mb-3">Experience</h2>
+    <p class="mb-10" style="color:var(--text-muted)">From telecom technician to acting network administrator.</p>
+    <div class="exp-list">
+    <div class="exp-row is-current">
+      <div class="exp-when">May 2026 – Present</div>
+      <div class="exp-body">
+        <h3>IT Assistant</h3>
+        <p class="exp-org">Information Technology Resources Development Authority — W.P</p>
+        <ul>
+          <li>Continues enterprise system, network and end-user technical support after completing the acting Network Administrator assignment.</li>
+          <li>Supports Active Directory Services, LAN/WLAN administration, firewall &amp; endpoint security monitoring, and IT asset/vendor coordination across multiple government sites.</li>
+        </ul>
       </div>
+    </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"><span class="led led-acting"></span></div>
-        <div class="panel p-6">
-          <div class="flex flex-wrap justify-between gap-2 mb-2">
-            <h3 class="font-display font-semibold" style="color:var(--text)">Network Administrator <span class="text-amber font-mono text-xs">(Acting)</span></h3>
-            <span class="font-mono text-xs text-amber">Nov 2025 – Apr 2026</span>
-          </div>
-          <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Information Technology Resources Development Authority — W.P</p>
-          <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
-            <li>Administered enterprise systems and Active Directory Services; deployed software via SCCM; planned and maintained LAN/WLAN networks across multiple government institutions.</li>
-            <li>Led ICT project implementation end-to-end; managed vendors through SLAs; prepared technical specifications and oversaw IT asset lifecycle & procurement.</li>
-            <li>Monitored firewall systems (Firepower Management Center) and endpoint security (Kaspersky); managed telecom, CCTV and PABX systems.</li>
-            <li>Implemented data storage/analysis systems, ran user training programs, and maintained technical documentation.</li>
-          </ul>
-        </div>
+    <div class="exp-row">
+      <div class="exp-when">Nov 2025 – Apr 2026</div>
+      <div class="exp-body">
+        <h3>Network Administrator <span class="exp-acting">(Acting)</span></h3>
+        <p class="exp-org">Information Technology Resources Development Authority — W.P</p>
+        <ul>
+          <li>Administered enterprise systems and Active Directory Services; deployed software via SCCM; planned and maintained LAN/WLAN networks across multiple government institutions.</li>
+          <li>Led ICT project implementation end-to-end; managed vendors through SLAs; prepared technical specifications and oversaw IT asset lifecycle &amp; procurement.</li>
+          <li>Monitored firewall systems (Firepower Management Center) and endpoint security (Kaspersky); managed telecom, CCTV and PABX systems.</li>
+          <li>Implemented data storage/analysis systems, ran user training programs, and maintained technical documentation.</li>
+        </ul>
       </div>
+    </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"><span class="led led-idle"></span></div>
-        <div class="panel p-6">
-          <div class="flex flex-wrap justify-between gap-2 mb-2">
-            <h3 class="font-display font-semibold" style="color:var(--text)">IT Assistant</h3>
-            <span class="font-mono text-xs" style="color:var(--text-faint)">Oct 2020 – Oct 2025</span>
-          </div>
-          <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Information Technology Resources Development Authority — W.P</p>
-          <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
-            <li>Delivered day-to-day IT support: system administration, network connectivity, hardware/software troubleshooting and helpdesk assistance across government sites.</li>
-            <li>Assisted with IT asset tracking, technical documentation and vendor coordination ahead of promotion to the acting Network Administrator role.</li>
-          </ul>
-        </div>
+    <div class="exp-row">
+      <div class="exp-when">Oct 2020 – Oct 2025</div>
+      <div class="exp-body">
+        <h3>IT Assistant</h3>
+        <p class="exp-org">Information Technology Resources Development Authority — W.P</p>
+        <ul>
+          <li>Delivered day-to-day IT support: system administration, network connectivity, hardware/software troubleshooting and helpdesk assistance across government sites.</li>
+          <li>Assisted with IT asset tracking, technical documentation and vendor coordination ahead of promotion to the acting Network Administrator role.</li>
+        </ul>
       </div>
+    </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"><span class="led led-idle"></span></div>
-        <div class="panel p-6">
-          <div class="flex flex-wrap justify-between gap-2 mb-2">
-            <h3 class="font-display font-semibold" style="color:var(--text)">Cable & ICT Technician</h3>
-            <span class="font-mono text-xs" style="color:var(--text-faint)">Aug 2018 – Sep 2020</span>
-          </div>
-          <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">P.K.T Constructions</p>
-          <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
-            <li>Installed, configured and maintained routers, switches and network devices; managed fiber optic and copper cabling for high-speed internet and PEO TV solutions.</li>
-          </ul>
-        </div>
+    <div class="exp-row">
+      <div class="exp-when">Aug 2018 – Sep 2020</div>
+      <div class="exp-body">
+        <h3>Cable &amp; ICT Technician</h3>
+        <p class="exp-org">P.K.T Constructions</p>
+        <ul>
+          <li>Installed, configured and maintained routers, switches and network devices; managed fiber optic and copper cabling for high-speed internet and PEO TV solutions.</li>
+        </ul>
       </div>
+    </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"><span class="led led-idle"></span></div>
-        <div class="panel p-6">
-          <div class="flex flex-wrap justify-between gap-2 mb-2">
-            <h3 class="font-display font-semibold" style="color:var(--text)">Telecommunication & Network Technician</h3>
-            <span class="font-mono text-xs" style="color:var(--text-faint)">May 2016 – Feb 2018</span>
-          </div>
-          <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Luminex (Pvt) Ltd</p>
-          <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
-            <li>Maintained overhead and underground cable systems; supported project coordination and compliance with technical standards.</li>
-          </ul>
-        </div>
+    <div class="exp-row">
+      <div class="exp-when">May 2016 – Feb 2018</div>
+      <div class="exp-body">
+        <h3>Telecommunication &amp; Network Technician</h3>
+        <p class="exp-org">Luminex (Pvt) Ltd</p>
+        <ul>
+          <li>Maintained overhead and underground cable systems; supported project coordination and compliance with technical standards.</li>
+        </ul>
       </div>
+    </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"><span class="led led-idle"></span></div>
-        <div class="panel p-6">
-          <div class="flex flex-wrap justify-between gap-2 mb-2">
-            <h3 class="font-display font-semibold" style="color:var(--text)">Telecommunication & Network Technician</h3>
-            <span class="font-mono text-xs" style="color:var(--text-faint)">Mar 2015 – May 2016</span>
-          </div>
-          <p class="font-mono text-xs mb-3" style="color:var(--text-faint)">Sri Lanka Telecom PLC</p>
-          <ul class="text-sm space-y-1.5 list-disc list-inside" style="color:var(--text-muted)">
-            <li>Supported network infrastructure management, telecom system administration, system integration and performance optimisation.</li>
-          </ul>
-        </div>
+    <div class="exp-row">
+      <div class="exp-when">Mar 2015 – May 2016</div>
+      <div class="exp-body">
+        <h3>Telecommunication &amp; Network Technician</h3>
+        <p class="exp-org">Sri Lanka Telecom PLC</p>
+        <ul>
+          <li>Supported network infrastructure management, telecom system administration, system integration and performance optimisation.</li>
+        </ul>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -908,21 +905,6 @@ function projImgFallback(img){
     </div>
     <div class="mt-8 text-center">
       <button id="services-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> See more</button>
-    </div>
-  </div>
-</section>
-
-<!-- ================= EXTRA ACTIVITIES ================= -->
-<section id="achievements" class="relative py-24 px-5 md:px-8">
-  <div class="max-w-7xl mx-auto">
-    <h2 class="section-title text-3xl md:text-4xl mb-14">Extra Activities</h2>
-
-    <div class="panel p-6 max-w-2xl">
-      <h3 class="font-mono text-xs tracking-wide mb-4" style="color:var(--text-faint)">Roles held</h3>
-      <ul class="space-y-3 text-sm" style="color:var(--text-muted)">
-        <li class="flex gap-3"><i class="fa-solid fa-users text-signal mt-1"></i> Chairman, United Trade and Industry Owners Association</li>
-        <li class="flex gap-3"><i class="fa-solid fa-users text-signal mt-1"></i> Secretary, ITRDA Welfare Association</li>
-      </ul>
     </div>
   </div>
 </section>
