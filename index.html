@@ -135,6 +135,29 @@
 .exp-body li::marker{ color:var(--signal); }
 @media (max-width:640px){ .exp-row{ grid-template-columns:1fr; gap:.4rem; padding:1.25rem 1.1rem; } }
 
+/* ---- experience: role progression inside one employer ---- */
+.exp-body ul.exp-roles{ list-style:none; padding-left:0; margin:.85rem 0 0; display:grid; gap:.3rem; }
+.exp-body .exp-roles li{ display:flex; flex-wrap:wrap; gap:.15rem 1rem; margin:0; font-size:.88rem; color:var(--text); }
+.exp-roles .when{ font-family:var(--font-mono); font-size:.75rem; color:var(--text-muted); min-width:9.5rem; padding-top:.1rem; }
+.exp-body ul.exp-roles + ul{ margin-top:1rem; }
+
+/* ---- credentials: verified badges on light tiles ---- */
+.badges-block{ margin-top:4.5rem; padding-top:2.5rem; border-top:1px solid var(--border); }
+.badges-title{ font-family:var(--font-display); font-weight:600; font-size:1.5rem; color:var(--text); margin:0 0 .5rem; }
+.badges-sub{ color:var(--text-muted); max-width:34rem; margin:0 0 2rem; }
+.badge-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:1.75rem 1.25rem; }
+.badge-card{ margin:0; text-align:center; }
+.badge-tile{ aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:.75rem; border-radius:8px;
+  background:linear-gradient(150deg, #EAFBFF 0%, #BFEFF3 100%); border:1px solid rgba(58,217,195,.35);
+  box-shadow:0 12px 30px -18px rgba(58,217,195,.6); }
+.badge-tile img{ width:100%; height:100%; object-fit:contain; display:block; }
+.badge-card figcaption{ margin-top:.75rem; display:flex; flex-direction:column; gap:.2rem; }
+.badge-card strong{ font-size:.86rem; font-weight:600; line-height:1.35; color:var(--text); }
+.badge-card figcaption span{ font-size:.78rem; color:var(--signal); }
+.badges-more{ margin:2.25rem 0 0; font-size:.9rem; }
+.badges-more a{ color:var(--signal); text-decoration:underline; text-underline-offset:3px; }
+.badges-more a:hover{ color:var(--text); }
+
 </style>
 <script>
 setTimeout(function(){ if (document.body) document.body.classList.add('ready'); }, 4500);
@@ -406,39 +429,21 @@ function projImgFallback(img){
     <p class="mb-10" style="color:var(--text-muted)">From telecom technician to acting network administrator.</p>
     <div class="exp-list">
     <div class="exp-row is-current">
-      <div class="exp-when">May 2026 – Present</div>
+      <div class="exp-when">Oct 2020 – Present</div>
       <div class="exp-body">
-        <h3>IT Assistant</h3>
+        <h3>IT Assistant / Network Administrator <span class="exp-acting">(Acting)</span></h3>
         <p class="exp-org">Information Technology Resources Development Authority — W.P</p>
-        <ul>
-          <li>Continues enterprise system, network and end-user technical support after completing the acting Network Administrator assignment.</li>
-          <li>Supports Active Directory Services, LAN/WLAN administration, firewall &amp; endpoint security monitoring, and IT asset/vendor coordination across multiple government sites.</li>
+        <ul class="exp-roles">
+          <li><span class="when">May 2026 – Present</span><span>IT Assistant</span></li>
+          <li><span class="when">Nov 2025 – Apr 2026</span><span>Network Administrator (Acting)</span></li>
+          <li><span class="when">Oct 2020 – Oct 2025</span><span>IT Assistant</span></li>
         </ul>
-      </div>
-    </div>
-
-    <div class="exp-row">
-      <div class="exp-when">Nov 2025 – Apr 2026</div>
-      <div class="exp-body">
-        <h3>Network Administrator <span class="exp-acting">(Acting)</span></h3>
-        <p class="exp-org">Information Technology Resources Development Authority — W.P</p>
         <ul>
-          <li>Administered enterprise systems and Active Directory Services; deployed software via SCCM; planned and maintained LAN/WLAN networks across multiple government institutions.</li>
-          <li>Led ICT project implementation end-to-end; managed vendors through SLAs; prepared technical specifications and oversaw IT asset lifecycle &amp; procurement.</li>
-          <li>Monitored firewall systems (Firepower Management Center) and endpoint security (Kaspersky); managed telecom, CCTV and PABX systems.</li>
-          <li>Implemented data storage/analysis systems, ran user training programs, and maintained technical documentation.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-row">
-      <div class="exp-when">Oct 2020 – Oct 2025</div>
-      <div class="exp-body">
-        <h3>IT Assistant</h3>
-        <p class="exp-org">Information Technology Resources Development Authority — W.P</p>
-        <ul>
-          <li>Delivered day-to-day IT support: system administration, network connectivity, hardware/software troubleshooting and helpdesk assistance across government sites.</li>
-          <li>Assisted with IT asset tracking, technical documentation and vendor coordination ahead of promotion to the acting Network Administrator role.</li>
+          <li>Administer enterprise systems and Active Directory Services; deploy software via SCCM; plan and maintain LAN/WLAN networks across multiple government institutions.</li>
+          <li>Monitor firewall systems (Firepower Management Center) and endpoint security (Kaspersky); manage telecom, CCTV and PABX systems.</li>
+          <li>Led ICT project implementation end-to-end: vendor management through SLAs, technical specifications, IT asset lifecycle and procurement.</li>
+          <li>Day-to-day IT support across government sites: system administration, connectivity, hardware/software troubleshooting and helpdesk.</li>
+          <li>Implemented data storage/analysis systems, ran user training programs and maintained technical documentation.</li>
         </ul>
       </div>
     </div>
@@ -707,6 +712,54 @@ function projImgFallback(img){
 
     <div class="text-center mt-8">
       <button id="cert-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> See more</button>
+    </div>
+
+    <div class="badges-block">
+      <h3 class="badges-title">Verified badges</h3>
+      <p class="badges-sub">Verified badges from Cisco Networking Academy, OPSWAT, ISC2, AWS and Aviatrix.</p>
+      <div class="badge-grid">
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/CCNP.png" alt="CCNP Enterprise: Core Networking badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>CCNP Enterprise: Core Networking</strong><span>Cisco Networking Academy</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/network_basic.png" alt="Networking Basics badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Networking Basics</strong><span>Cisco Networking Academy</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/network.png" alt="Network Technician Career Path badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Network Technician Career Path</strong><span>Cisco Networking Academy</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/cisco_cyber.png" alt="Introduction to Cybersecurity badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Introduction to Cybersecurity</strong><span>Cisco Networking Academy</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/icip.png" alt="Intro to Critical Infrastructure Protection (ICIP) badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Intro to Critical Infrastructure Protection (ICIP)</strong><span>OPSWAT</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/ofsa.png" alt="File Security Associate (OFSA) badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>File Security Associate (OFSA)</strong><span>OPSWAT</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/onsa.png" alt="Network Security Associate (ONSA) badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Network Security Associate (ONSA)</strong><span>OPSWAT</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/cc.png" alt="Candidate badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Candidate</strong><span>ISC2</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/aws.png" alt="Getting Started with Compute badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Getting Started with Compute</strong><span>AWS Educate</span></figcaption>
+      </figure>
+      <figure class="badge-card">
+        <div class="badge-tile"><img src="assets/documents/aviatrix.png" alt="ACE Associate badge" loading="lazy" decoding="async"></div>
+        <figcaption><strong>ACE Associate</strong><span>Aviatrix</span></figcaption>
+      </figure>
+      </div>
+      <p class="badges-more"><a href="https://www.credly.com/users/sameera-lakmal-welikandage" target="_blank" rel="noopener">View all badges on Credly</a></p>
     </div>
   </div>
 </section>
