@@ -158,6 +158,55 @@
 .badges-more a{ color:var(--signal); text-decoration:underline; text-underline-offset:3px; }
 .badges-more a:hover{ color:var(--text); }
 
+/* ---- technical skills explorer ---- */
+.skx{ display:grid; grid-template-columns:minmax(0,410px) minmax(0,1fr); gap:1.75rem; align-items:start; }
+.skx-tabs{ display:flex; flex-wrap:wrap; gap:.55rem; margin-bottom:1rem; }
+.skx-tab{ font:500 .85rem var(--font-body); padding:.5rem 1rem; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-muted); cursor:pointer; transition:color .2s, border-color .2s, box-shadow .2s, background .2s; }
+.skx-tab:hover{ color:var(--text); border-color:var(--signal); }
+.skx-tab[aria-selected="true"]{ color:var(--signal); border-color:var(--signal); background:color-mix(in srgb, var(--signal) 10%, transparent); box-shadow:0 0 20px -5px var(--signal); }
+.skx-list{ display:flex; flex-direction:column; gap:.5rem; padding:.7rem; border:1px solid var(--border-strong); border-radius:8px; background:color-mix(in srgb, var(--panel) 75%, transparent); }
+.skx-item{ display:flex; align-items:center; justify-content:space-between; gap:1rem; width:100%; text-align:left; padding:.7rem .85rem; border:1px solid var(--border); border-radius:4px; background:var(--panel-2); color:var(--text); font:inherit; cursor:pointer; transition:border-color .2s, box-shadow .2s; }
+.skx-item:hover{ border-color:var(--border-strong); }
+.skx-item.is-active{ border-color:var(--signal); box-shadow:0 0 22px -6px var(--signal); }
+.skx-name{ display:block; font-size:.85rem; font-weight:500; line-height:1.35; }
+.skx-pct{ display:block; margin-top:.25rem; font-size:.72rem; color:var(--text-faint); }
+.skx-bar{ display:flex; gap:3px; flex:none; }
+.skx-seg{ display:block; width:9px; height:15px; border-radius:1px; overflow:hidden; background:color-mix(in srgb, var(--text-faint) 28%, transparent); }
+.skx-seg b{ display:block; width:100%; height:100%; background:var(--signal); box-shadow:0 0 8px var(--signal); transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--r, 0) * 80ms + var(--i) * 40ms); }
+.skx-bar.on .skx-seg b{ transform:scaleX(var(--f)); }
+.skx-viz{ border:1px solid var(--border-strong); border-radius:8px; background:color-mix(in srgb, var(--panel) 65%, transparent); padding:1rem 1rem 1.25rem; }
+.skx-svg{ display:block; width:100%; height:auto; }
+.skx-svg text{ font-family:var(--font-body); font-size:10.5px; fill:var(--text-muted); }
+.skx-svg .skx-lbl{ paint-order:stroke; stroke:var(--bg); stroke-width:3px; stroke-linejoin:round; }
+.skx-link{ stroke:var(--border-strong); stroke-width:1; }
+.skx-link.on, .skx-conn{ stroke:var(--signal); stroke-width:1.4; stroke-dasharray:4 4; animation:skx-march 1s linear infinite; }
+.skx-spoke{ stroke:color-mix(in srgb, var(--signal) 30%, transparent); stroke-width:1; }
+@keyframes skx-march{ to{ stroke-dashoffset:-16; } }
+.skx-cat{ cursor:pointer; outline:none; }
+.skx-cat rect{ fill:color-mix(in srgb, var(--bg) 75%, transparent); stroke:var(--border-strong); stroke-width:1; transition:stroke .2s, fill .2s; }
+.skx-cat text{ font-size:11.5px; text-anchor:middle; fill:var(--text-faint); }
+.skx-cat:hover rect, .skx-cat:focus-visible rect{ stroke:var(--signal); }
+.skx-cat.on rect{ stroke:var(--signal); fill:color-mix(in srgb, var(--signal) 14%, var(--bg)); filter:drop-shadow(0 0 7px var(--signal)); }
+.skx-cat.on text{ fill:var(--text); font-weight:600; }
+.skx-hub circle.core{ fill:var(--bg); stroke:var(--signal); stroke-width:1.5; }
+.skx-hub text{ font-size:13px; font-weight:600; text-anchor:middle; fill:var(--text); }
+.skx-hub .pulse{ fill:none; stroke:var(--signal); stroke-width:1; transform-box:fill-box; transform-origin:center; animation:skx-pulse 2.8s ease-out infinite; }
+@keyframes skx-pulse{ from{ transform:scale(1); opacity:.55; } to{ transform:scale(1.55); opacity:0; } }
+.skx-skill{ cursor:pointer; transform-box:fill-box; transform-origin:center; animation:skx-pop .45s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i) * 60ms); }
+@keyframes skx-pop{ from{ opacity:0; transform:scale(.4); } to{ opacity:1; transform:none; } }
+.skx-ring-bg{ fill:var(--bg); stroke:var(--border-strong); stroke-width:3; }
+.skx-ring{ fill:none; stroke:var(--signal); stroke-width:3; stroke-linecap:round; opacity:.7; stroke-dasharray:var(--v) var(--c); animation:skx-ring 1s ease-out both; animation-delay:calc(var(--i) * 60ms + .15s); }
+@keyframes skx-ring{ from{ stroke-dasharray:0 var(--c); } to{ stroke-dasharray:var(--v) var(--c); } }
+.skx-dot{ fill:var(--signal); opacity:0; transition:opacity .2s; }
+.skx-skill.on .skx-ring{ opacity:1; filter:drop-shadow(0 0 5px var(--signal)); }
+.skx-skill.on .skx-ring-bg{ stroke:color-mix(in srgb, var(--signal) 35%, var(--border-strong)); }
+.skx-skill.on .skx-dot{ opacity:1; }
+.skx-skill.on text{ fill:var(--text); font-weight:600; }
+.skx-cap{ margin:.75rem 0 0; text-align:center; font-size:1.05rem; color:var(--text-muted); }
+.skx-cap strong{ color:var(--signal); font-weight:600; }
+@media (max-width:900px){ .skx{ grid-template-columns:1fr; } .skx-viz{ display:none; } }
+
+
 </style>
 <script>
 setTimeout(function(){ if (document.body) document.body.classList.add('ready'); }, 4500);
@@ -186,10 +235,11 @@ function projImgFallback(img){
     <a href="#home" class="font-display font-semibold text-lg tracking-wide" style="color:var(--text)">
       WSL<span class="text-signal">.</span><span class="font-mono text-xs align-top" style="color:var(--text-faint)">net</span>
     </a>
-    <ul class="hidden lg:flex items-center gap-8">
-      <li><a href="#about" class="nav-link" data-sections="about skills experience">About</a></li>
+    <ul class="hidden lg:flex items-center gap-6 xl:gap-8">
+      <li><a href="#about" class="nav-link" data-sections="about experience">About</a></li>
       <li><a href="#certifications" class="nav-link" data-sections="certifications training">Credentials</a></li>
       <li><a href="#projects" class="nav-link" data-sections="projects">Projects</a></li>
+      <li><a href="#skills" class="nav-link" data-sections="skills">Skills</a></li>
       <li><a href="#services" class="nav-link" data-sections="services">Services</a></li>
       <li><a href="#gallery" class="nav-link" data-sections="gallery">Gallery</a></li>
       <li><a href="#articles" class="nav-link" data-sections="articles">Articles</a></li>
@@ -207,9 +257,10 @@ function projImgFallback(img){
   </nav>
   <!-- mobile menu -->
   <div id="mobile-menu" class="lg:hidden hidden flex-col px-5 pb-6 gap-4" style="background:var(--bg)">
-    <a href="#about" class="nav-link" data-sections="about skills experience">About</a>
+    <a href="#about" class="nav-link" data-sections="about experience">About</a>
     <a href="#certifications" class="nav-link" data-sections="certifications training">Credentials</a>
     <a href="#projects" class="nav-link" data-sections="projects">Projects</a>
+    <a href="#skills" class="nav-link" data-sections="skills">Skills</a>
     <a href="#services" class="nav-link" data-sections="services">Services</a>
     <a href="#gallery" class="nav-link" data-sections="gallery">Gallery</a>
     <a href="#articles" class="nav-link" data-sections="articles">Articles</a>
@@ -342,82 +393,6 @@ function projImgFallback(img){
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SKILLS ================= -->
-<section id="skills" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
-  <div class="max-w-7xl mx-auto">
-    <h2 class="section-title text-3xl md:text-4xl mb-14">Technical Skills</h2>
-
-    <div class="grid md:grid-cols-2 gap-x-16 gap-y-10" id="skills-grid-wrap">
-      <!-- Networking -->
-      <div>
-        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-network-wired text-signal"></i> Networking</h3>
-        <div class="space-y-3">
-          <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Network Troubleshooting &amp; Fault Diagnosis</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="90"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Multi-Site / Multi-Institution Network Support</span><span class="skill-percent text-xs text-signal">90%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="85"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Fiber &amp; Structured Cabling</span><span class="skill-percent text-xs text-signal">85%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="75"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Cisco Routing &amp; Switching</span><span class="skill-percent text-xs text-signal">75%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="75"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">TCP/IP, VLAN, DNS, DHCP</span><span class="skill-percent text-xs text-signal">75%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="65"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">VPN &amp; Remote Connectivity</span><span class="skill-percent text-xs text-signal">65%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        </div>
-      </div>
-      <!-- Systems -->
-      <div>
-        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-server text-signal"></i> Systems &amp; cloud</h3>
-        <div class="space-y-3">
-          <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Windows Server Administration</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Active Directory &amp; Group Policy</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="65"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">VMware / Hyper-V Virtualization</span><span class="skill-percent text-xs text-signal">65%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="55"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Microsoft 365 Support &amp; Azure</span><span class="skill-percent text-xs text-signal">55%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        </div>
-      </div>
-      <!-- Cybersecurity -->
-      <div>
-        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-shield-halved text-signal"></i> Cybersecurity</h3>
-        <div class="space-y-3">
-          <div class="skill-row" data-percent="90"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">User Account, Email &amp; Access Management (Domain Controller)</span><span class="skill-percent text-xs text-signal">90%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="85"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Endpoint Security (Kaspersky)</span><span class="skill-percent text-xs text-signal">85%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="80"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Backup &amp; Disaster Recovery</span><span class="skill-percent text-xs text-signal">80%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="76"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Cisco ASA / Firepower Firewalls</span><span class="skill-percent text-xs text-signal">76%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        </div>
-      </div>
-      <!-- Support & Field Operations -->
-      <div>
-        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-screwdriver-wrench text-signal"></i> Support &amp; field operations</h3>
-        <div class="space-y-3">
-          <div class="skill-row" data-percent="95"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Hardware Installation, Repair &amp; Maintenance</span><span class="skill-percent text-xs text-signal">95%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">First &amp; Second-Level Technical Support</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="85"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Technical Specification Preparation</span><span class="skill-percent text-xs text-signal">85%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="85"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">CCTV &amp; Biometric/Fingerprint Attendance Systems</span><span class="skill-percent text-xs text-signal">85%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="80"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">SCCM Software Deployment</span><span class="skill-percent text-xs text-signal">80%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="78"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">PBX Telephony Systems</span><span class="skill-percent text-xs text-signal">78%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        </div>
-      </div>
-      <!-- Operations -->
-      <div class="skills-hidden">
-        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-clipboard-list text-signal"></i> Operations</h3>
-        <div class="space-y-3">
-          <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Technical Documentation</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="92"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">ICT Project Coordination &amp; Procurement</span><span class="skill-percent text-xs text-signal">92%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="90"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">IT Asset &amp; Vendor Management</span><span class="skill-percent text-xs text-signal">90%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="70"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Website Maintenance &amp; Basic CMS Support</span><span class="skill-percent text-xs text-signal">70%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        </div>
-      </div>
-      <!-- Digital & Creative Services -->
-      <div class="skills-hidden">
-        <h3 class="font-mono text-xs tracking-wide mb-5 flex items-center gap-2" style="color:var(--text-faint)"><i class="fa-solid fa-palette text-signal"></i> Digital &amp; creative services</h3>
-        <div class="space-y-3">
-          <div class="skill-row" data-percent="80"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Social Media Marketing &amp; Digital Branding</span><span class="skill-percent text-xs text-signal">80%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="75"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Website Design, Development &amp; Maintenance</span><span class="skill-percent text-xs text-signal">75%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-          <div class="skill-row" data-percent="70"><div class="flex justify-between text-sm mb-2"><span style="color:var(--text)">Mobile App Design, Development &amp; Deployment</span><span class="skill-percent text-xs text-signal">70%</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="mt-10 text-center">
-      <button id="skills-see-more" class="btn btn-outline"><i class="fa-solid fa-chevron-down"></i> See more</button>
     </div>
   </div>
 </section>
@@ -938,8 +913,25 @@ function projImgFallback(img){
   </div>
 </section>
 
+<!-- ================= TECHNICAL SKILLS ================= -->
+<section id="skills" class="relative py-24 px-5 md:px-8">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="section-title text-3xl md:text-4xl mb-10">Technical Skills</h2>
+    <div class="skx" id="skx">
+      <div class="skx-left">
+        <div class="skx-tabs" role="tablist" aria-label="Skill categories"></div>
+        <div class="skx-list" role="group" aria-label="Skills in this category"></div>
+      </div>
+      <div class="skx-viz">
+        <svg class="skx-svg" viewBox="0 0 680 540" role="img" aria-label="Skills map: Sameera at the centre, six skill categories around it"></svg>
+        <p class="skx-cap" aria-live="off"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= SERVICES ================= -->
-<section id="services" class="relative py-24 px-5 md:px-8">
+<section id="services" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
     <h2 class="section-title text-3xl md:text-4xl mb-14">Services</h2>
 
@@ -1294,6 +1286,157 @@ function projImgFallback(img){
     hero.addEventListener('mousemove', (e) => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
   })();
+</script>
+<script>
+/* Technical skills explorer */
+(function () {
+  var root = document.getElementById('skx');
+  if (!root) return;
+  var DATA = [
+    { name: 'Networking', skills: [
+      ['Network Troubleshooting & Fault Diagnosis', 'Troubleshooting', 92], ['Multi-Site / Multi-Institution Network Support', 'Multi-site', 90],
+      ['Fiber & Structured Cabling', 'Fiber & cabling', 85], ['Cisco Routing & Switching', 'Cisco R&S', 75],
+      ['TCP/IP, VLAN, DNS, DHCP', 'TCP/IP & VLAN', 75], ['VPN & Remote Connectivity', 'VPN', 65]] },
+    { name: 'Systems & cloud', skills: [
+      ['Windows Server Administration', 'Windows Server', 92], ['Active Directory & Group Policy', 'Active Directory', 92],
+      ['VMware / Hyper-V Virtualization', 'Virtualization', 65], ['Microsoft 365 Support & Azure', 'M365 & Azure', 55]] },
+    { name: 'Cybersecurity', skills: [
+      ['User Account, Email & Access Management (Domain Controller)', 'Access mgmt', 90], ['Endpoint Security (Kaspersky)', 'Endpoint', 85],
+      ['Backup & Disaster Recovery', 'Backup & DR', 80], ['Cisco ASA / Firepower Firewalls', 'Firewalls', 76]] },
+    { name: 'Support & field ops', skills: [
+      ['Hardware Installation, Repair & Maintenance', 'Hardware', 95], ['First & Second-Level Technical Support', 'Tech support', 92],
+      ['Technical Specification Preparation', 'Specifications', 85], ['CCTV & Biometric/Fingerprint Attendance Systems', 'CCTV & biometric', 85],
+      ['SCCM Software Deployment', 'SCCM', 80], ['PBX Telephony Systems', 'PBX', 78]] },
+    { name: 'Operations', skills: [
+      ['Technical Documentation', 'Documentation', 92], ['ICT Project Coordination & Procurement', 'ICT projects', 92],
+      ['IT Asset & Vendor Management', 'Asset & vendor', 90], ['Website Maintenance & Basic CMS Support', 'Web maintenance', 70]] },
+    { name: 'Digital & creative', skills: [
+      ['Social Media Marketing & Digital Branding', 'Social media', 80], ['Website Design, Development & Maintenance', 'Web design', 75],
+      ['Mobile App Design, Development & Deployment', 'Mobile apps', 70]] }
+  ];
+  var tabsEl = root.querySelector('.skx-tabs'), listEl = root.querySelector('.skx-list'),
+      svg = root.querySelector('.skx-svg'), cap = root.querySelector('.skx-cap');
+  var CX = 340, CY = 262, RX = 160, RY = 112, R = 95, CIRC = 2 * Math.PI * 11;
+  var ci = 0, si = 0, fan = [], timer = null, stopped = false, paused = false, visible = false, shown = false;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var f1 = function (n) { return n.toFixed(1); };
+
+  function catPos(i) { var a = -90 + i * 60, r = a * Math.PI / 180; return { x: CX + RX * Math.cos(r), y: CY + RY * Math.sin(r), a: a }; }
+  function catW(i) { return Math.max(84, DATA[i].name.length * 6.4 + 24); }
+
+  /* ---- static diagram: spokes, category nodes, hub ---- */
+  function buildStatic() {
+    var out = '';
+    DATA.forEach(function (c, i) { var q = catPos(i); out += '<line class="skx-link" data-l="' + i + '" x1="' + CX + '" y1="' + CY + '" x2="' + f1(q.x) + '" y2="' + f1(q.y) + '"/>'; });
+    out += '<g id="skx-fan"></g>';
+    DATA.forEach(function (c, i) {
+      var q = catPos(i), w = catW(i);
+      out += '<g class="skx-cat" data-c="' + i + '" tabindex="0" role="button" aria-label="' + esc(c.name) + '"><rect x="' + f1(q.x - w / 2) + '" y="' + f1(q.y - 14) + '" width="' + f1(w) + '" height="28" rx="6"/><text x="' + f1(q.x) + '" y="' + f1(q.y) + '" dy=".35em">' + esc(c.name) + '</text></g>';
+    });
+    out += '<g class="skx-hub"><circle class="pulse" cx="' + CX + '" cy="' + CY + '" r="34"/><circle class="core" cx="' + CX + '" cy="' + CY + '" r="34"/><text x="' + CX + '" y="' + CY + '" dy=".35em">Sameera</text></g>';
+    svg.innerHTML = out;
+  }
+
+  /* ---- fan of skill rings around the active category ---- */
+  function renderFan() {
+    var c = DATA[ci], p = catPos(ci), n = c.skills.length;
+    var span = (ci === 0 || ci === 3) ? 150 : 120, step = n > 1 ? span / (n - 1) : 0;
+    fan = c.skills.map(function (s, k) {
+      var th = (p.a - span / 2 + k * step) * Math.PI / 180;
+      return { x: p.x + R * Math.cos(th), y: p.y + R * Math.sin(th), th: th, k: k };
+    });
+    var out = '';
+    fan.forEach(function (pt) { out += '<line class="skx-spoke" x1="' + f1(p.x) + '" y1="' + f1(p.y) + '" x2="' + f1(pt.x) + '" y2="' + f1(pt.y) + '"/>'; });
+    out += '<line class="skx-conn" id="skx-conn" x1="' + f1(p.x) + '" y1="' + f1(p.y) + '" x2="' + f1(fan[0].x) + '" y2="' + f1(fan[0].y) + '"/>';
+    fan.forEach(function (pt) {
+      var s = c.skills[pt.k], cos = Math.cos(pt.th), sin = Math.sin(pt.th), lx, ly, an;
+      if (Math.abs(cos) >= 0.5) { an = cos > 0 ? 'start' : 'end'; lx = pt.x + (cos > 0 ? 16 : -16); ly = pt.y + 3.5; }
+      else { an = 'middle'; lx = pt.x; ly = pt.y + (sin > 0 ? 25 + (pt.k % 2) * 12 : -17 - (pt.k % 2) * 12); }
+      var v = (CIRC * s[2] / 100).toFixed(2);
+      out += '<g class="skx-skill" data-k="' + pt.k + '" style="--i:' + pt.k + '"><circle class="skx-ring-bg" cx="' + f1(pt.x) + '" cy="' + f1(pt.y) + '" r="11"/>' +
+        '<circle class="skx-ring" cx="' + f1(pt.x) + '" cy="' + f1(pt.y) + '" r="11" transform="rotate(-90 ' + f1(pt.x) + ' ' + f1(pt.y) + ')" style="--c:' + CIRC.toFixed(2) + ';--v:' + v + '"/>' +
+        '<circle class="skx-dot" cx="' + f1(pt.x) + '" cy="' + f1(pt.y) + '" r="3.5"/>' +
+        '<text class="skx-lbl" x="' + f1(lx) + '" y="' + f1(ly) + '" text-anchor="' + an + '">' + esc(s[1]) + '</text></g>';
+    });
+    svg.querySelector('#skx-fan').innerHTML = out;
+  }
+
+  /* ---- list on the left ---- */
+  function renderList() {
+    var out = '';
+    DATA[ci].skills.forEach(function (s, k) {
+      var segs = '';
+      for (var i = 0; i < 10; i++) { var f = Math.max(0, Math.min(1, s[2] / 10 - i)); segs += '<i class="skx-seg" style="--i:' + i + ';--f:' + f.toFixed(2) + '"><b></b></i>'; }
+      out += '<button type="button" class="skx-item" data-s="' + k + '"><span><span class="skx-name">' + esc(s[0]) + '</span><span class="skx-pct">' + s[2] + '%</span></span><span class="skx-bar" style="--r:' + k + '" aria-hidden="true">' + segs + '</span></button>';
+    });
+    listEl.innerHTML = out;
+    if (shown) fillBars();
+  }
+  function fillBars() {
+    var bars = listEl.querySelectorAll('.skx-bar');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bars.forEach(function (b) { b.classList.add('on'); }); }); });
+  }
+  function refill(item) {                                  /* replay the fill on the newly active row */
+    var bar = item.querySelector('.skx-bar');
+    if (!bar || reduce) return;
+    bar.style.setProperty('--r', 0); bar.classList.remove('on'); void bar.offsetWidth; bar.classList.add('on');
+  }
+
+  /* ---- state ---- */
+  function paintActive(replay) {
+    var s = DATA[ci].skills[si];
+    listEl.querySelectorAll('.skx-item').forEach(function (el, k) {
+      var on = k === si; el.classList.toggle('is-active', on); el.setAttribute('aria-pressed', on);
+      if (on && replay) refill(el);
+    });
+    svg.querySelectorAll('.skx-skill').forEach(function (el, k) { el.classList.toggle('on', k === si); });
+    var conn = svg.querySelector('#skx-conn'), pt = fan[si];
+    if (conn && pt) { conn.setAttribute('x2', f1(pt.x)); conn.setAttribute('y2', f1(pt.y)); }
+    cap.innerHTML = '<strong>' + esc(s[0]) + '</strong>: ' + s[2] + '%';
+  }
+  function paintCat() {
+    tabsEl.querySelectorAll('.skx-tab').forEach(function (el, i) { el.setAttribute('aria-selected', i === ci); });
+    svg.querySelectorAll('.skx-cat').forEach(function (el, i) { el.classList.toggle('on', i === ci); });
+    svg.querySelectorAll('.skx-link').forEach(function (el, i) { el.classList.toggle('on', i === ci); });
+  }
+  function select(c, s) {
+    if (c !== ci) { ci = c; si = s; paintCat(); renderList(); renderFan(); paintActive(false); }
+    else { si = s; paintActive(true); }
+  }
+  function tick() {
+    if (stopped || paused || !visible || document.hidden || reduce) return;
+    if (si + 1 < DATA[ci].skills.length) select(ci, si + 1); else select((ci + 1) % DATA.length, 0);
+  }
+  function stop() { stopped = true; clearInterval(timer); }
+
+  /* ---- build ---- */
+  tabsEl.innerHTML = DATA.map(function (c, i) { return '<button type="button" role="tab" class="skx-tab" data-c="' + i + '" aria-selected="' + (i === 0) + '">' + esc(c.name) + ' (' + c.skills.length + ')</button>'; }).join('');
+  buildStatic(); renderList(); renderFan(); paintCat(); paintActive(false);
+
+  tabsEl.addEventListener('click', function (e) { var b = e.target.closest('.skx-tab'); if (b) { stop(); select(+b.dataset.c, 0); } });
+  listEl.addEventListener('click', function (e) { var b = e.target.closest('.skx-item'); if (b) { stop(); select(ci, +b.dataset.s); } });
+  listEl.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest('.skx-item'); if (b && +b.dataset.s !== si) select(ci, +b.dataset.s); });
+  svg.addEventListener('click', function (e) {
+    var cat = e.target.closest('.skx-cat'), sk = e.target.closest('.skx-skill');
+    if (cat) { stop(); select(+cat.dataset.c, 0); } else if (sk) { stop(); select(ci, +sk.dataset.k); }
+  });
+  svg.addEventListener('keydown', function (e) {
+    var cat = e.target.closest && e.target.closest('.skx-cat');
+    if (cat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); stop(); select(+cat.dataset.c, 0); }
+  });
+  root.addEventListener('mouseenter', function () { paused = true; });
+  root.addEventListener('mouseleave', function () { paused = false; });
+  root.addEventListener('focusin', function () { paused = true; });
+  root.addEventListener('focusout', function () { paused = false; });
+
+  function onVisible() { visible = true; if (!shown) { shown = true; renderFan(); paintActive(false); fillBars(); } }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { var e = entries[0]; visible = e.isIntersecting; if (visible) onVisible(); }, { threshold: 0.25 }).observe(root);
+  } else { onVisible(); }
+  if (reduce) { shown = true; fillBars(); }
+  timer = setInterval(tick, 3200);
+})();
 </script>
 </body>
 </html>
