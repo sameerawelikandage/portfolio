@@ -206,6 +206,59 @@
 .skx-cap strong{ color:var(--signal); font-weight:600; }
 @media (max-width:900px){ .skx{ grid-template-columns:1fr; } .skx-viz{ display:none; } }
 
+/* ---- project cards, photo gallery, modal and photo viewer ---- */
+.px-grid, .gx-grid{ display:grid; gap:1rem; grid-template-columns:repeat(5, minmax(0,1fr)); }
+@media (max-width:1279px){ .px-grid, .gx-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+@media (max-width:1023px){ .px-grid, .gx-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+@media (max-width:767px){ .px-grid, .gx-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:519px){ .px-grid, .gx-grid{ grid-template-columns:1fr; } }
+.gx-grid{ margin-top:1.25rem; }
+.gx-flt{ display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 .6rem; }
+.gx-chip{ font:500 .85rem var(--font-body); padding:.45rem .95rem; border-radius:999px; border:1px solid var(--border-strong); background:var(--panel); color:var(--text-muted); cursor:pointer; transition:color .2s, border-color .2s, box-shadow .2s; }
+.gx-chip:hover{ border-color:var(--signal); color:var(--text); }
+.gx-chip[aria-pressed="true"]{ border-color:var(--signal); color:var(--signal); box-shadow:0 0 16px -4px var(--signal); }
+.gx-flt.sub .gx-chip{ font-size:.8rem; padding:.3rem .8rem; }
+.gx-card{ background:var(--panel); border:1px solid var(--border); border-radius:6px; overflow:hidden; transition:border-color .2s, box-shadow .2s; }
+.gx-card:hover{ border-color:var(--signal); box-shadow:0 0 24px -8px var(--signal); }
+.gx-ph{ position:relative; display:block; width:100%; aspect-ratio:4/3; padding:0; border:0; background:var(--panel-2); cursor:zoom-in; overflow:hidden; }
+.gx-ph img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+.gx-card:hover .gx-ph img{ transform:scale(1.04); }
+.gx-hint{ position:absolute; right:.5rem; bottom:.5rem; font-size:.7rem; color:var(--text-muted); background:color-mix(in srgb, var(--bg) 82%, transparent); padding:.15rem .5rem; border-radius:3px; }
+.gx-b{ padding:.85rem .9rem 1rem; }
+.gx-b h3{ font-family:var(--font-display); font-weight:600; font-size:.95rem; line-height:1.25; margin:0 0 .3rem; color:var(--text); }
+.gx-cs{ font-size:.74rem; color:var(--signal); margin:0 0 .3rem; }
+.gx-meta{ font-size:.78rem; color:var(--text-muted); margin:0 0 .5rem; }
+.gx-tag, .px-tag{ display:inline-block; font-size:.72rem; border:1px solid var(--border-strong); color:var(--signal); border-radius:3px; padding:.05rem .5rem; margin:0 .3rem .3rem 0; }
+.px-card{ display:block; width:100%; padding:0; text-align:left; color:inherit; font:inherit; background:var(--panel); border:1px solid var(--border); border-radius:6px; overflow:hidden; cursor:pointer; transition:border-color .2s, box-shadow .2s, transform .2s; }
+.px-card:hover, .px-card:focus-visible{ border-color:var(--signal); box-shadow:0 0 24px -8px var(--signal); transform:translateY(-3px); }
+.px-img{ position:relative; aspect-ratio:16/10; background:var(--panel-2); border-bottom:1px solid var(--border); overflow:hidden; }
+.px-img img, .px-img svg{ width:100%; height:100%; display:block; }
+.px-img img{ object-fit:cover; }
+.px-b1, .px-b2{ position:absolute; top:.6rem; font-size:.72rem; padding:.2rem .6rem; border-radius:999px; background:color-mix(in srgb, var(--bg) 85%, transparent); border:1px solid var(--border-strong); color:var(--text); }
+.px-b1{ left:.6rem; color:var(--signal); border-color:var(--signal); }
+.px-b2{ right:.6rem; color:var(--text-muted); }
+.px-body{ padding:.9rem 1rem 1rem; }
+.px-body h3{ font-family:var(--font-display); font-weight:600; font-size:.98rem; line-height:1.25; margin:0 0 .3rem; color:var(--text); }
+.px-body p{ margin:0; color:var(--signal); font-size:.78rem; }
+.px-modal{ position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:1rem; background:rgba(2,9,15,.86); backdrop-filter:blur(6px); }
+.px-modal.on{ display:flex; }
+.px-box{ background:var(--panel); border:1px solid var(--signal); border-radius:10px; max-width:720px; width:100%; max-height:90vh; overflow:auto; padding:1.4rem; box-shadow:0 0 60px -10px var(--signal); }
+.px-box h3{ font-family:var(--font-display); font-weight:600; font-size:1.5rem; line-height:1.2; margin:0 2.5rem .6rem 0; color:var(--text); }
+.px-x{ position:sticky; top:0; float:right; width:36px; height:36px; border-radius:50%; border:1px solid var(--signal); background:var(--bg); color:var(--signal); font-size:22px; line-height:1; cursor:pointer; }
+.px-f{ margin-top:.95rem; }
+.px-f small{ display:block; color:var(--signal); font-size:.8rem; margin-bottom:.15rem; }
+.px-f p{ margin:0; color:var(--text); }
+.px-th{ display:grid; grid-template-columns:repeat(auto-fill, minmax(110px,1fr)); gap:.5rem; margin-top:1.1rem; }
+.px-th img{ width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--border); border-radius:4px; cursor:zoom-in; }
+.lbx{ position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; padding:1.25rem; background:rgba(2,9,15,.93); cursor:zoom-out; }
+.lbx.on{ display:flex; }
+.lbx figure{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.75rem; max-width:100%; }
+.lbx img{ max-width:100%; max-height:78vh; border:1px solid var(--signal); box-shadow:0 0 60px -10px var(--signal); }
+.lbx figcaption{ color:#dff6ff; font-size:.9rem; text-align:center; }
+.lbx button{ position:absolute; width:46px; height:46px; border-radius:50%; border:1px solid var(--signal); background:rgba(4,16,26,.75); color:var(--signal); font-size:28px; line-height:1; cursor:pointer; z-index:2; }
+.lbx .lb-p{ left:.9rem; top:50%; margin-top:-23px; } .lbx .lb-n{ right:.9rem; top:50%; margin-top:-23px; } .lbx .lb-x{ top:.9rem; right:.9rem; }
+
+
 
 </style>
 <script>
@@ -458,56 +511,6 @@ function projImgFallback(img){
     </div>
   </div>
 </section>
-
-<!-- ================= PROJECT MODAL ================= -->
-<div id="project-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4" onclick="if(event.target===this) closeProject()">
-  <div class="panel max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 md:p-8 relative">
-    <button onclick="closeProject()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded flex items-center justify-center border" style="border-color:var(--border-strong); color:var(--text-muted)"><i class="fa-solid fa-xmark"></i></button>
-    <img id="pm-image" src="" alt="" class="w-full h-44 object-cover rounded mb-5">
-    <div id="pm-banner" class="project-banner" style="display:none;border-radius:4px;margin-bottom:1.25rem"><i class="fa-solid fa-diagram-project"></i></div>
-    <span id="pm-status" class="font-mono text-[.65rem] px-2 py-1 rounded border inline-block mb-3" style="border-color:var(--border-strong); color:var(--text-faint)">Completed</span>
-    <h3 id="pm-title" class="font-display font-semibold text-xl mb-5" style="color:var(--text)"></h3>
-    <div class="space-y-4 text-sm" style="color:var(--text-muted)">
-      <div><p class="font-mono text-xs mb-1 text-signal">Client</p><p id="pm-client"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">Description</p><p id="pm-desc"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">Challenge</p><p id="pm-challenge"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">Solution</p><p id="pm-solution"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">Outcome</p><p id="pm-outcome"></p></div>
-      <div><p class="font-mono text-xs mb-1 text-signal">Technologies</p><div id="pm-tech" class="flex flex-wrap gap-2"></div></div>
-    </div>
-    <div class="hairline my-5"></div>
-    <div class="flex flex-wrap gap-3">
-      <button id="pm-gallery-btn" class="btn btn-outline"><i class="fa-solid fa-images"></i> View gallery</button>
-      <a id="pm-map-btn" href="#" target="_blank" class="btn btn-outline"><i class="fa-solid fa-map-location-dot"></i> Site map (PDF)</a>
-      <a id="pm-handover-btn" href="#" target="_blank" class="btn btn-outline"><i class="fa-solid fa-file-signature"></i> Handover document (PDF)</a>
-    </div>
-  </div>
-</div>
-
-<!-- ================= PROJECT PHOTO GALLERY (lightbox) ================= -->
-<div id="gallery-lightbox" class="fixed inset-0 z-[85] hidden items-center justify-center p-4" onclick="if(event.target===this) closeProjectGallery()">
-  <div class="panel w-full lg:w-3/4 lg:max-w-4xl max-h-[75vh] overflow-y-auto p-5 md:p-7 relative">
-    <button onclick="closeProjectGallery()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded flex items-center justify-center border z-10" style="border-color:var(--border-strong); color:var(--text-muted); background:var(--panel)"><i class="fa-solid fa-xmark"></i></button>
-    <h3 id="glb-title" class="font-display font-semibold text-lg mb-5" style="color:var(--text)"></h3>
-
-    <!-- tile grid view -->
-    <div id="glb-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-
-    <!-- single raw image view -->
-    <div id="glb-raw" class="hidden">
-      <button onclick="glbBackToGrid()" class="btn btn-outline mb-4"><i class="fa-solid fa-arrow-left"></i> Back to all photos</button>
-      <img id="glb-raw-img" src="" alt="" class="w-full max-h-[50vh] object-contain rounded" style="background:var(--panel-2)">
-    </div>
-  </div>
-</div>
-
-<!-- ================= SINGLE PHOTO LIGHTBOX (Photo Gallery section) ================= -->
-<div id="photo-lightbox" class="fixed inset-0 z-[85] hidden items-center justify-center p-4" onclick="if(event.target===this) closePhotoLightbox()">
-  <div class="w-full lg:w-3/4 lg:max-w-3xl max-h-[75vh] relative">
-    <button onclick="closePhotoLightbox()" aria-label="Close" class="absolute -top-4 -right-4 w-9 h-9 rounded flex items-center justify-center border z-10" style="border-color:var(--border-strong); color:var(--text-muted); background:var(--panel)"><i class="fa-solid fa-xmark"></i></button>
-    <img id="pl-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded panel">
-  </div>
-</div>
 
 <!-- ================= CERTIFICATE VIEWER (Certifications + Professional Training) ================= -->
 <div id="cert-lightbox" class="fixed inset-0 z-[85] hidden items-center justify-center p-4" onclick="if(event.target===this) closeCertLightbox()">
@@ -788,128 +791,9 @@ function projImgFallback(img){
 <!-- ================= PROJECTS ================= -->
 <section id="projects" class="relative py-24 px-5 md:px-8" style="background:var(--bg-soft)">
   <div class="max-w-7xl mx-auto">
-    <h2 class="section-title text-3xl md:text-4xl mb-10">Key Project Implementations</h2>
-
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6" id="project-grid">
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p1')" tabindex="0" role="button" aria-label="View Data Network, CCTV & PABX System details">
-        <div class="relative">
-          <img src="assets/images/cctv/zonal-4.jpg" class="w-full h-44 object-cover" data-icon="fa-video" onerror="projImgFallback(this)" alt="Data Network, CCTV & PABX System — Engineers Office, Mathugama" loading="lazy">
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p1')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Network, CCTV &amp; PABX System</h3>
-          <p class="font-mono text-xs text-signal">Engineers Office, Mathugama</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p2')" tabindex="0" role="button" aria-label="View Multi-Site CCTV Installation details">
-        <div class="relative">
-          <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-44 object-cover" data-icon="fa-video" onerror="projImgFallback(this)" alt="Multi-Site CCTV Installation — Craft Lanka" loading="lazy">
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p2')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Multi-Site CCTV Installation</h3>
-          <p class="font-mono text-xs text-signal">Craft Lanka — 10 Shops &amp; Stores</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p3')" tabindex="0" role="button" aria-label="View Data Network & PABX Integration details">
-        <div class="relative">
-          <div class="project-banner"><i class="fa-solid fa-network-wired"></i></div>
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p3')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Network &amp; PABX Integration</h3>
-          <p class="font-mono text-xs text-signal">Department of Revenue, Kalutara</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p4')" tabindex="0" role="button" aria-label="View PABX System Deployment details">
-        <div class="relative">
-          <div class="project-banner"><i class="fa-solid fa-phone-volume"></i></div>
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p4')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">PABX System Deployment</h3>
-          <p class="font-mono text-xs text-signal">COOP Head Office &amp; Waste Management Authority</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p5')" tabindex="0" role="button" aria-label="View Data Storage & Backup System details">
-        <div class="relative">
-          <div class="project-banner"><i class="fa-solid fa-database"></i></div>
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p5')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Storage &amp; Backup System</h3>
-          <p class="font-mono text-xs text-signal">ITRDA — W.P</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p6')" tabindex="0" role="button" aria-label="View Multi-Institution LAN/WLAN Rollout details">
-        <div class="relative">
-          <div class="project-banner"><i class="fa-solid fa-wifi"></i></div>
-          <span class="gallery-badge" onclick="event.stopPropagation(); openProjectGallery('p6')"><i class="fa-solid fa-images"></i> Gallery</span>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Multi-Institution LAN/WLAN Rollout</h3>
-          <p class="font-mono text-xs text-signal">ITRDA — Multiple Government Sites</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p7')" tabindex="0" role="button" aria-label="View Data Center details">
-        <div class="relative">
-          <div class="project-banner"><i class="fa-solid fa-server"></i></div>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">Data Center</h3>
-          <p class="font-mono text-xs text-signal">Western Province Building</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p8')" tabindex="0" role="button" aria-label="View MSAN & Telecommunication System details">
-        <div class="relative">
-          <div class="project-banner"><i class="fa-solid fa-tower-cell"></i></div>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">MSAN &amp; Telecommunication System</h3>
-          <p class="font-mono text-xs text-signal">Western Province Building</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p9')" tabindex="0" role="button" aria-label="View System Administration & Firewall details">
-        <div class="relative">
-          <div class="project-banner"><i class="fa-solid fa-shield-halved"></i></div>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">System Administration &amp; Firewall</h3>
-          <p class="font-mono text-xs text-signal">Western Province Building</p>
-        </div>
-      </div>
-
-      <div class="project-card panel panel-hover overflow-hidden" onclick="openProject('p10')" tabindex="0" role="button" aria-label="View LAN Implementation details">
-        <div class="relative">
-          <div class="project-banner"><i class="fa-solid fa-sitemap"></i></div>
-          <span class="proj-status-badge">Completed</span>
-        </div>
-        <div class="p-5">
-          <h3 class="font-display font-semibold text-base mb-1" style="color:var(--text)">LAN Implementation</h3>
-          <p class="font-mono text-xs text-signal">Zonal Education Office, Gampaha</p>
-        </div>
-      </div>
-    </div>
-
+    <h2 class="section-title text-3xl md:text-4xl mb-3">Key project implementations</h2>
+    <p class="mb-10" style="color:var(--text-muted)">11 projects across government and private sites. Open a project for its details and photos.</p>
+    <div class="px-grid" id="px-grid"></div>
   </div>
 </section>
 
@@ -957,50 +841,20 @@ function projImgFallback(img){
 <!-- ================= GALLERY ================= -->
 <section id="gallery" class="relative py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
-    <h2 class="section-title text-3xl md:text-4xl mb-10">Photo Gallery</h2>
-
-    <div class="flex flex-wrap gap-2 mb-8" id="gallery-filters">
-      <span class="filter-pill active" data-filter="all">All</span>
-      <span class="filter-pill" data-filter="site">Site visits</span>
-      <span class="filter-pill" data-filter="datacenter">Data centers</span>
-      <span class="filter-pill" data-filter="training">Training</span>
-      <span class="filter-pill" data-filter="office">Office</span>
-    </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3" id="gallery-grid">
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
-        <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
-        <img src="assets/images/cctv/zonal-1.jpg" class="w-full h-36 object-cover" alt="CCTV site visit — Engineers Office, Mathugama" loading="lazy">
-      </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
-        <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
-        <img src="assets/images/cctv/zonal-2.jpg" class="w-full h-36 object-cover" alt="CCTV cable routing — Engineers Office, Mathugama" loading="lazy">
-      </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
-        <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
-        <img src="assets/images/cctv/zonal-3.jpg" class="w-full h-36 object-cover" alt="CCTV wiring — Engineers Office, Mathugama" loading="lazy">
-      </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
-        <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
-        <img src="assets/images/cctv/zonal-4.jpg" class="w-full h-36 object-cover" alt="CCTV camera mounting — Engineers Office, Mathugama" loading="lazy">
-      </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
-        <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
-        <img src="assets/images/cctv/zonal-5.jpg" class="w-full h-36 object-cover" alt="CCTV camera alignment — Engineers Office, Mathugama" loading="lazy">
-      </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="site" data-project="p1">
-        <div class="gallery-project-mark" title="Linked to: Data Network, CCTV & PABX System"><i class="fa-solid fa-link"></i></div>
-        <img src="assets/images/cctv/zonal-6.jpg" class="w-full h-36 object-cover" alt="CCTV monitoring setup — Engineers Office, Mathugama" loading="lazy">
-      </div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="datacenter"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=60" class="w-full h-36 object-cover" alt="Server room / data center" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="training"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=60" class="w-full h-36 object-cover" alt="Technical training session" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="office"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=60" class="w-full h-36 object-cover" alt="Office IT workspace" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="datacenter"><img src="https://images.unsplash.com/photo-1591405351990-4726e331f141?w=600&q=60" class="w-full h-36 object-cover" alt="Data center cabling" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="training"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=60" class="w-full h-36 object-cover" alt="IT workshop" loading="lazy"></div>
-      <div class="gallery-item panel overflow-hidden panel-hover" data-cat="office"><img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=600&q=60" class="w-full h-36 object-cover" alt="Government office IT desk" loading="lazy"></div>
-    </div>
+    <h2 class="section-title text-3xl md:text-4xl mb-3">Photo gallery</h2>
+    <p class="mb-8" style="color:var(--text-muted)">Filter by category, tap a photo to enlarge.</p>
+    <div id="gx-filters"></div>
+    <div class="gx-grid" id="gx-grid"></div>
   </div>
 </section>
+
+<div id="px-modal" class="px-modal" role="dialog" aria-modal="true" aria-label="Project details"><div class="px-box" id="px-box"></div></div>
+<div id="lbx" class="lbx" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-x" id="lbx-x" aria-label="Close">&times;</button>
+  <button type="button" class="lb-p" id="lbx-p" aria-label="Previous photo">&#8249;</button>
+  <figure><img alt=""><figcaption id="lbx-c"></figcaption></figure>
+  <button type="button" class="lb-n" id="lbx-n" aria-label="Next photo">&#8250;</button>
+</div>
 
 <!-- ================= ARTICLES &amp; PUBLICATIONS (LinkedIn) ================= -->
 <section id="articles" class="relative py-24 px-5 md:px-8">
@@ -1436,6 +1290,112 @@ function projImgFallback(img){
   } else { onVisible(); }
   if (reduce) { shown = true; fillBars(); }
   timer = setInterval(tick, 3200);
+})();
+</script>
+<script>
+/* Projects, photo gallery, project modal and photo viewer */
+(function () {
+  var D = {"img":["assets/images/gallery/00-data-center-fiber-patching.jpg","assets/images/gallery/01-rack-cable-management.jpg","assets/images/gallery/02-wall-mount-network-cabinet.jpg","assets/images/gallery/03-itrda-training-lab.jpg","assets/images/gallery/04-pabx-ups-and-distribution-frame.jpg","assets/images/gallery/05-retail-shop-cctv-live-view.jpg","assets/images/gallery/06-nvr-poe-switch-and-fiber-enclosure.jpg","assets/images/gallery/07-cisco-sg350-with-neat-patching.jpg","assets/images/gallery/08-floor-standing-rack-with-dell-emc-server.jpg","assets/images/gallery/09-completed-cabinet-install.jpg","assets/images/gallery/10-16-camera-live-view.jpg","assets/images/gallery/11-cabinet-with-switch-and-ups.jpg","assets/images/gallery/12-nvr-channel-setup.jpg","assets/images/gallery/13-sg350-28-rack-mounted.jpg","assets/images/gallery/14-cisco-sg350-28-and-cable-manager.jpg","assets/images/gallery/15-cable-termination-and-tracing.jpg","assets/images/gallery/16-wall-cabinet-patching.jpg","assets/images/gallery/17-cctv-equipment-staging.jpg","assets/images/gallery/18-tp-link-16-port-gigabit-switch.jpg","assets/images/gallery/19-switch-and-ups-delivery.jpg","assets/images/gallery/20-wall-cabinet-delivery.jpg","assets/images/gallery/21-six-wall-cabinets-staged.jpg","assets/images/gallery/22-24-port-patch-panel.jpg","assets/images/gallery/23-wall-mounted-cabinet.jpg","assets/images/gallery/24-telecom-distribution-frames.jpg","assets/images/gallery/25-dvr-cabinet-and-bnc-cabling.jpg","assets/images/gallery/26-hpe-proliant-server-rack.jpg","assets/images/gallery/27-proliant-dl360-and-dl380-servers.jpg","assets/images/gallery/28-data-center-aisle.jpg","assets/images/gallery/29-network-rack-behind-mesh-door.jpg","assets/images/gallery/30-server-rear-cabling-and-fiber.jpg","assets/images/gallery/31-fiber-link-testing-at-the-rack.jpg","assets/images/gallery/32-patching-and-testing-at-the-rack.jpg","assets/images/gallery/33-dvr-cabinet-at-the-mathugama-site.jpg","assets/images/gallery/34-cisco-poe-switch-and-pdu-in-floor-rack.jpg"],"gallery":[["Retail shop CCTV live view","CCTV & surveillance","Live monitoring","2022",["Hikvision","Retail","Multi-camera"],5,"center 30%"],["NVR, PoE switch and fiber enclosure","CCTV & surveillance","NVR & recording","2022",["Hikvision NVR","PoE","Fiber"],6,"center 40%"],["Cisco SG350 with neat patching","Switching & patching","Cisco managed switches","2021",["Cisco SG350-28","Patch cords"],7,"center"],["Floor-standing rack with Dell EMC server","Racks & cabinets","Floor-standing racks","2023",["Commscope","Dell EMC","TP-Link"],8,"center 35%"],["Completed cabinet install","Racks & cabinets","Wall-mount cabinets","",["Patch panel","Cisco","PDU"],9,"center 30%"],["16-camera live view","CCTV & surveillance","Live monitoring","2022",["IP cameras","16 channels"],10,"center 45%"],["Cabinet with switch and UPS","Racks & cabinets","Cabinet build-outs","2021",["Patch panel","TP-Link","UPS"],11,"center 55%"],["NVR channel setup","CCTV & surveillance","NVR & recording","Maharagama UC",["Hikvision NVR","Named channels"],12,"center"],["SG350-28 rack-mounted","Switching & patching","Cisco managed switches","Zonal office",["Cisco","Rack mount"],13,"center 30%"],["Cisco SG350-28 and cable manager","Switching & patching","Cisco managed switches","Zonal office",["Cisco","Cable manager"],14,"center"],["Cable termination and tracing","Cabling & testing","Termination & tracing","2023",["Keystone jacks","Tone and probe"],15,"center 55%"],["Wall cabinet patching","Racks & cabinets","Wall-mount cabinets","2021",["Patch cords","Patch panel"],16,"center 40%"],["CCTV equipment staging","CCTV & surveillance","Equipment staging","Mathugama",["Hikvision","Cameras","Cable"],17,"center 30%"],["TP-Link 16-port Gigabit switch","Switching & patching","TP-Link switches","Nawagamuwa",["TP-Link","16-port"],18,"center"],["Switch and UPS delivery","Switching & patching","TP-Link switches","Nawagamuwa",["TP-Link","UPS"],19,"center"],["Wall cabinet delivery","Racks & cabinets","Wall-mount cabinets","Nawagamuwa",["Cabinet","Delivery"],20,"center"],["Six wall cabinets staged","Racks & cabinets","Wall-mount cabinets","RDHS",["Cabinets","Staging"],21,"center 45%"],["24-port patch panel","Switching & patching","Patch panels","",["24-port","Rack mount"],22,"center 55%"],["Wall-mounted cabinet","Racks & cabinets","Wall-mount cabinets","2020",["Cabinet","Glass door"],23,"center"],["Data center fiber & patching","Data centers","Fiber testing & patching","WPC building",["Fiber","Cisco","Patching"],0,"center 55%"],["Rack cable management","Data centers","Racks & cabling","WPC building",["Cabling","Patch panels"],1,"center 45%"],["Wall-mount network cabinet","Racks & cabinets","Cabinet build-outs","",["LAN","Switching"],2,"center 50%"],["ITRDA training lab","Labs & telephony","Computer labs","ITRDA",["Windows","Workstations","LAN"],3,"center 60%"],["PABX, UPS and distribution frame","Labs & telephony","PABX & telephony","",["PABX","UPS"],4,"center 55%"],["Telecom distribution frames","Cabling & testing","Telecom frames","WPC building",["MSAN","Distribution frame"],24,"center"],["DVR cabinet and BNC cabling","CCTV & surveillance","NVR & recording","Craft Lanka",["DVR","BNC","Wall mount"],25,"center"],["HPE ProLiant server rack","Data centers","Servers","WPC building",["HPE ProLiant","Rack servers"],26,"center 30%"],["ProLiant DL360 and DL380 servers","Data centers","Servers","WPC building",["HPE ProLiant","DL360 / DL380"],27,"center 40%"],["Data center aisle","Data centers","Facility","WPC building",["Raised floor","Server cabinets"],28,"center 55%"],["Network rack behind mesh door","Data centers","Racks & cabling","WPC building",["Switches","Patch panels"],29,"center 60%"],["Server rear cabling and fiber","Data centers","Racks & cabling","WPC building",["Fiber","Cable ties","Servers"],30,"center 40%"],["Fiber link testing at the rack","Data centers","Fiber testing & patching","WPC building",["Fiber tester","Cisco hardware"],31,"center 30%"],["Patching and testing at the rack","Data centers","Fiber testing & patching","WPC building",["Patching","Testing"],32,"center 30%"],["DVR cabinet at the Mathugama site","CCTV & surveillance","NVR & recording","Mathugama",["DVR","Wall cabinet"],33,"center 35%"],["Cisco PoE switch and PDU in floor rack","Racks & cabinets","Floor-standing racks","RDHS",["Cisco PoE switch","PDU"],34,"center 45%"]],"cats":["Racks & cabinets","Switching & patching","CCTV & surveillance","Cabling & testing","Labs & telephony","Data centers"],"projects":[{"t":"Data Network, CCTV & PABX System","c":"Engineers Office, Mathugama","k":"c","ph":[33,17],"tg":["LAN/WLAN","CCTV","PABX"],"d":"Full-scope data network deployment integrated with a CCTV surveillance system and PABX telephony for a government engineers office.","ch":"Aging cable infrastructure and no centralised surveillance or internal calling system across the office.","so":"Designed and installed a structured LAN, mounted a CCTV network with centralised recording, and deployed a PABX system for internal extensions.","ou":"Unified network, surveillance, and telephony under one maintainable system with documented configurations."},{"t":"Multi-Site CCTV Installation","c":"Craft Lanka, 10 shops and stores","k":"c","ph":[25,5],"tg":["Multi-site","CCTV","Remote Monitoring"],"d":"Coordinated CCTV rollout across 10 retail locations, standardising camera placement, cabling and remote monitoring access.","ch":"Ten separate retail sites with no consistent camera coverage, cabling standard, or way to monitor them remotely from one place.","so":"Standardised a camera placement plan and cabling method per store, then configured centralised remote monitoring access for management.","ou":"Consistent CCTV coverage across all 10 stores, monitored remotely, with a repeatable rollout template for future sites."},{"t":"Data Network & PABX Integration","c":"Department of Revenue, Kalutara","k":"n","ph":[],"tg":["Structured Cabling","PABX"],"d":"Integrated structured data cabling with a unified PABX telephony system for a government revenue office.","ch":"Disconnected data cabling and telephony with no unified extension system across departments.","so":"Rolled out structured data cabling alongside a unified PABX system, mapping extensions to each department.","ou":"A single maintainable network and phone system, with documented extension mapping for staff handover."},{"t":"PABX System Deployment","c":"COOP Head Office & Waste Management Authority","k":"n","ph":[4],"tg":["PABX","Telephony"],"d":"Deployed enterprise PABX telephony systems across two organisations, covering configuration, extension mapping and staff handover.","ch":"Two separate organisations needed reliable internal telephony with minimal disruption to daily operations during rollout.","so":"Configured and deployed enterprise PABX hardware at both sites, mapped extensions per department, and trained staff on handover.","ou":"Both organisations running on a stable internal telephony system with documented extensions and a smooth staff handover."},{"t":"Data Storage & Backup System","c":"ITRDA, Western Province","k":"r","ph":[],"tg":["Data Storage","Backup & DR"],"d":"Implemented a structured data storage and backup system to safeguard operational data across the authority's IT infrastructure.","ch":"No centralised backup strategy, leaving critical operational data exposed to loss from hardware failure or human error.","so":"Set up structured data storage with a scheduled backup and disaster recovery routine, plus documentation for ongoing operation.","ou":"Reliable, documented backup coverage for critical systems, reducing data-loss risk and giving a repeatable recovery process."},{"t":"Multi-Institution LAN/WLAN Rollout","c":"ITRDA, multiple government sites","k":"n","ph":[2,3],"tg":["LAN/WLAN","Multi-Site"],"d":"Planned, designed and maintained LAN/WLAN networks across multiple government institutions under ITRDA.","ch":"Several separate government sites each needed reliable, consistently configured wired and wireless network coverage.","so":"Standardised a LAN/WLAN design and rollout process, deploying and documenting it across each site for consistent performance.","ou":"Multiple government sites running on a consistent, documented network standard, easier to maintain and support long-term."},{"t":"Data Center","c":"Western Province building (WPC)","k":"r","ph":[0,1,26,27,28,29,30,31,32],"tg":["Fiber","Cabling","Servers","Cisco"],"d":"Data center work at the Western Province building: troubleshooting and patching, fiber link testing, access-switch installation, rack cabling and HPE ProLiant server racks.","ch":"","so":"","ou":""},{"t":"MSAN & Telecommunication System","c":"Western Province building","k":"n","ph":[24],"tg":["MSAN","Telecom"],"d":"MSAN and telecommunication system at the Western Province building.","ch":"","so":"","ou":""},{"t":"System Administration & Firewall","c":"Western Province building","k":"f","ph":[],"tg":["Firepower","Active Directory"],"d":"System administration and firewall management at the Western Province building.","ch":"","so":"","ou":""},{"t":"LAN Implementation","c":"Zonal Education Office, Gampaha","k":"n","ph":[14,13],"tg":["LAN","Cisco switching"],"d":"LAN implementation at the Zonal Education Office, Gampaha.","ch":"","so":"","ou":""},{"t":"Network Project","c":"RDHS","k":"n","ph":[34,21,20,18,19],"tg":["LAN","Switching","Cabinets"],"d":"Network project for RDHS: wall cabinets, switches and structured patching.","ch":"","so":"","ou":""}]};
+  var IMG = D.img, G = D.gallery, CATS = D.cats, PJ = D.projects;
+  var gGrid = document.getElementById('gx-grid'), gFlt = document.getElementById('gx-filters'), pGrid = document.getElementById('px-grid');
+  var md = document.getElementById('px-modal'), mb = document.getElementById('px-box'), lb = document.getElementById('lbx');
+  if (!gGrid || !pGrid || !md || !lb) return;
+  var lbImg = lb.querySelector('img'), lbCap = document.getElementById('lbx-c'), lbP = document.getElementById('lbx-p'), lbN = document.getElementById('lbx-n');
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var TT = {}; G.forEach(function (p) { if (!TT[p[5]]) TT[p[5]] = p[0]; });
+
+  /* ---- photo viewer ---- */
+  var LB = [], LBI = 0, lbReturn = null;
+  function lock(on) { document.documentElement.style.overflow = on ? 'hidden' : ''; }
+  function showLb() {
+    var q = LB[LBI], one = LB.length < 2;
+    lbImg.src = q[0]; lbImg.alt = q[1];
+    lbCap.textContent = q[1] + (one ? '' : ' (' + (LBI + 1) + ' / ' + LB.length + ')');
+    lbP.style.display = lbN.style.display = one ? 'none' : '';
+  }
+  function openLb(list, i, from) { LB = list; LBI = i; lbReturn = from || null; showLb(); lb.classList.add('on'); lock(true); }
+  function closeLb() { lb.classList.remove('on'); if (!md.classList.contains('on')) lock(false); if (lbReturn && lbReturn.focus) lbReturn.focus(); }
+  function stepLb(d) { LBI = (LBI + d + LB.length) % LB.length; showLb(); }
+  lb.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t === lbP) stepLb(-1); else if (t === lbN) stepLb(1); else if (t === lb || t.id === 'lbx-x') closeLb();
+  });
+
+  /* ---- photo gallery ---- */
+  var fc = 'All', fs = 'All', CUR = [];
+  var enc = encodeURIComponent, dec = decodeURIComponent;
+  function chip(a, v, n, on) { return '<button type="button" class="gx-chip" data-' + a + '="' + enc(v) + '" aria-pressed="' + on + '">' + esc(v) + ' (' + n + ')</button>'; }
+  function renderGallery() {
+    CUR = G.filter(function (p) { return (fc === 'All' || p[1] === fc) && (fs === 'All' || p[2] === fs); });
+    var f = '<div class="gx-flt">' + chip('c', 'All', G.length, fc === 'All') + CATS.map(function (c) { return chip('c', c, G.filter(function (p) { return p[1] === c; }).length, fc === c); }).join('') + '</div>';
+    if (fc !== 'All') {
+      var sb = []; G.forEach(function (p) { if (p[1] === fc && sb.indexOf(p[2]) < 0) sb.push(p[2]); });
+      f += '<div class="gx-flt sub">' + chip('s', 'All', G.filter(function (p) { return p[1] === fc; }).length, fs === 'All') + sb.map(function (s) { return chip('s', s, G.filter(function (p) { return p[1] === fc && p[2] === s; }).length, fs === s); }).join('') + '</div>';
+    }
+    gFlt.innerHTML = f;
+    gGrid.innerHTML = CUR.map(function (p, j) {
+      return '<article class="gx-card"><button type="button" class="gx-ph" data-j="' + j + '" aria-label="Enlarge: ' + esc(p[0]) + '"><img src="' + IMG[p[5]] + '" alt="' + esc(p[0]) + '" loading="lazy" decoding="async" style="object-position:' + esc(p[6]) + '"><span class="gx-hint">Tap to enlarge</span></button>' +
+        '<div class="gx-b"><h3>' + esc(p[0]) + '</h3><p class="gx-cs">' + esc(p[1]) + ' › ' + esc(p[2]) + '</p>' + (p[3] ? '<p class="gx-meta">' + esc(p[3]) + '</p>' : '') +
+        p[4].map(function (t) { return '<span class="gx-tag">' + esc(t) + '</span>'; }).join('') + '</div></article>';
+    }).join('');
+  }
+  gFlt.addEventListener('click', function (e) {
+    var b = e.target.closest('.gx-chip'); if (!b) return;
+    if (b.dataset.c !== undefined) { fc = dec(b.dataset.c); fs = 'All'; } else { fs = dec(b.dataset.s); }
+    renderGallery();
+  });
+  gGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('.gx-ph'); if (!b) return;
+    openLb(CUR.map(function (p) { return [IMG[p[5]], p[0]]; }), +b.dataset.j, b);
+  });
+  renderGallery();
+
+  /* ---- projects ---- */
+  function art(k, n) {
+    var st = 'fill:var(--panel-2);stroke:var(--signal)', g = 'pxg' + n;
+    var s = '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="' + g + '" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" style="stroke:var(--border)" stroke-width=".6"/></pattern></defs><rect width="320" height="200" fill="url(#' + g + ')"/>';
+    if (k === 'r') { for (var i = 0; i < 6; i++) s += '<rect x="105" y="' + (24 + i * 26) + '" width="110" height="21" rx="2" style="' + st + '" stroke-opacity=".6"/><circle cx="118" cy="' + (34.5 + i * 26) + '" r="3" style="fill:var(--signal)"/><rect x="135" y="' + (31 + i * 26) + '" width="70" height="7" style="fill:var(--signal)" fill-opacity=".25"/>'; }
+    else if (k === 'c') { s += '<rect x="90" y="70" width="120" height="50" rx="8" style="' + st + '"/><circle cx="185" cy="95" r="18" style="fill:var(--bg);stroke:var(--signal)" stroke-width="2"/><circle cx="185" cy="95" r="7" style="fill:var(--signal)"/><path d="M210 95L290 55M210 95L290 135" style="stroke:var(--signal)" stroke-opacity=".4" stroke-dasharray="4 4"/>'; }
+    else if (k === 'f') { s += '<path d="M160 30l60 24v46c0 36-26 58-60 72-34-14-60-36-60-72V54z" style="' + st + '" stroke-width="2"/><path d="M135 100l18 18 34-38" fill="none" style="stroke:var(--signal)" stroke-width="6"/>'; }
+    else {
+      var p = [[160, 40], [80, 110], [240, 110], [50, 170], [120, 170], [200, 170], [270, 170]], e = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]];
+      e.forEach(function (q) { s += '<line x1="' + p[q[0]][0] + '" y1="' + p[q[0]][1] + '" x2="' + p[q[1]][0] + '" y2="' + p[q[1]][1] + '" style="stroke:var(--signal)" stroke-opacity=".5"/>'; });
+      p.forEach(function (q, i) { s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (i ? 7 : 11) + '" style="' + st + '" stroke-width="2"/>'; });
+    }
+    return s + '</svg>';
+  }
+  pGrid.innerHTML = PJ.map(function (p, i) {
+    var cover = p.ph.length ? '<img src="' + IMG[p.ph[0]] + '" alt="' + esc(p.t) + '" loading="lazy" decoding="async">' : art(p.k, i);
+    return '<button type="button" class="px-card" data-i="' + i + '"><div class="px-img">' + cover + (p.ph.length ? '<span class="px-b1">Gallery (' + p.ph.length + ')</span>' : '') + '<span class="px-b2">Completed</span></div>' +
+      '<div class="px-body"><h3>' + esc(p.t) + '</h3><p>' + esc(p.c) + '</p></div></button>';
+  }).join('');
+
+  var cp = 0, lastF = null;
+  function plist(p) { return p.ph.map(function (i) { return [IMG[i], TT[i]]; }); }
+  function openMd(i) {
+    var p = PJ[i]; cp = i;
+    var F = [['Client', p.c], ['Description', p.d], ['Challenge', p.ch], ['Solution', p.so], ['Outcome', p.ou]].filter(function (x) { return x[1]; });
+    mb.innerHTML = '<button type="button" class="px-x" id="px-x" aria-label="Close">&times;</button><h3>' + esc(p.t) + '</h3><span class="px-tag">Completed</span>' +
+      F.map(function (x) { return '<div class="px-f"><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p></div>'; }).join('') +
+      '<div class="px-f"><small>Technologies</small>' + p.tg.map(function (t) { return '<span class="px-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      (p.ph.length ? '<div class="px-th">' + p.ph.map(function (x, j) { return '<img src="' + IMG[x] + '" alt="' + esc(TT[x]) + '" data-j="' + j + '" loading="lazy">'; }).join('') + '</div><button type="button" class="btn btn-primary" id="px-g" style="margin-top:1rem">View gallery (' + p.ph.length + ')</button>' : '');
+    md.classList.add('on'); lock(true); document.getElementById('px-x').focus();
+  }
+  function closeMd() { md.classList.remove('on'); if (!lb.classList.contains('on')) lock(false); if (lastF) lastF.focus(); }
+  pGrid.addEventListener('click', function (e) { var b = e.target.closest('.px-card'); if (b) { lastF = b; openMd(+b.dataset.i); } });
+  mb.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.id === 'px-x') closeMd();
+    else if (t.id === 'px-g') openLb(plist(PJ[cp]), 0, t);
+    else if (t.tagName === 'IMG' && t.dataset.j !== undefined) openLb(plist(PJ[cp]), +t.dataset.j, t);
+  });
+  md.addEventListener('click', function (e) { if (e.target === md) closeMd(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (lb.classList.contains('on')) {
+      if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') stepLb(-1); else if (e.key === 'ArrowRight') stepLb(1);
+    } else if (e.key === 'Escape' && md.classList.contains('on')) closeMd();
+  });
 })();
 </script>
 </body>
