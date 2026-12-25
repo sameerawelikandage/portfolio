@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Welikandage Sameera Lakmal — IT Infrastructure & Network Engineer</title>
-<meta name="description" content="Portfolio of Welikandage Sameera Lakmal — IT Infrastructure Engineer, Network Administrator & Cybersecurity professional based in Kalutara, Sri Lanka. 10+ years across enterprise network design, Active Directory, Microsoft 365, firewalls and virtualization.">
-<meta name="keywords" content="Sameera Lakmal, Network Engineer Sri Lanka, IT Infrastructure Engineer, System Administrator, Cybersecurity, Network Administrator Kalutara">
+<meta name="description" content="Portfolio of Welikandage Sameera Lakmal — IT Infrastructure Engineer, Network Administrator & Cybersecurity professional based in Colombo, Sri Lanka. 10+ years across enterprise network design, Active Directory, Microsoft 365, firewalls and virtualization.">
+<meta name="keywords" content="Sameera Lakmal, Network Engineer Sri Lanka, IT Infrastructure Engineer, System Administrator, Cybersecurity, Network Administrator Colombo">
 <meta name="author" content="Welikandage Sameera Lakmal">
 <meta name="robots" content="index, follow">
 <!-- Open Graph -->
@@ -32,7 +32,7 @@
 .blog-tile{position:relative;height:144px;overflow:hidden;cursor:pointer;background:#fff;
   transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;}
 .blog-tile iframe{position:absolute;top:0;left:0;width:504px;border:0;transform-origin:0 0;pointer-events:none;}
-.blog-tile:hover, .blog-tile:focus-visible{transform:translateY(-6px) scale(1.08) !important;z-index:5;
+.blog-tile:hover, .blog-tile:focus-visible{transform:translateY(-10px) scale(1.2) !important;z-index:5;
   border-color:var(--signal);box-shadow:0 18px 40px -12px rgba(58,217,195,0.4);}
 .blog-tile-badge{position:absolute;left:.5rem;bottom:.5rem;z-index:2;pointer-events:none;
   display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font-mono);font-size:.62rem;
@@ -258,6 +258,16 @@
 .lbx button{ position:absolute; width:46px; height:46px; border-radius:50%; border:1px solid var(--signal); background:rgba(4,16,26,.75); color:var(--signal); font-size:28px; line-height:1; cursor:pointer; z-index:2; }
 .lbx .lb-p{ left:.9rem; top:50%; margin-top:-23px; } .lbx .lb-n{ right:.9rem; top:50%; margin-top:-23px; } .lbx .lb-x{ top:.9rem; right:.9rem; }
 
+/* gallery: 6 per row, two rows visible, "See more" for the rest */
+.gx-grid{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+@media (max-width:1279px){ .gx-grid{ grid-template-columns:repeat(5, minmax(0,1fr)); } }
+@media (max-width:1023px){ .gx-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+@media (max-width:767px){ .gx-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+@media (max-width:519px){ .gx-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+.gx-card.gx-more{ display:none; }
+.gx-moreWrap{ text-align:center; margin-top:2rem; }
+@media (min-width:1280px){ .gx-b{ padding:.7rem .7rem .85rem; } .gx-b h3{ font-size:.88rem; } .gx-cs{ font-size:.7rem; } .gx-tag{ font-size:.68rem; padding:.03rem .4rem; } }
+
 
 
 </style>
@@ -399,7 +409,7 @@ function projImgFallback(img){
           <i class="scan-corner tl" aria-hidden="true"></i><i class="scan-corner tr" aria-hidden="true"></i><i class="scan-corner bl" aria-hidden="true"></i><i class="scan-corner br" aria-hidden="true"></i>
         </div>
         <div class="mt-6 space-y-3 font-mono text-sm" style="color:var(--text-muted)">
-          <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">Location</span><span>Kalutara District, LK</span></div>
+          <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">Location</span><span>Colombo, LK</span></div>
           <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">Role</span><span>IT Assistant, ITRDA</span></div>
           <div class="flex justify-between border-b pb-2" style="border-color:var(--border)"><span style="color:var(--text-faint)">Languages</span><span>Sinhala, English</span></div>
           <div class="flex justify-between"><span style="color:var(--text-faint)">Status</span><span class="text-signal flex items-center gap-2"><span class="led led-online"></span>Open to opportunities</span></div>
@@ -845,6 +855,7 @@ function projImgFallback(img){
     <p class="mb-8" style="color:var(--text-muted)">Filter by category, tap a photo to enlarge.</p>
     <div id="gx-filters"></div>
     <div class="gx-grid" id="gx-grid"></div>
+    <div class="gx-moreWrap"><button type="button" class="btn btn-outline" id="gx-more" style="display:none">See more</button></div>
   </div>
 </section>
 
@@ -923,7 +934,7 @@ function projImgFallback(img){
         </div>
         <div class="panel p-5 flex items-center gap-4">
           <span class="w-11 h-11 rounded flex items-center justify-center flex-shrink-0" style="background:var(--signal-dim)"><i class="fa-solid fa-location-dot text-signal"></i></span>
-          <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">Location</p><span class="text-sm" style="color:var(--text)">Bombuwala, Kalutara, Sri Lanka</span></div>
+          <div><p class="font-mono text-[.65rem]" style="color:var(--text-faint)">Location</p><span class="text-sm" style="color:var(--text)">Colombo, Sri Lanka</span></div>
         </div>
         <div class="flex gap-3 pt-2">
           <a href="https://www.linkedin.com/in/wsameeralakmal" target="_blank" rel="noopener" class="w-11 h-11 rounded border flex items-center justify-center" style="border-color:var(--border-strong); color:var(--text-muted)" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -1322,7 +1333,7 @@ function projImgFallback(img){
   });
 
   /* ---- photo gallery ---- */
-  var fc = 'All', fs = 'All', CUR = [];
+  var fc = 'All', fs = 'All', CUR = [], gExp = false, gBtn = document.getElementById('gx-more');
   var enc = encodeURIComponent, dec = decodeURIComponent;
   function chip(a, v, n, on) { return '<button type="button" class="gx-chip" data-' + a + '="' + enc(v) + '" aria-pressed="' + on + '">' + esc(v) + ' (' + n + ')</button>'; }
   function renderGallery() {
@@ -1338,10 +1349,23 @@ function projImgFallback(img){
         '<div class="gx-b"><h3>' + esc(p[0]) + '</h3><p class="gx-cs">' + esc(p[1]) + ' › ' + esc(p[2]) + '</p>' + (p[3] ? '<p class="gx-meta">' + esc(p[3]) + '</p>' : '') +
         p[4].map(function (t) { return '<span class="gx-tag">' + esc(t) + '</span>'; }).join('') + '</div></article>';
     }).join('');
+    applyLimit();
   }
+  function gCols() { var t = window.getComputedStyle(gGrid).gridTemplateColumns; return t && t !== 'none' ? t.split(' ').length : 6; }
+  function applyLimit() {
+    var cards = gGrid.children, lim = gCols() * 2, n = cards.length;
+    for (var i = 0; i < n; i++) cards[i].classList.toggle('gx-more', !gExp && i >= lim);
+    if (gBtn) { gBtn.style.display = n > lim ? '' : 'none'; gBtn.textContent = gExp ? 'Show less' : 'See more'; }
+  }
+  if (gBtn) gBtn.addEventListener('click', function () {
+    gExp = !gExp; applyLimit();
+    if (!gExp) gFlt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(applyLimit, 120); });
   gFlt.addEventListener('click', function (e) {
     var b = e.target.closest('.gx-chip'); if (!b) return;
     if (b.dataset.c !== undefined) { fc = dec(b.dataset.c); fs = 'All'; } else { fs = dec(b.dataset.s); }
+    gExp = false;
     renderGallery();
   });
   gGrid.addEventListener('click', function (e) {
